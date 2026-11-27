@@ -18,7 +18,9 @@
     "check": "npm run typecheck && npm test && npm run test:ui && npm run test:browser",
     "test:db": "sh scripts/test-postgres.sh",
     "test:db:current": "sh scripts/test-postgres.sh --current",
-    "backup": "sh scripts/backup-local.sh"
+    "backup": "sh scripts/backup-local.sh",
+    "workspace": "node scripts/workspace.mjs",
+    "test:workspace": "sh scripts/test-workspace.sh"
   },
   "dependencies": {
     "@xyflow/react": "12.11.2",

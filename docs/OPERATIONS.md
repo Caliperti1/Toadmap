@@ -1,8 +1,10 @@
 # Local operation and workstation transfer
 
+For a **new product database**, use [WORK_LAPTOP_SETUP.md](WORK_LAPTOP_SETUP.md) and its `npm run workspace` commands. The legacy Compose/backup commands below manage the **synthetic demo**. For later cloud hosting use [AWS_HOSTING_PLAN.md](AWS_HOSTING_PLAN.md).
+
 ## Repository versus workspace
 
-Git contains source, synthetic fixtures, tests and documentation. The original computer's PostgreSQL data, audit archive, migration snapshots, browser storage and screenshots are not in git. Repository visibility does not change this separation. Keep private work data out of future commits too.
+Git contains source, synthetic fixtures, tests and documentation. The original computer's PostgreSQL data, audit archive, migration snapshots, browser storage and screenshots are not in git. Generated `.workspaces/` files contain real local database passwords and are excluded from both git and image builds. Repository visibility does not change this separation. Keep private work data out of future commits too.
 
 The Compose database uses a named volume. `docker compose down` preserves it; `docker compose down -v` destroys it. The application seed is used only for an empty database. A normal application rebuild does not reset records.
 

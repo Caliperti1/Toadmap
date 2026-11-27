@@ -4,6 +4,7 @@
  * alone is not the complete database schema.
  */
 import { pgTable, text, integer, jsonb, timestamp, bigserial } from 'drizzle-orm/pg-core';
+import type {WorkspaceInfo} from '../src/workspace';
 import type { Item } from '../src/model';
 export const records = pgTable('planning_record', {
   id: text().primaryKey(),
@@ -16,7 +17,8 @@ export const records = pgTable('planning_record', {
 export const workspace = pgTable('workspace', {
   id: integer().primaryKey(),
   version: integer().notNull(),
-  schemaVersion: integer('schema_version').notNull()
+  schemaVersion: integer('schema_version').notNull(),
+  info: jsonb().$type<WorkspaceInfo>()
 });
 export const audit = pgTable('audit_event', {
   seq: bigserial({

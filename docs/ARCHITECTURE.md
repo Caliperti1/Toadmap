@@ -21,6 +21,8 @@ The application is deliberately one workspace and one mutable plan. There is no 
 | Module | Owns |
 |---|---|
 | `src/model.ts` | Kinds/fields, item/command schemas, graph invariants, `apply`, schedule/risk, release gates, ownership, related records and supported scope |
+| `src/workspace.ts` | Persisted workspace identity, bootstrap validation and empty category-only state |
+| `scripts/workspace.mjs` | Isolated local product config, Compose lifecycle, private backup and guarded restore |
 | `src/intake.ts` | Constrained questionnaire payload and atomic creation of queued Case/Needs |
 | `src/planning.ts` | Horizon bands, upcoming releases and summary/planning gaps |
 | `src/alerts.ts` | One conflict per late revision/milestone pair with affected Needs |
@@ -59,6 +61,6 @@ Theme, automatic-focus preference and timeline end are browser localStorage pref
 
 ## Bootstrap
 
-The server takes an advisory migration lock, ensures base tables, and either seeds an empty database or upgrades the existing state. The pipeline converts legacy Need relationships, requires Case ownership, updates category labels and applies the narrowly detected R3/R4 fixture correction. Conversion archives are written before persistence. Deferred checks are settled before SQL constraint refresh. See [DATA_MODEL.md](DATA_MODEL.md).
+The server takes an advisory migration lock, ensures base tables, and either seeds an empty database or upgrades the existing state. New workspaces select synthetic demo or categories-only empty initialization. Product metadata is stored on `workspace.info` and travels in State; bootstrap settings never overwrite an existing identity. Explicit name/mode mismatches abort startup. The pipeline converts legacy Need relationships, requires Case ownership, updates category labels and applies the narrowly detected R3/R4 fixture correction only for demo-mode workspaces. Conversion archives are written before persistence. Deferred checks are settled before SQL constraint refresh. See [DATA_MODEL.md](DATA_MODEL.md).
 
 Both browser and server use the domain migrations, but their backup mechanisms differ (localStorage suffixes versus `workspace_migration`). Never treat a demo fixture correction as permission to reopen arbitrary released records.

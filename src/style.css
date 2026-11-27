@@ -1078,3 +1078,7 @@ button svg {
 [data-theme="dark"] :is(.intakeIntro,.intakeSection p) {color:#b9cbbb}
 @media(max-width:1100px){.intakePage{grid-template-columns:1fr}.intakeAside{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
 @media(max-width:700px){.intakeGrid,.intakeAside{grid-template-columns:1fr}.intakePage{padding:14px}}
+
+.ws>div {min-width:0}
+.ws b,.ws small {overflow-wrap:anywhere}
+.crumb {min-width:0}

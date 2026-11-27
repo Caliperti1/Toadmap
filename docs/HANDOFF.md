@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-Toadmap is a working local planning pilot, not a mockup. It has a shared domain layer, real PostgreSQL persistence, a browser-only demo, a React Flow canvas, manual stakeholder intake and regression tests. The original working deployment uses port 4178. Fresh installations seed a fictional Kestrel workspace; live user edits are not in git.
+Toadmap is a working local planning pilot, not a mockup. It has a shared domain layer, real PostgreSQL persistence, a browser-only demo, a React Flow canvas, manual stakeholder intake and regression tests. The original working deployment uses port 4178. The default Compose installation seeds a fictional Kestrel workspace; the workspace wrapper provisions an empty named product database; live user edits are not in git.
 
 The repository was initialized for transfer from the original workstation. There was no earlier local git history to preserve. The initial repository commit contains the current source plus handoff documentation. The owner intends to make the public transfer repository private after cloning; do not change visibility unless asked.
 
@@ -16,6 +16,9 @@ The repository was initialized for transfer from the original workstation. There
 6. Collapsible proposed Capability queue at the far right and Case queue at the bottom. Manual queue/promotion controls. The calendar **+** adds a month and shifts the Capability queue. Release guides stop above queued Cases.
 7. **Intake** immediately below Roadmap: questionnaire for a new queued Case with up to ten Needs (Case-only allowed), or additional Needs for an existing queued Case. Captures stakeholder function, owner, contact, category, problem, outcome, source, timing and Need priorities. Writes are atomic and audited; Needs are Candidate / Proposed. Shared context stays on the Case.
 8. Self-contained parser handoff in this directory. Its generic package receiver and automation system are not implemented. The Intake page identifies future source automation, including Notion, as planned.
+
+9. Fresh product provisioning via `npm run workspace`: private generated configuration, isolated PostgreSQL project/volume, eight categories only, and persisted product branding. Includes restart, backup and refusal-to-overwrite restore. See WORK_LAPTOP_SETUP.md. `004_workspace_identity.sql` adds workspace metadata; business-record schema remains v3.
+10. AWS_HOSTING_PLAN.md provides the later hosting/hardening/migration design. No AWS infrastructure or identity integration is implemented.
 
 ## Product rules to retain
 
@@ -42,11 +45,11 @@ Review the current implementation before extending those areas; do not claim ful
 
 ## Validation baseline
 
-The last product change passed 44 domain tests, 17 Playwright browser tests, typecheck, built-UI smoke tests and PostgreSQL intake/migration/restart checks. Re-run from the current checkout; numbers can grow. CI now runs the application suite and both legacy/v2 database upgrade paths. Consult the commit's actual CI result rather than treating this document as a live status badge.
+The last product change passed 47 domain tests, 17 Playwright browser tests, typecheck, built-UI smoke tests and PostgreSQL intake/migration/restart checks. Re-run from the current checkout; numbers can grow. CI runs the application suite, both legacy/v2 database upgrade paths, and a separate fresh-workspace/branding/intake/backup/restore suite. Consult the commit's actual CI result rather than treating this document as a live status badge.
 
 ## Moving the actual workspace
 
-A fresh clone gives source plus synthetic fixtures. Use [OPERATIONS.md](OPERATIONS.md) to transfer the separately exported database archive privately. It contains full records, audit events, immutable manifests and migration backups. Do not commit it even while the repository is private. Browser localStorage and canvas preferences are separate from this archive.
+A fresh clone gives source plus synthetic fixtures and the empty-workspace provisioning tool. A new product does not need to restore the synthetic demo backup. Use [OPERATIONS.md](OPERATIONS.md) to transfer the separately exported database archive privately. It contains full records, audit events, immutable manifests and migration backups. Do not commit it even while the repository is private. Browser localStorage and canvas preferences are separate from this archive.
 
 ## Suggested first prompt on the work computer
 

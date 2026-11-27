@@ -13,3 +13,5 @@ Toadmap-Demo.html
 *.dump
 *.log
 .DS_Store
+
+.workspaces/

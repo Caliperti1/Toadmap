@@ -24,6 +24,8 @@ These choices incorporate the user-directed changes through the stakeholder Inta
 | Manual intake | Questionnaire under Roadmap; queued Case plus candidate Needs atomically | Stakeholders do not directly schedule or auto-map accepted work |
 | Automated intake | Planned, not connected | Source identity, provenance and Product review are prerequisites |
 | Persistence | Generic typed records in JSONB plus shared domain rules and SQL ownership checks | Browser and PostgreSQL paths must agree |
+| Fresh products | Isolated database with categories only and persisted product identity | Never seed fictional releases or reset an existing product via environment changes |
+| AWS hosting | Documented future architecture and cutover plan | Local provisioning does not implement production identity or create cloud infrastructure |
 | Publication | Source/fixtures/docs only; private database transfer separately | Public git is not a workspace backup mechanism |
 
 User instructions remain the authority for new changes. Update this file when a decision changes, and document how existing data migrates rather than restoring a superseded design accidentally.

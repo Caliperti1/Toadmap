@@ -9,6 +9,7 @@ import { Inbox, GitBranch, Layers3, History, Plus, Search, X, ArrowLeft, Chevron
 import Board, { shortDate, type CanvasCreate } from './Board';
 import { groupTitle } from './canvas';
 import { orderedCategories } from './categories';
+import {demoWorkspace} from './workspace';
 import { Intake } from './IntakePage';
 import { ReleaseSummary } from './ReleaseSummary';
 import { Editor, CaseContext } from './Editor';
@@ -140,6 +141,7 @@ function App() {
       version: number;
     } | null>(null);
   const search = useRef<HTMLInputElement>(null);
+  useEffect(()=>{document.title=(s?.workspace?.name || demoWorkspace.name)+' · Toadmap';},[s?.workspace?.name]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('toadmap.theme',dark?'dark':'light');},[dark]);
   useEffect(()=>{localStorage.setItem('toadmap.autoFocus',String(autoFocus));},[autoFocus]);
   async function reload() {
@@ -173,6 +175,7 @@ function App() {
     }
   }, [toast]);
   if (!s) return <main className="loading"><h1>Toadmap</h1><p>{error || 'Opening workspace…'}</p>{error && <button onClick={reload}>Retry</button>}</main>;
+  const identity=s.workspace || demoWorkspace;
   const state = s,
     r = by(s, selected),
     releases = of(s, 'release'),
@@ -275,17 +278,17 @@ function App() {
     } catch (e) { err((e as Error).message); }
   }
   const paletteItems = [['case','Case',Folder],['need','Need',Diamond],['capability','Capability',Layers],['release','Version release',Columns2],['milestone','Milestone',Milestone]] as const;
-  return <div className="shell"><aside className="nav"><div className="brand"><span className="brandmark"><GitBranch /></span>Toadmap</div><div className="ws"><span className="wslogo">K</span><div><b>Kestrel</b><small>Controller program</small></div></div><span className="navlabel">Workspace</span>
+  return <div className="shell"><aside className="nav"><div className="brand"><span className="brandmark"><GitBranch /></span>Toadmap</div><div className="ws"><span className="wslogo">{identity.name.slice(0,1).toUpperCase()}</span><div><b>{identity.name}</b><small>{identity.description}</small></div></div><span className="navlabel">Workspace</span>
  {([['Roadmap', Map], ['Intake', Inbox], ['Release summary', Columns2], ['Records', Layers3], ['Activity', History]] as const).map(([p, I]) => <button key={p} className={'navitem ' + (page === p ? 'active' : '')} onClick={() => navigate(p)}><I size={17} />{p}</button>)}
  {page === 'Roadmap' && <section className="palette"><button className="paletteHeading" aria-label="Toggle canvas palette" aria-expanded={palette} onClick={()=>showPalette(!palette)}><span>Canvas palette</span>{palette?<PanelLeftClose size={15}/>:<PanelLeftOpen size={15}/>}</button>
  {palette && <div className="paletteItems">{paletteItems.map(([type,label,Icon])=><button className={'paletteItem pal-'+type} key={type} aria-label={'Add '+label} title={'Add '+label+' or drag onto canvas'} draggable onDragStart={e=>{e.dataTransfer.setData('application/toadmap-record',type);e.dataTransfer.effectAllowed='copy';}} onClick={()=>create(type)}><i><Icon size={16}/></i><b>{label}</b><Plus size={12}/></button>)}</div>}</section>}
- <div className="navfoot"><i />{storage.preview ? 'Browser demo' : 'Local PostgreSQL'}<small>Synthetic workspace</small></div></aside>
- <main><header className="top"><div className="crumb">Kestrel <ChevronRight size={13} /><b>{page}</b></div><div className="search"><Search size={15} /><select aria-label="Search record type" value={searchKind} onChange={e=>{setSearchKind(e.target.value as Kind|'');searching(true);}}><option value="">All types</option>{activeKinds.map(k=><option key={k} value={k}>{names[k]}</option>)}</select><input ref={search} placeholder="Find any record…" aria-label="Find any record" value={query} onFocus={() => searching(true)} onChange={e => {
+ <div className="navfoot"><i />{storage.preview ? 'Browser demo' : 'PostgreSQL'}<small>{identity.mode==='demo'?'Synthetic workspace':'Product workspace'}</small></div></aside>
+ <main><header className="top"><div className="crumb">{identity.name} <ChevronRight size={13} /><b>{page}</b></div><div className="search"><Search size={15} /><select aria-label="Search record type" value={searchKind} onChange={e=>{setSearchKind(e.target.value as Kind|'');searching(true);}}><option value="">All types</option>{activeKinds.map(k=><option key={k} value={k}>{names[k]}</option>)}</select><input ref={search} placeholder="Find any record…" aria-label="Find any record" value={query} onFocus={() => searching(true)} onChange={e => {
             Q(e.target.value);
             searching(true);
           }} /><kbd>⌘ K</kbd>
  {searchOpen && (query || searchKind) && <div className="results">{searchMatches.slice(0,12).map(x => <button key={x.id} onClick={() => select(x)}><b>{x.title}</b><small>{names[x.kind]}</small></button>)}{!searchMatches.length && <small>No matching records</small>}</div>}</div></header>
- <section className="heading"><div><div className="eyebrow"><span className="greenline" /> Kestrel workspace</div><h1>{page === 'Roadmap' ? 'Product roadmap' : page === 'Intake' ? 'Stakeholder intake' : page === 'Records' ? 'Record library' : page === 'Release summary' ? 'Release summary' : 'Workspace activity'}</h1></div><ScheduleAlerts s={s} alerts={alerts} select={a=>{P('Roadmap');sel(a.milestone.id);setAlertId(a.id);searching(false);J(null);}} /></section>
+ <section className="heading"><div><div className="eyebrow"><span className="greenline" /> {identity.name} workspace</div><h1>{page === 'Roadmap' ? 'Product roadmap' : page === 'Intake' ? 'Stakeholder intake' : page === 'Records' ? 'Record library' : page === 'Release summary' ? 'Release summary' : 'Workspace activity'}</h1></div><ScheduleAlerts s={s} alerts={alerts} select={a=>{P('Roadmap');sel(a.milestone.id);setAlertId(a.id);searching(false);J(null);}} /></section>
  {error && <div className="error" role="alert">{error} <button onClick={reload}>Reload workspace</button><button onClick={() => err('')}>Dismiss</button></div>}
  <div className="workarea"><section className="content">{page === 'Roadmap' ? <> <Board controls={<>
 <div className="toolbarActions">{canBack && <button className="btn" onClick={() => B(x => x + 1)}><ArrowLeft size={14} />Back</button>}{undo && <button className="btn" onClick={async () => {

@@ -8,6 +8,8 @@ For an agent arriving on another computer, read these in order:
 4. [ARCHITECTURE.md](ARCHITECTURE.md): module responsibilities and write paths.
 5. [DATA_MODEL.md](DATA_MODEL.md) and [API.md](API.md): data and command contracts.
 
+For a fresh non-demo workspace, use [WORK_LAPTOP_SETUP.md](WORK_LAPTOP_SETUP.md). For eventual hosted deployment, use [AWS_HOSTING_PLAN.md](AWS_HOSTING_PLAN.md); it is a plan, not deployed infrastructure.
+
 Additional references:
 
 - [OPERATIONS.md](OPERATIONS.md): private backup, transfer, restore and visibility changes.

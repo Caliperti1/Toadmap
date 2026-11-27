@@ -17,6 +17,7 @@ Deliver: runnable parser, source adapters, reusable validation, the embedded pac
 ## 2. What is implemented in Toadmap
 
 - React/TypeScript UI using React Flow; Fastify API with Drizzle and PostgreSQL 16.
+- Fresh named products use categories-only initialization; the original Kestrel demo remains separate. `workspace.info` holds product identity in PostgreSQL, added by `004_workspace_identity.sql`; business-record schema is still v3.
 - One workspace, one mutable plan; single-user local pilot. No production identity/RBAC or live Jira/SysML integration.
 - Local database UI: `http://localhost:4178`. Separate browser-storage demo: port 4179 or standalone HTML. These stores are independent.
 - Generic business records: `id`, `kind`, `title`, `notes`, `data`; optional server-generated `manifest` on stored snapshots/releases.
@@ -216,7 +217,7 @@ Current endpoints:
 
 - `GET /api/health`: database health.
 - `POST /api/intake`: constrained, atomic stakeholder questionnaire; see `src/intake.ts` for its request type. Does not accept this document’s package envelope and does not implement provenance/re-import support.
-- `GET /api/state`: `{schemaVersion, version, items, events}`. The API returns the latest 200 audit summaries, not the full audit archive.
+- `GET /api/state`: `{schemaVersion, version, workspace, items, events}`. `workspace` is persisted `{name, description, mode}` bootstrap metadata and is not imported through the record package. The API returns the latest 200 audit summaries, not the full audit archive.
 - `POST /api/command`: `{version, item, beforeCase?, needs?, confirmHorizon0?}`. A transaction checks workspace version, validates the complete next state, saves records/links/audit and advances version. Success returns the updated state. Stale version: 409; validation error: 422; mismatched request origin: 403.
 
 `item` is a **full record replacement**, not a partial patch. `needs` is a special Case/milestone ownership command, not an import batch. Supplying it defines that Case/milestone's selected Need set and moves omitted Case members into the queued intake Case (and clears their milestones); omitting milestone members only clears their milestone assignment. Do not use it as a generic list of newly imported Needs.

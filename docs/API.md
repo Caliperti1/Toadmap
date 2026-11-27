@@ -8,11 +8,13 @@ Fastify and the frontend share localhost:4178. These routes are for the local si
 |---|---|
 | `GET /` | Prebuilt server-mode application HTML |
 | `GET /api/health` | Database query succeeds → `{ "ok": true }` |
-| `GET /api/state` | Current `{ schemaVersion, version, items, events }`; latest 200 audit summaries |
+| `GET /api/state` | Current `{ schemaVersion, version, workspace, items, events }`; latest 200 audit summaries |
 | `POST /api/command` | Validated full-record save plus optional relationship/reorder instructions |
 | `POST /api/intake` | Atomic manual questionnaire submission to Queue |
 
 The current body limit is 150,000 bytes. There is no delete endpoint, bulk import route, provenance registry, source connector API or authentication endpoint.
+
+Server states include persisted `workspace: {name, description, mode}`. This is bootstrap metadata, not an editable planning record or a client-supplied command option. Current mode values are `demo` and `empty`; `empty` denotes non-demo initialization even after real records are added. There is no workspace rename endpoint.
 
 ## Ordinary command
 

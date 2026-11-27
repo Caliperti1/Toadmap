@@ -4,6 +4,7 @@
  * locks workspace row 1, checks the optimistic version, persists records/indexes/
  * audit atomically, and returns the next State. See docs/API.md and OPERATIONS.md.
  */
+import {bootstrapWorkspace,demoWorkspace,emptyWorkspace,verifyWorkspaceIdentity,workspaceInfoSchema} from '../src/workspace';
 import {applyIntake} from '../src/intake';
 import Fastify from 'fastify';
 import pg from 'pg';
@@ -33,11 +34,14 @@ async function indexLinks(tx: Tx, r: Item) {
 await db.transaction(async tx => {
   await tx.execute(sql`SELECT pg_advisory_xact_lock(741824)`);
   await tx.execute(sql.raw(await readFile('db/001_initial.sql', 'utf8')));
+  await tx.execute(sql.raw(await readFile('db/004_workspace_identity.sql','utf8')));
   if ((await tx.select().from(workspace)).length) {
     await tx.execute(sql`SELECT id FROM workspace WHERE id=1 FOR UPDATE`);
     const before = await load(tx);
+    verifyWorkspaceIdentity(before.workspace!,process.env);
+    await tx.update(workspace).set({info:before.workspace}).where(eq(workspace.id,1));
     const upgraded = migrateCategories(migrateNeedOwnership(migrateNeeds(before)));
-    const after = adjustDemoReleases(upgraded);
+    const after = before.workspace?.mode==='demo' ? adjustDemoReleases(upgraded) : upgraded;
     if (after !== upgraded) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('demo-r3-r4-2026-11-24',${JSON.stringify(upgraded)}::jsonb) ON CONFLICT(id) DO NOTHING`);
     if ((before.schemaVersion||1) < 2) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('independent-needs-v2',${JSON.stringify(before)}::jsonb) ON CONFLICT(id) DO NOTHING`);
     if ((before.schemaVersion||1) < 3) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('need-case-required-v3',${JSON.stringify(before)}::jsonb) ON CONFLICT(id) DO NOTHING`);
@@ -48,10 +52,11 @@ await db.transaction(async tx => {
     await tx.execute(sql.raw(await readFile('db/003_required_need_case.sql','utf8')));
     return;
   }
-  const state = seed();
+  const info=bootstrapWorkspace(process.env);
+  const state = info.mode==='demo' ? {...seed(),workspace:info} : emptyWorkspace(info);
   await tx.insert(workspace).values({
     id: 1,
-    version: state.version, schemaVersion:3
+    version: state.version, schemaVersion:3, info
   });
   await tx.insert(records).values(state.items);
   for (const r of state.items) await indexLinks(tx, r);
@@ -69,6 +74,7 @@ async function load(tx: Tx): Promise<State> {
   }).from(audit).orderBy(desc(audit.seq)).limit(200);
   return {
     version: w.version, schemaVersion:w.schemaVersion,
+    workspace:workspaceInfoSchema.parse(w.info ?? demoWorkspace),
     items: items.map(({
       manifest,
       ...row

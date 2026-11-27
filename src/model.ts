@@ -5,6 +5,7 @@
  * See docs/DATA_MODEL.md for identity, ownership, release and Queue invariants.
  */
 import { z } from 'zod';
+import type {WorkspaceInfo} from './workspace';
 export type Field = {
   key: string;
   label: string;
@@ -111,6 +112,7 @@ export type Event = {
   title: string;
 };
 export type State = {
+  workspace?: WorkspaceInfo;
   schemaVersion?: number;
   version: number;
   items: Item[];
@@ -454,6 +456,7 @@ export function apply(s: State, raw: unknown): State {
   }
   if (r.kind === 'release' && val(r, 'status') === 'Released') authored.manifest = JSON.stringify(items.filter(x => x.kind === 'revision' && val(x, 'release') === r.id || x.kind === 'change' && val(items.find(v => v.id === val(x, 'revision')), 'release') === r.id));
   let next: State = {
+    ...(s.workspace ? {workspace:s.workspace} : {}),
     schemaVersion: 3,
     version: s.version + 1,
     items,

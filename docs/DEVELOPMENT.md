@@ -8,6 +8,8 @@
 - Git and optionally GitHub CLI for repository work. No live external connector credentials are needed.
 - Commands use a POSIX shell. On Windows use WSL2 with Docker integration or an equivalent shell; do not translate destructive database commands casually.
 
+For a clean product database rather than the demo, follow [WORK_LAPTOP_SETUP.md](WORK_LAPTOP_SETUP.md). Do not use the default `npm run local` command to manage a named product installation.
+
 ## Install and build
 
 ```sh
@@ -33,11 +35,13 @@ For running Fastify outside Docker: build first, provide `DATABASE_URL` to a sep
 | `npm run check` | Typecheck → domain tests → build/UI smoke → browser tests |
 | `npm run test:db` | Disposable legacy-schema migration, API/constraint checks and restart |
 | `npm run test:db:current` | Same integration checks starting with a version-2 database |
+| `npm run test:workspace` | Disposable empty database, branding, intake, restart and backup/restore on ports 4191/4192 |
+| `npm run workspace -- --help` | Named product provisioning and lifecycle commands |
 | `npm run local` | Build/start the normal Compose deployment on localhost:4178 |
 | `npm run demo` | Serve the generated browser-storage demo on localhost:4179 |
 | `npm run backup` | Private custom-format PostgreSQL dump under ignored `backups/` |
 
-Run local database suites **serially**: both use host port 4189. They assign unique Compose project names and clean only the disposable volume with a trap. They do not touch the working `toadmap` volume. Never copy that test cleanup command into normal workspace maintenance.
+Run local database suites **serially**: both use host port 4189. They assign unique Compose project names and clean only the disposable volume with a trap. They do not touch the working `toadmap` volume. The separate workspace suite also uses isolated projects and cleans only those test volumes. Never copy that test cleanup command into normal workspace maintenance.
 
 ## Test map
 
@@ -54,7 +58,7 @@ Run local database suites **serially**: both use host port 4189. They assign uni
 
 ## CI
 
-`.github/workflows/ci.yml` runs on main pushes, pull requests and manual dispatch. It has read-only repository permissions and pins checkout/setup-node actions to commit IDs. The application job installs Node/dependencies/Chromium and runs `npm run check`. Two separate database jobs run legacy and v2 fixtures. They use separate runners, so their shared test port does not collide.
+`.github/workflows/ci.yml` runs on main pushes, pull requests and manual dispatch. It has read-only repository permissions and pins checkout/setup-node actions to commit IDs. The application job installs Node/dependencies/Chromium and runs `npm run check`. Two separate database jobs run legacy and v2 fixtures. They use separate runners, so their shared test port does not collide. A workspace job verifies the non-demo provisioning and private restore path, including browser branding against PostgreSQL.
 
 ## Common problems
 

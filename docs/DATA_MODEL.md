@@ -28,7 +28,7 @@ Every business record is an `Item`: globally unique `id`, immutable `kind`, `tit
 
 IDs match `[A-Za-z0-9_-]{1,90}`; titles are trimmed/nonempty and at most 180 characters; notes at most 8,000. Data scalars allow at most 2,000 characters; arrays at most 500 IDs. `src/model.ts` and its Zod schemas remain the exact authority.
 
-A `State` contains `schemaVersion`, optimistic `version`, `items` and audit-summary `events`. Schema version is currently **3**. Workspace version is a concurrency counter, not a release number, migration number or record revision.
+A `State` contains `schemaVersion`, optimistic `version`, `items`, audit-summary `events`, and optional `workspace` identity `{name, description, mode}`. Server responses include that identity; old browser payloads fall back to the demo identity. Schema version is currently **3**. Workspace version is a concurrency counter, not a release number, migration number or record revision.
 
 ## Invariants
 
@@ -46,7 +46,7 @@ A `State` contains `schemaVersion`, optimistic `version`, `items` and audit-summ
 
 | Table | Purpose |
 |---|---|
-| `workspace` | Singleton row (id=1), optimistic version and schema version |
+| `workspace` | Singleton row (id=1), optimistic version, schema version and JSONB `info` identity |
 | `planning_record` | Generic item storage; JSONB data; generated Case/milestone IDs |
 | `record_link` | Reference index with source/target FKs, rebuilt from declared fields |
 | `audit_event` | Append-only command history with before/after images |
@@ -61,6 +61,8 @@ A `State` contains `schemaVersion`, optimistic `version`, `items` and audit-summ
 1. `001_initial.sql`: base records, workspace, audit, links and migration-archive tables; historical relationship index.
 2. `migrate-needs.ts` converts legacy `caseNeed`/`scope` placements to independent Needs, preserving IDs for initial placements and deterministically creating additional identities. `002_independent_needs.sql` removes the legacy index, forbids retired kinds and adds ownership columns/checks.
 3. `migrate-need-ownership.ts` moves standalone Needs into a queued intake Case without changing their other fields. `003_required_need_case.sql` enforces required ownership. Current active state is version 3; manifests/snapshots retain their historical serialized contents.
+
+4. `004_workspace_identity.sql` adds JSONB `workspace.info`. Existing legacy installations retain the original Kestrel/demo identity; new empty-mode workspaces persist their configured product name. This additive metadata change does not increment business-record schema version 3. It does not rewrite business records.
 
 Category labels and synthetic R3/R4 adjustments have additional idempotent domain transforms; do not blindly replay them against arbitrary real data. Case POC, stakeholder function and revision-scope links are optional additive fields for existing records. The intake questionnaire can require a field without making that field mandatory for all historical Cases.
 

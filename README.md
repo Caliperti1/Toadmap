@@ -4,7 +4,21 @@ A local product-roadmap and stakeholder-intake application built with React, Rea
 
 The bundled Kestrel workspace is synthetic. This repository contains source and demo fixtures, **not the live database or workstation backups**. It is a single-user local pilot, not an authenticated production service.
 
-## Start on a new computer
+## Fresh product workspace on a work laptop
+
+Use the [work-laptop setup guide](docs/WORK_LAPTOP_SETUP.md) for a real product with a new isolated database and configurable branding:
+
+```sh
+git clone https://github.com/Caliperti1/Toadmap.git
+cd Toadmap
+npm ci
+npm run workspace -- init --id my-product --name "Actual product name" --port 4178
+npm run workspace -- start --id my-product
+```
+
+This creates only the roadmap categories, without Kestrel demo records. Product identity persists in PostgreSQL; the generated private database configuration stays under ignored `.workspaces/`. Use the workspace wrapper for restart, stop, backup and restore. The [AWS hosting plan](docs/AWS_HOSTING_PLAN.md) describes a later deployment and migration; no AWS infrastructure or production authentication is provisioned.
+
+## Run the synthetic demo on a new computer
 
 Install Docker with Compose v2, then:
 
@@ -53,6 +67,8 @@ Start with [AGENTS.md](AGENTS.md), then [the handoff](docs/HANDOFF.md). The [doc
 
 | Guide | Purpose |
 |---|---|
+| [Work laptop](docs/WORK_LAPTOP_SETUP.md) | Fresh product database, branding and lifecycle commands |
+| [AWS plan](docs/AWS_HOSTING_PLAN.md) | Proposed hosting, hardening, migration and rollback |
 | [Development](docs/DEVELOPMENT.md) | Setup, builds, tests, troubleshooting and CI |
 | [Architecture](docs/ARCHITECTURE.md) | Module map and read/write flows |
 | [Data model](docs/DATA_MODEL.md) | ERD, invariants and migration rules |
