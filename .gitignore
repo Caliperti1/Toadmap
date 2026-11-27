@@ -1,0 +1,25 @@
+# Dependencies and generated bundles
+node_modules/
+dist/
+/Toadmap-Demo.html
+
+# Local workspace data must never be published
+backups/
+artifacts/
+*.dump
+*.sql.gz
+*.sqlite*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Test output and workstation files
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,67 @@
+# Data model and migrations
+
+## Core relationships
+
+```mermaid
+erDiagram
+  CASE ||--o{ NEED : owns
+  CASE ||--o{ MILESTONE : contains
+  MILESTONE o|--o{ NEED : delivers
+  CATEGORY o|--o{ CAPABILITY : groups
+  CAPABILITY ||--o{ SUB_CAPABILITY : contains
+  CAPABILITY ||--o{ REVISION : versions
+  RELEASE o|--o{ REVISION : schedules
+  REVISION ||--o{ REVISION_SCOPE : includes
+  SUB_CAPABILITY ||--o{ REVISION_SCOPE : changes
+  NEED }o--o{ CAPABILITY : maps_to
+  NEED }o--o{ REVISION : requires
+  NEED }o--o{ REVISION_SCOPE : requires
+  NEED }o--o{ NEED : parent_trace
+  REVISION }o--o{ REVISION : prerequisites
+```
+
+`REVISION_SCOPE` is the record kind `change`. The retired kind `scope` was a milestone/Need assignment record and must not be authored. A queued Capability may lack category/type until promotion, hence optional category ownership in the diagram. The [parser handoff](Toadmap_Parser_Agent_Handoff.md) contains the complete field catalog and supporting records.
+
+## Representation
+
+Every business record is an `Item`: globally unique `id`, immutable `kind`, `title`, `notes`, and a `data` object. Server-generated historical records may also have a serialized `manifest`. Only declared field keys are accepted; reference targets must have the declared kind. Scalar data values are **strings**, including numeric estimates; multi-reference fields are arrays of ID strings. Dates are ISO `YYYY-MM-DD`. Missing is distinct from zero. Do not use titles as identity or insert arbitrary provenance blobs into `data`.
+
+IDs match `[A-Za-z0-9_-]{1,90}`; titles are trimmed/nonempty and at most 180 characters; notes at most 8,000. Data scalars allow at most 2,000 characters; arrays at most 500 IDs. `src/model.ts` and its Zod schemas remain the exact authority.
+
+A `State` contains `schemaVersion`, optimistic `version`, `items` and audit-summary `events`. Schema version is currently **3**. Workspace version is a concurrency counter, not a release number, migration number or record revision.
+
+## Invariants
+
+- Every Need owns exactly one Case and at most one milestone; that milestone must belong to its Case. Removing milestone allocation is allowed; orphaning a Need is not.
+- Case-level owner, POC, stakeholder function, source and group are inherited display context. Need reviewer/model/commit fields are Need-specific provenance and remain separate.
+- A scope item joins one revision and one sub-capability of the same Capability; that pair is unique. A revision may contain many distinct scope items.
+- Need parent graphs and revision prerequisite graphs are acyclic. Scope links imply their parent revision. Prerequisites must not be scheduled after their dependents.
+- Release sequence is globally unique; revision sequence is unique within its Capability. Epic keys are unique after trim/case normalization.
+- Queue is `placement: Queue` on Case/Capability. Missing placement means Roadmap. Queued Cases may omit owner/group in general authoring; manual Intake is intentionally stricter. Queued Capability revisions cannot be scheduled. Promotion requires ordinary classification fields.
+- Release planning hard demand uses qualifying committed Must Needs outside Queue. Alerts include active priorities but exclude Cut/Deferred/Rejected and queued demand; unknown dates are not proven lateness.
+- Released history is locked. Shipping checks scope maturity/evidence, blocking defects and named approvals. Snapshots are immutable. H0 confirmations are enforced in the domain API, not just a browser popup.
+- `plannedHours` and team-week `estimate` are separate units; there is no automatic conversion.
+
+## Physical PostgreSQL schema
+
+| Table | Purpose |
+|---|---|
+| `workspace` | Singleton row (id=1), optimistic version and schema version |
+| `planning_record` | Generic item storage; JSONB data; generated Case/milestone IDs |
+| `record_link` | Reference index with source/target FKs, rebuilt from declared fields |
+| `audit_event` | Append-only command history with before/after images |
+| `workspace_migration` | Full pre-conversion state archives and applied timestamps |
+
+`owner_case_id` is generated from `data.case` for Needs/milestones. `assigned_milestone_id` is generated from `data.milestone` for Needs. Deferred FKs plus a constraint trigger enforce target types and same-Case relationships at commit. A check enforces nonnull Case ownership for Needs. Domain validation covers additional rules SQL does not duplicate. Drizzle declarations do not describe every generated column/trigger: read `db/*.sql` too.
+
+`record_link` contains target IDs but not relationship field names; the record's `data` remains authoritative. Do not import/export the link index as business records.
+
+## Migration history and extension rules
+
+1. `001_initial.sql`: base records, workspace, audit, links and migration-archive tables; historical relationship index.
+2. `migrate-needs.ts` converts legacy `caseNeed`/`scope` placements to independent Needs, preserving IDs for initial placements and deterministically creating additional identities. `002_independent_needs.sql` removes the legacy index, forbids retired kinds and adds ownership columns/checks.
+3. `migrate-need-ownership.ts` moves standalone Needs into a queued intake Case without changing their other fields. `003_required_need_case.sql` enforces required ownership. Current active state is version 3; manifests/snapshots retain their historical serialized contents.
+
+Category labels and synthetic R3/R4 adjustments have additional idempotent domain transforms; do not blindly replay them against arbitrary real data. Case POC, stakeholder function and revision-scope links are optional additive fields for existing records. The intake questionnaire can require a field without making that field mandatory for all historical Cases.
+
+For a future migration: preserve an original snapshot, deterministically transform stable identities, validate the complete resulting graph, update indexes/audit/version atomically, then enforce new SQL constraints. Add tests for old fixtures, already-migrated fixtures, user-edited records and repeated restart. Never “migrate” by resetting to `seed()`.

@@ -1,0 +1,45 @@
+{
+  "name": "toadmap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/serve-demo.mjs",
+    "start": "tsx server/main.ts",
+    "local": "docker compose up --build -d --wait",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "npm run build && node scripts/ui-smoke.mjs",
+    "check": "npm run typecheck && npm test && npm run test:ui && npm run test:browser",
+    "test:db": "sh scripts/test-postgres.sh",
+    "test:db:current": "sh scripts/test-postgres.sh --current",
+    "backup": "sh scripts/backup-local.sh"
+  },
+  "dependencies": {
+    "@xyflow/react": "12.11.2",
+    "drizzle-orm": "0.45.2",
+    "fastify": "5.6.2",
+    "lucide-react": "0.468.0",
+    "pg": "8.16.3",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "tsx": "4.23.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.19.19",
+    "@types/pg": "8.15.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.3",
+    "typescript": "5.9.3",
+    "vitest": "2.1.9",
+    "jsdom": "25.0.1"
+  }
+}

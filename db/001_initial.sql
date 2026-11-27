@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS workspace(id integer PRIMARY KEY CHECK(id=1),version integer NOT NULL);
+CREATE TABLE IF NOT EXISTS planning_record(id text PRIMARY KEY,kind text NOT NULL,title text NOT NULL,notes text NOT NULL,manifest text,data jsonb NOT NULL);
+CREATE INDEX IF NOT EXISTS record_kind ON planning_record(kind);
+CREATE UNIQUE INDEX IF NOT EXISTS assigned_epic ON planning_record(upper(trim(data->>'epic'))) WHERE kind='revision' AND coalesce(data->>'epic','')<>'';
+CREATE UNIQUE INDEX IF NOT EXISTS case_demand ON planning_record((data->>'case'),(data->>'need')) WHERE kind='caseNeed';
+CREATE TABLE IF NOT EXISTS record_link(source text REFERENCES planning_record(id) ON DELETE CASCADE,target text REFERENCES planning_record(id),PRIMARY KEY(source,target));
+CREATE INDEX IF NOT EXISTS link_target ON record_link(target);
+CREATE TABLE IF NOT EXISTS audit_event(seq bigserial PRIMARY KEY,at timestamptz NOT NULL,action text NOT NULL,item text NOT NULL,title text NOT NULL,before jsonb,after jsonb);
+ALTER TABLE workspace ADD COLUMN IF NOT EXISTS schema_version integer NOT NULL DEFAULT 1;
+CREATE TABLE IF NOT EXISTS workspace_migration(id text PRIMARY KEY,applied_at timestamptz NOT NULL DEFAULT now(),before_state jsonb NOT NULL);
