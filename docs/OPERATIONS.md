@@ -34,7 +34,7 @@ docker compose -p toadmap-work up --build -d --wait
 
 If that project already contains application tables, stop and choose a **new** project name. Do not add `--clean`, delete volumes or overwrite the destination merely to bypass a restore error. `--single-transaction` keeps a failed restore from leaving a partial application schema. This backup/restore path is PostgreSQL 16 to PostgreSQL 16 as configured in Compose.
 
-Then open localhost:4178 and verify familiar Cases, milestones and release allocations. Check Activity. For ongoing commands on this installation, keep using `-p toadmap-work` or set `COMPOSE_PROJECT_NAME=toadmap-work`; otherwise Compose targets a different volume. Future backups can use:
+Then open localhost:4178 and verify familiar Cases, milestones and Product Increment allocations. Check Activity. For ongoing commands on this installation, keep using `-p toadmap-work` or set `COMPOSE_PROJECT_NAME=toadmap-work`; otherwise Compose targets a different volume. Future backups can use:
 
 ```sh
 COMPOSE_PROJECT_NAME=toadmap-work npm run backup
@@ -69,3 +69,5 @@ gh repo edit Caliperti1/Toadmap --visibility private --accept-visibility-change-
 ```
 
 This is a manual owner action, **not** part of startup or CI. A private repository then requires an authorized GitHub account/SSH key/token for fetch and push. No open-source license has been chosen for the application; dependency license obligations remain separate.
+
+The PI title upgrade archives the pre-upgrade state as `product-increment-titles-v1` in PostgreSQL and `.before-product-increments` in browser localStorage. Retain ordinary private backups when upgrading; captured manifests and audit history are not rewritten.

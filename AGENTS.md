@@ -11,9 +11,9 @@ This is a TypeScript/React Flow application with two independent stores: Postgre
 - Each Need has one stable identity, exactly one owning Case, and at most one milestone in that Case. Similar Needs may share capability links but never shared placement identity. `caseNeed` and `scope` are retired kinds, retained only to read migrations.
 - Case owner, contact (`poc`), stakeholder function and source are inherited context. Do not copy them onto each Need.
 - A revision scope item is kind `change`, joining one revision and one persistent sub-capability. Needs may require revisions or individual scope items; scope links imply their parent revision and prerequisites.
-- Queue is `data.placement`, not a category/group/release. Empty placement means Roadmap. Queued Capability revisions cannot have release assignments. Queued Case demand does not drive active schedule alerts/hard demand. Release lines stop above the Case queue.
-- Intake submissions save atomically. Needs start Candidate / Proposed, under a Case; do not auto-map or promise releases. The current endpoint is not the future general bulk importer.
-- Preserve released records/manifests/snapshots and Horizon 0 confirmation. Hours and team-weeks are different fields, not implicit conversions. Unknown values are not zero.
+- Queue is `data.placement`, not a category/group/Product Increment. Empty placement means Roadmap. Queued Capability revisions cannot have Product Increment assignments. Queued Case demand does not drive active schedule alerts/hard demand. Product Increment lines stop above the Case queue.
+- Intake submissions save atomically. Needs start Candidate / Proposed, under a Case; do not auto-map or promise Product Increments. The current endpoint is not the future general bulk importer.
+- Preserve delivered records/manifests/snapshots and Horizon 0 confirmation. Hours and team-weeks are different fields, not implicit conversions. Unknown values are not zero.
 - Focus/expansion, theme and timeline extension are view preferences; selecting a record must not rewrite business records.
 
 ## Work in the correct layer

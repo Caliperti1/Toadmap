@@ -1,6 +1,6 @@
 # Toadmap parser and intake-agent handoff
 
-Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, user-authored titles/notes, audit history and manifests are preserved. Technical catalogs below retain the wire names for compatibility.
+Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, custom titles/notes, audit history and manifests are preserved. Conventional titles such as `R4` are upgraded to `PI4`; capability revisions retain r1/r2 labels. Technical catalogs below retain the wire names for compatibility.
 
 Date: 2026-11-25. Domain schema version: **3**. Queue-enabled schema profile: **toadmap-required-case-2026-11-25**. Proposed interchange format version: **1**.
 
@@ -22,16 +22,16 @@ Deliver: runnable parser, source adapters, reusable validation, the embedded pac
 - Fresh named products use categories-only initialization; the original Kestrel demo remains separate. `workspace.info` holds product identity in PostgreSQL, added by `004_workspace_identity.sql`; business-record schema is still v3.
 - One workspace, one mutable plan; single-user local pilot. No production identity/RBAC or live Jira/SysML integration.
 - Local database UI: `http://localhost:4178`. Separate browser-storage demo: port 4179 or standalone HTML. These stores are independent.
-- Generic business records: `id`, `kind`, `title`, `notes`, `data`; optional server-generated `manifest` on stored snapshots/releases.
+- Generic business records: `id`, `kind`, `title`, `notes`, `data`; optional server-generated `manifest` on stored snapshots/Product Increments.
 - Cases and Capabilities now support `data.placement = "Queue" | "Roadmap"`. Omitted/empty placement means Roadmap for backward compatibility.
 - Collapsible Case queue is the final Need map section; collapsible Capability queue is an undated column to the right of the roadmap. Navigation shortcuts open either queue.
-- Queued Cases retain their Needs and milestones. Their demand is excluded from active schedule alerts and hard-demand calculations until promoted. Queue tiles do not represent release/date positioning.
-- Queued Capabilities can be incomplete and have unscheduled revisions. No revision under a queued Capability may have a release assignment. Moving a scheduled Capability into Queue fails; it does not silently erase release assignments. Released history remains locked.
+- Queued Cases retain their Needs and milestones. Their demand is excluded from active schedule alerts and hard-demand calculations until promoted. Queue tiles do not represent Product Increment/date positioning.
+- Queued Capabilities can be incomplete and have unscheduled revisions. No revision under a queued Capability may have a Product Increment assignment. Moving a scheduled Capability into Queue fails; it does not silently erase Product Increment assignments. Delivered history remains locked.
 - Every Need must belong to one Case, with at most one milestone in that Case. Case owner, point of contact (`poc`), source and group are shown as inherited context; do not duplicate them on Needs. Need-specific reviewer/model provenance remains on the Need. Removing a Need through Case management moves it to a queued intake Case and clears its milestone.
-- The Intake tab provides a stakeholder questionnaire for a new queued Case with up to ten Needs, or Needs for an existing queued Case. `POST /api/intake` saves this constrained questionnaire atomically; it is not the generic package-upload receiver proposed below. It accepts no capability mappings, releases or other imported kinds.
+- The Intake tab provides a stakeholder questionnaire for a new queued Case with up to ten Needs, or Needs for an existing queued Case. `POST /api/intake` saves this constrained questionnaire atomically; it is not the generic package-upload receiver proposed below. It accepts no capability mappings, Product Increments or other imported kinds.
 - Search can be scoped by record type, and the entire Need map can be collapsed.
-- Need-to-Capability links, whole-revision requirements, individual revision-scope requirements, parent Need traces, revision prerequisites, milestone risk, release planning, and conflict alerts are implemented.
-- Scope links inherit the parent revision's release and prerequisites. Scope-level focus shows directly mapped Needs and parent context.
+- Need-to-Capability links, whole-revision requirements, individual revision-scope requirements, parent Need traces, revision prerequisites, milestone risk, Product Increment planning, and conflict alerts are implemented.
+- Scope links inherit the parent revision's Product Increment and prerequisites. Scope-level focus shows directly mapped Needs and parent context.
 - Automatic focus and light/dark mode are browser preferences, not imported business records.
 
 No existing workspace records should be replaced simply to match a new source. No mass-upload UI, batch-import endpoint, provenance registry, import-job table, suggestion-review engine or conflict-resolution UI is implemented yet.
@@ -48,8 +48,8 @@ erDiagram
     CATEGORY ||--o{ CAPABILITY : category
     CAPABILITY ||--o{ SUB_CAPABILITY : capability
     CAPABILITY ||--o{ CAPABILITY_REVISION : capability
-    RELEASE o|--o{ CAPABILITY_REVISION : release
-    RELEASE o|--o{ MILESTONE : explicit_release
+    PRODUCT_INCREMENT o|--o{ CAPABILITY_REVISION : schedules
+    PRODUCT_INCREMENT o|--o{ MILESTONE : explicit_product_increment
     CAPABILITY_REVISION ||--o{ REVISION_SCOPE_ITEM : revision
     SUB_CAPABILITY ||--o{ REVISION_SCOPE_ITEM : subcap
     EVIDENCE o|--o{ REVISION_SCOPE_ITEM : evidence
@@ -65,7 +65,7 @@ erDiagram
 
 ```mermaid
 erDiagram
-    RELEASE ||--o{ BUILD : released_baseline
+    PRODUCT_INCREMENT ||--o{ BUILD : delivered_baseline
     BUILD }o--o{ CAPABILITY_REVISION : qualified_preview
     BUILD o|--o{ MILESTONE : deliverable
     CASE ||--o{ DEPLOYMENT : case
@@ -95,7 +95,7 @@ type Item = {
 - Record kind is immutable. Title is trimmed, nonempty, at most 180 characters. Notes is a required string, possibly empty, at most 8,000 characters.
 - Data scalar values are strings, including numbers. Arrays contain reference-ID strings, at most 500 elements; each element at most 90 characters. Scalar data strings are at most 2,000 characters.
 - Dates are real ISO calendar dates `YYYY-MM-DD`. Missing optional scalars are omitted or `""`; missing arrays are omitted or `[]`. Do not emit null, booleans, objects or numeric JSON values inside `data`.
-- Numeric fields must be nonnegative; revision and release sequences are positive integers. Normalize numeric strings into plain decimal form.
+- Numeric fields must be nonnegative; revision and Product Increment sequences are positive integers. Normalize numeric strings into plain decimal form.
 - Only declared keys are accepted in `data`. Keep extraction metadata and arbitrary source fields in the package envelope/provenance, not in record data.
 - `estimate`, `capacity`, `reserve`: team-weeks. `plannedHours`: separate hours; never infer hours from team-weeks. Missing is different from zero.
 - `manifest`, audit, workspace version, link indexes and migration archives are application-owned, not ingestion inputs.
@@ -106,19 +106,19 @@ The field catalog below is generated from the implementation. `required` describ
 |---|---|---|
 | `case` | Case | `placement`, `group*`, `owner*`, `poc`, `stakeholderTeam`, `value` (numeric string), `source`, `introduced` (date), `rank` (numeric string) |
 | `need` | Need | `status*`, `model`, `commit`, `reviewer`, `case*` → case, `milestone` → milestone, `priority*`, `disposition*`, `capabilities[]` → capability, `revisions[]` → revision, `revisionScopes[]` → change, `positionOn` (date), `reason`, `parents[]` → need |
-| `milestone` | Milestone | `case*` → case, `due*` (date), `dateKind*`, `build` → build, `release` → release |
+| `milestone` | Milestone | `case*` → case, `due*` (date), `dateKind*`, `build` → build, `release` → `release` |
 | `category` | Capability category | None; use the record title. |
 | `capability` | Capability | `placement`, `category*` → category, `type*` |
 | `subcap` | Sub-capability | `capability*` → capability |
-| `revision` | Capability revision | `capability*` → capability, `sequence*` (numeric string), `release` → release, `epic`, `maturity*`, `requires[]` → revision, `estimate` (numeric string), `plannedHours` (numeric string), `model` |
+| `revision` | Capability revision | `capability*` → capability, `sequence*` (numeric string), `release` → `release`, `epic`, `maturity*`, `requires[]` → revision, `estimate` (numeric string), `plannedHours` (numeric string), `model` |
 | `change` | Revision scope item | `revision*` → revision, `subcap*` → subcap, `action*`, `maturity*`, `evidence` → evidence |
-| `release` | Release | `sequence*` (numeric string), `guideX` (numeric string), `status*`, `developmentStart` (date), `feasible` (date), `forecast` (date), `capacity` (numeric string), `reserve` (numeric string), `product`, `engineering` |
+| `release` | Product Increment | `sequence*` (numeric string), `guideX` (numeric string), `status*`, `developmentStart` (date), `feasible` (date), `forecast` (date), `capacity` (numeric string), `reserve` (numeric string), `product`, `engineering` |
 | `deployment` | Deployment | `case*` → case, `build*` → build, `installed*` (date) |
 | `evidence` | Evidence | `source*`, `reviewer*`, `observed*` (date) |
 | `defect` | Defect | `revision*` → revision, `build` → build, `severity*`, `status*`, `waiver` |
 | `snapshot` | Plan snapshot | `status*`, `product`, `engineering` |
 | `mapping` | Need coverage mapping | `need*` → need, `capability*` → capability, `subcap` → subcap, `reviewer*` |
-| `build` | Build (archived UI) | `base*` → release, `built*` (date), `preview[]` → revision, `qualification*`, `source*` |
+| `build` | Build (archived UI) | `base*` → `release`, `built*` (date), `preview[]` → revision, `qualification*`, `source*` |
 
 ### Enumerations (exact spelling)
 
@@ -162,15 +162,15 @@ Case `stakeholderTeam` is optional for general authoring/imports and required by
 1. Case ownership is required and singular for every Need, including queued intake. A Need's optional milestone must belong to the same Case. Case and milestone editors update these relationships atomically.
 2. All reference targets must exist with the correct kind in the final graph. Identical titles never imply identical IDs.
 3. Scope sub-capability and revision must belong to the same Capability. Unique pair: `(revision, subcap)`.
-4. Release sequence is globally unique; revision sequence is unique within its Capability. Jira Epic keys are unique across revisions after trim/case normalization.
-5. Need parent and revision prerequisite graphs cannot contain cycles. Scheduled prerequisites must be in the same or an earlier release sequence. A scope requirement implicitly includes its parent revision and that revision's prerequisite closure.
-6. Accepted Needs require model reference, commit and reviewer. Tested/Released scope items require evidence. Waived defects require waiver rationale. Approved snapshots require both approvers.
-7. Shipping a release requires named Product/Engineering approvals, tested revisions and scope items with evidence, and no open blocking defects. The command promotes maturity and captures a manifest. Do not import a `Released` status as an ordinary field update to bypass this process.
-8. Released releases/revisions/scope and existing snapshots are locked. Some released identity fields are also protected. Queuing does not bypass these rules.
+4. Product Increment sequence is globally unique; revision sequence is unique within its Capability. Jira Epic keys are unique across revisions after trim/case normalization.
+5. Need parent and revision prerequisite graphs cannot contain cycles. Scheduled prerequisites must be in the same or an earlier Product Increment sequence. A scope requirement implicitly includes its parent revision and that revision's prerequisite closure.
+6. Accepted Needs require model reference, commit and reviewer. Tested/Delivered scope items require evidence. Waived defects require waiver rationale. Approved snapshots require both approvers.
+7. Shipping a Product Increment requires named Product/Engineering approvals, tested revisions and scope items with evidence, and no open blocking defects. The command promotes maturity and captures a manifest. Do not import a `Released` status as an ordinary field update to bypass this process.
+8. Delivered Product Increments/revisions/scope and existing snapshots are locked. Some delivered identity fields are also protected. Queuing does not bypass these rules.
 9. H0 work changes require explicit confirmation in the current command API. A bulk receiver must not set `confirmHorizon0: true` indiscriminately. New queued intake should not alter active work.
 10. Delivery date is `max(feasible, forecast)` for nonempty ISO dates. A missing date remains unknown. Estimates, dates, maturity and reviews must not be inferred from missing values.
-11. Active milestone hard-demand status uses Committed Must Needs. The small late-release alert counter is broader: it counts dated conflicts for active Needs across priorities, excluding Cut/Deferred/Rejected Needs and queued Cases. Timely qualified archived Build coverage can suppress a release conflict. These outputs are derived, not import fields.
-12. Queued Cases can omit owner/group; queued Capabilities can omit category/type. Promotion requires these fields. Revisions under queued Capabilities cannot have a release. Source release plans belong in proposals until Product accepts them.
+11. Active milestone hard-demand status uses Committed Must Needs. The small late-Product Increment alert counter is broader: it counts dated conflicts for active Needs across priorities, excluding Cut/Deferred/Rejected Needs and queued Cases. Timely qualified archived Build coverage can suppress a Product Increment conflict. These outputs are derived, not import fields.
+12. Queued Cases can omit owner/group; queued Capabilities can omit category/type. Promotion requires these fields. Revisions under queued Capabilities cannot have a Product Increment. Source Product Increment plans belong in proposals until Product accepts them.
 
 ## 5. Physical storage and current API
 
@@ -231,7 +231,7 @@ Repository integration map (relative to the Toadmap repository):
 - `src/model.ts`: kinds, fields, record/command validation, queue rules, scheduling, ownership and write commands.
 - `src/canvas.ts`, `src/Board.tsx`: placement/focus/layout, queue views.
 - `src/Editor.tsx`, `src/main.tsx`: manual editing and promotion.
-- `src/alerts.ts`, `src/planning.ts`: derived schedule alerts/release briefs.
+- `src/alerts.ts`, `src/planning.ts`: derived schedule alerts/Product Increment briefs.
 - `server/main.ts`, `server/schema.ts`: API, transactions, persistence.
 - `db/001_initial.sql`, `db/002_independent_needs.sql`, `db/003_required_need_case.sql`: physical tables and ownership constraints.
 - `tests/queue.test.ts`, `tests/scope-needs.test.ts`, `tests/meeting.spec.ts`, `scripts/test-postgres.sh`: regression/integration examples.
@@ -248,11 +248,11 @@ The following policy is deliberately stricter than ordinary Toadmap authoring:
 - A new imported Need is `Candidate` and `Proposed`, with no automatic Capability/revision/scope mapping. Put suggested links in `proposals`; Product establishes the live links.
 - Retain source-backed priority. If missing, the recommended intake default is `Should`, documented as a default in the report; never infer Must/Committed.
 - Every intake Need belongs to a queued Case. If no real Case can be established, create a clearly labeled **Unassigned intake — source/batch** queued container. This is an intake placeholder, not an inferred business Case. Product may reassign the Need later. Keep stable IDs for those containers across repeated imports.
-- Revisions and scope items are `Proposed`; revisions have no release assignment. Preserve source maturity/estimates/planned release facts as proposals when unreviewed. Known estimates may be recorded only with source provenance, not computed guesses.
+- Revisions and scope items are `Proposed`; revisions have no Product Increment assignment. Preserve source maturity/estimates/planned Product Increment facts as proposals when unreviewed. Known estimates may be recorded only with source provenance, not computed guesses.
 - Imported sub-capabilities and revisions must resolve to a queued Capability. A proposed modification to an existing active Capability belongs in suggestions/review staging, not a duplicate hidden mutation of its active roadmap data.
 - Milestones remain inside a queued Case. A real due date and date kind are required to materialize a milestone. Do not invent a deadline or substitute today's date. Missing-date source facts remain unresolved/proposed until reviewed.
 - Preserve source Case/Need ownership when explicit. Similar descriptions are not proof of shared identity or ownership. Never duplicate a Need across Cases; create independent Needs for genuinely distinct source requirements and retain traceable provenance.
-- Build/deployment history, releases, snapshots, defects and reviewed mappings remain outside the initial automated intake profile. Preserve those source facts in the source report/staging and use a separately reviewed extension when needed. Do not silently drop them. The current domain catalog still documents them for that future extension.
+- Build/deployment history, Product Increments, snapshots, defects and reviewed mappings remain outside the initial automated intake profile. Preserve those source facts in the source report/staging and use a separately reviewed extension when needed. Do not silently drop them. The current domain catalog still documents them for that future extension.
 - Reference categories already in the destination, or leave classification empty. Do not create duplicate categories from spelling variations.
 
 Package properties:
@@ -1369,9 +1369,9 @@ Recommended API: separate preview and commit endpoints, for example `/api/import
 2. Parse into a staging representation; validate IDs, kinds, sizes, enums, true dates, units, source provenance and root queue placement. Resolve all references against batch + destination and check graph invariants before writing. Report errors with source record/file/row/field coordinates.
 3. Preview creates, unchanged records, proposed field updates, conflicts and unresolved facts. Keep relationship suggestions separate from live Need mappings.
 4. Commit under the existing workspace lock and optimistic version check. Validate the complete final graph, not one row at a time against a partially loaded batch. Write business records, reference indexes, audit entries, provenance/import-job state and workspace version in one transaction. Define/import the additional provenance/job storage explicitly; it does not exist today.
-5. Do not try to solve reference ordering by applying full imports blindly through `POST /api/command`. Required references can arrive later in a file. A receiver can stage roots first or materialize the complete candidate state; commit only after full validation. Respect domain release gates rather than calling low-level persistence alone.
+5. Do not try to solve reference ordering by applying full imports blindly through `POST /api/command`. Required references can arrive later in a file. A receiver can stage roots first or materialize the complete candidate state; commit only after full validation. Respect domain Product Increment gates rather than calling low-level persistence alone.
 6. Record an idempotency key plus content digest. Replaying an identical committed package is a no-op; reuse of the same key for different content is a conflict. Provide a backup/export and import audit before mutation. Roll back all writes if any validation/database step fails.
-7. Do not silently delete missing records, clear existing links, change record kinds, reopen released history, bypass H0 confirmation or promote queued records. Raise a review conflict instead.
+7. Do not silently delete missing records, clear existing links, change record kinds, reopen delivered history, bypass H0 confirmation or promote queued records. Raise a review conflict instead.
 8. Handle large files deliberately: bounded file/record/field sizes, staging and progress reporting; a new batch request must not blindly reuse the current 150 KB command limit. Preserve atomicity even if upload transport is chunked.
 9. Use the destination workspace's real authentication and authorization. CORS/origin checking is not authentication. Do not expose the unauthenticated local demo API as an external import service.
 10. After successful intake, route new Cases and Capabilities into their respective queues. Need mappings and roadmap promotion remain Product actions. Return IDs and source-linked counts for created, unchanged, staged/conflicted and rejected records.
@@ -1387,15 +1387,15 @@ Product review sequence: open queued Case → verify independent Needs and miles
 - Cases/Capabilities enter Queue; unclassified queue roots validate, but promotion without mandatory fields fails.
 - Unowned source Needs use an explicitly named intake container rather than an invented business Case.
 - Known milestone dates retain source meaning; missing/ambiguous dates become unresolved, never fabricated.
-- Whole-revision and scope proposals resolve to the correct kinds; approved scope links inherit revision release/prerequisites.
+- Whole-revision and scope proposals resolve to the correct kinds; approved scope links inherit revision Product Increment/prerequisites.
 - Reject wrong-kind/missing references, duplicate IDs, duplicate revision numbers, duplicate scope pairs, cycles and cross-Case milestone assignments.
-- Queue Capability revisions are unscheduled. Scheduled/released parent records cannot be hidden by queuing them. Queued Cases do not introduce active schedule alerts.
+- Queue Capability revisions are unscheduled. Scheduled/delivered parent records cannot be hidden by queuing them. Queued Cases do not introduce active schedule alerts.
 - Suggested mappings remain proposals until Product accepts them; uncertainty is visible with source evidence.
 - Reimport preserves Product edits, promoted placement and confirmed links; updates become conflicts/proposals when necessary.
 - Missing source records do not cause deletion; partial files do not clear relationships.
 - Receiver preview makes no writes; failed commit is atomic; stale workspace version produces a conflict; identical retry is a no-op.
 - All stored records and source/proposal metadata survive application/database restart, with audit traceability.
-- Existing release locks, H0 confirmation, same-Case ownership and export/restore paths continue to work.
+- Existing Product Increment locks, H0 confirmation, same-Case ownership and export/restore paths continue to work.
 
 ## 10. First questions to resolve in the destination workspace
 

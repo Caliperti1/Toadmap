@@ -8,6 +8,15 @@ let s=await load();const id='check-'+process.env.TOADMAP_CHECK_ID,title='Integra
 const write=(version,item,options={})=>fetch(base+'/api/command',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({version,item,...options})});
 const save=async(item,options={})=>{const r=await write(s.version,item,options);assert.equal(r.status,200,await r.clone().text());s=await r.json();return s.items.find(n=>n.id===item.id);};
 try {
+  const renamed=await client.query("SELECT before_state FROM workspace_migration WHERE id='product-increment-titles-v1'");
+  assert.equal(renamed.rowCount,1);
+  assert.equal(renamed.rows[0].before_state.items.find(r=>r.id==='r4').title,'R4');
+  for (const old of renamed.rows[0].before_state.items.filter(r=>r.kind==='release')) {
+    const current=s.items.find(r=>r.id===old.id);
+    assert.equal(current.title,'PI'+old.data.sequence);
+    assert.equal(current.manifest,old.manifest);
+  }
+  assert.equal((await client.query("SELECT count(*)::int AS count FROM audit_event WHERE action='Renamed Product Increment'")).rows[0].count,4);
   assert.equal(s.schemaVersion,3);assert.ok(!s.items.some(r=>['caseNeed','scope'].includes(r.kind)));
   const correction=await client.query("SELECT before_state FROM workspace_migration WHERE id='demo-r3-r4-2026-11-24'");
   assert.equal(correction.rowCount,1);
@@ -19,7 +28,7 @@ try {
   const archived=await client.query("SELECT before_state FROM workspace_migration WHERE id='independent-needs-v2'");
   assert.equal(archived.rowCount,1);assert.ok(archived.rows[0].before_state.items.some(r=>r.kind==='caseNeed'));
   for(const kind of ['release','revision','milestone','build']) for(const r of archived.rows[0].before_state.items.filter(r=>r.kind===kind)) {
-    if(!['r4','map1','work1','health1','wren1','b0','b1','b2'].includes(r.id) && (process.argv[2]!=='verify' || !['r5','health1'].includes(r.id))) assert.deepEqual(s.items.find(n=>n.id===r.id),r);
+    if(!['r4','map1','work1','health1','wren1','b0','b1','b2'].includes(r.id) && (process.argv[2]!=='verify' || !['r5','health1'].includes(r.id))) assert.deepEqual(s.items.find(n=>n.id===r.id),r.kind==='release'?{...r,title:'PI'+r.data.sequence}:r);
   }
   if(process.argv[2]==='verify') {
     assert.equal(s.items.find(n=>n.id===id+'-intake-case').data.placement,'Queue');

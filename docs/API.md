@@ -1,6 +1,6 @@
 # Current API
 
-Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, user-authored titles/notes, audit history and manifests are preserved. Technical catalogs below retain the wire names for compatibility.
+Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, custom titles/notes, audit history and manifests are preserved. Conventional titles such as `R4` are upgraded to `PI4`; capability revisions retain r1/r2 labels. Technical catalogs below retain the wire names for compatibility.
 
 Fastify and the frontend share localhost:4178. These routes are for the local single-workspace pilot; there is no production authentication or role enforcement. Writes reject a mismatched Origin when supplied. This is not a substitute for authentication. Host binding defaults to loopback outside Docker; Compose publishes only loopback.
 
@@ -81,7 +81,7 @@ The exact schema is `intakeSchema` in `src/intake.ts`. Submit exactly one of `ca
 
 `introduced` comes from the submitting browser's calendar date. The server records actual audit timestamps. The function, owner, POC, group, problem and outcome are required for a new questionnaire Case. `source` and `timing` accept empty strings. Groups are `Active Licenses`, `Program`, `Opportunity`, `Strategic initiative`, `Tech Debt`; functions are listed in `stakeholderTeams`. Need notes here are required acceptance/context text, at most 2,000 characters; priorities are Must/Should/Stretch.
 
-The server builds Case notes from problem/outcome/timing, puts the Case in Queue and creates Needs with Candidate/Proposed defaults and that Case owner. It rejects arbitrary mappings, releases, status overrides or extra payload keys. For an existing queued Case, replace `case` with `caseId`; its metadata is not edited. A Case promoted since the form opened will be rejected.
+The server builds Case notes from problem/outcome/timing, puts the Case in Queue and creates Needs with Candidate/Proposed defaults and that Case owner. It rejects arbitrary mappings, Product Increments, status overrides or extra payload keys. For an existing queued Case, replace `case` with `caseId`; its metadata is not edited. A Case promoted since the form opened will be rejected.
 
 The entire submission validates before persistence. On failure, no Case/Need subset is saved. Successful submissions append audit entries labeled `Submitted through intake`. There is no durable idempotency receipt: a repeated already-created ID is rejected, and a lost response may require inspecting Queue before retrying. The frontend retains typed fields during a failed submission and refreshes the workspace version when possible; it does not persist drafts across navigation/reload.
 

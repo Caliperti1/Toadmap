@@ -232,7 +232,9 @@ test('release summary follows allocations and Horizon 0 warns before saving acti
   await expect(page.getByRole('alert')).toContainText('No changes saved');
   await expect.poll(async () => (await marker.boundingBox())!.x).toBeCloseTo(markerBefore.x, 0);
   await page.getByRole('button',{name:'Dismiss',exact:true}).click();
-  await expect(page.getByRole('button', {name:'Add Product Increment',exact:true})).toBeVisible();
+  await page.getByRole('button', {name:'Add Product Increment',exact:true}).click();
+  await expect(page.getByLabel('Title',{exact:true})).toHaveValue('PI7');
+  await page.getByRole('button',{name:'Close editor',exact:true}).click();
   await expect(page.locator('.horizon1')).toHaveAttribute('aria-label', 'H1 · 0–3 months after Product Increment');
   await expect(page.locator('.legend')).toContainText('Delivered');
   await page.getByRole('button',{name:'Product Increment summary',exact:true}).click();
@@ -268,8 +270,10 @@ test('upgrades browser storage once and retains the complete legacy backup', asy
   await page.addInitScript(value => {if(!localStorage.getItem('toadmap.synthetic.v1')) localStorage.setItem('toadmap.synthetic.v1',JSON.stringify(value));},old);
   await page.goto(pathToFileURL(resolve('dist/Toadmap-Demo.html')).href);
   await page.locator('[data-record="need-birch2-battery"]').waitFor();
-  const read=() => page.evaluate(() => ({state:JSON.parse(localStorage.getItem('toadmap.synthetic.v1')!),backup:JSON.parse(localStorage.getItem('toadmap.synthetic.v1.before-independent-needs')!)}));
+  const read=() => page.evaluate(() => ({state:JSON.parse(localStorage.getItem('toadmap.synthetic.v1')!),backup:JSON.parse(localStorage.getItem('toadmap.synthetic.v1.before-independent-needs')!),piBackup:JSON.parse(localStorage.getItem('toadmap.synthetic.v1.before-product-increments')!)}));
   const first=await read();
+  expect(first.state.items.find((r:{id:string})=>r.id==='r4').title).toBe('PI4');
+  expect(first.piBackup.items.find((r:{id:string})=>r.id==='r4').title).toBe('R4');
   expect(first.backup).toEqual(old);expect(first.state.schemaVersion).toBe(3);
   expect(first.state.items.filter((r:{kind:string})=>['caseNeed','scope'].includes(r.kind))).toHaveLength(0);
   await page.reload();await page.locator('[data-record="need-birch2-battery"]').waitFor();

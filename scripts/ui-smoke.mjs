@@ -93,7 +93,7 @@ assert.match(d.querySelector('[role=status]').textContent, /Tern acceptance/);
 assert.equal(record('b1'), null);
 await click(record('birch2'));
 assert.match(d.querySelector('.drawer .infobox').textContent, /At risk/);
-assert.match(d.querySelector('.drawer .infobox').textContent, /Tern adapter rev 1.*R6.*2027-05-21.*2027-03-15/);
+assert.match(d.querySelector('.drawer .infobox').textContent, /Tern adapter rev 1.*PI6.*2027-05-21.*2027-03-15/);
 await click(button('Undo'));
 assert.match(d.querySelector('.drawer .infobox').textContent, /Potentially feasible/);
 await click(button('Records'));

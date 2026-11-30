@@ -1,6 +1,6 @@
 # Provision a fresh product workspace on the work laptop
 
-This starts a **new product database**, not a copy of Kestrel. It creates only the eight roadmap categories. Cases, Needs, milestones, Capabilities, revisions, releases and audit history start empty. The existing demo setup remains available separately.
+This starts a **new product database**, not a copy of Kestrel. It creates only the eight roadmap categories. Cases, Needs, milestones, Capabilities, revisions, Product Increments and audit history start empty. The existing demo setup remains available separately.
 
 ## 1. Install prerequisites and clone
 
@@ -40,7 +40,7 @@ The name and mode are initialization inputs, not a reset/rename switch. Restarti
 npm run workspace -- status --id my-product
 ```
 
-Check the sidebar product name. The Roadmap should show empty categories and queues, with no R3/R4 or Kestrel examples. Visit **Intake** to submit your first candidate Case and Needs, or use the canvas palette to add Capabilities and release lines. Assign Needs to Capabilities during Product review. The application does not invent initial releases or a baseline for a fresh product.
+Check the sidebar product name. The Roadmap should show empty categories and queues, with no PI3/PI4 or Kestrel examples. Visit **Intake** to submit your first candidate Case and Needs, or use the canvas palette to add Capabilities and Product Increment lines. Assign Needs to Capabilities during Product review. The application does not invent initial Product Increments or a baseline for a fresh product.
 
 This is still a loopback-only, single-workspace local pilot; the laptop setup does not add stakeholder logins or network hosting. See the [AWS plan](AWS_HOSTING_PLAN.md) before exposing it to other users.
 
@@ -108,5 +108,5 @@ Give the agent this prompt:
 - **Missing config:** recover the original `.workspaces/<id>.json`. A database backup plus a different new ID can recover into a fresh installation; creating a new password for an existing volume is not recovery.
 - **Port occupied:** stop the competing app or use a new installation ID/port. Port is a runtime setting and can be edited in the private config while stopped; product identity is not.
 - **Wrong name/mode on startup:** confirm the intended database and configuration. Do not bypass the guard to turn a demo into real data. Provision a new product, or restore with the correct product name.
-- **No initial releases:** expected. Add the real release plan instead of copying fictional demo dates.
+- **No initial Product Increments:** expected. Add the real Product Increment plan instead of copying fictional demo dates.
 - **Need to rename an existing product:** a controlled rename command is not implemented. Back up first and have the agent implement an explicit metadata update rather than treating bootstrap settings as mutable database configuration.

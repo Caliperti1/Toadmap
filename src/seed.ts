@@ -1,3 +1,4 @@
+import { migrateProductIncrements } from './migrate-product-increments';
 /**
  * Synthetic Kestrel fixtures only. legacySeed is retained to exercise historical
  * migrations; seed applies the current upgrades/enrichment for a fresh workspace.
@@ -176,5 +177,5 @@ export function legacySeed(): State {
 export function seed(): State {
   const s = enrichDemoScope(adjustDemoReleases(migrateNeeds(legacySeed())));
   const linked=demoNeedScopeLinks(s).reduce((state,item)=>apply(state,{version:state.version,item}),s);
-  return {...linked,version:1,events:[]};
+  return {...migrateProductIncrements(linked),version:1,events:[]};
 }

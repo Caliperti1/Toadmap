@@ -1,3 +1,4 @@
+import { migrateProductIncrements } from '../src/migrate-product-increments';
 /**
  * Fastify application and transactional PostgreSQL adapter. Startup upgrades,
  * single-record commands and manual Intake share domain validation. Every write
@@ -41,8 +42,10 @@ await db.transaction(async tx => {
     verifyWorkspaceIdentity(before.workspace!,process.env);
     await tx.update(workspace).set({info:before.workspace}).where(eq(workspace.id,1));
     const upgraded = migrateCategories(migrateNeedOwnership(migrateNeeds(before)));
-    const after = before.workspace?.mode==='demo' ? adjustDemoReleases(upgraded) : upgraded;
-    if (after !== upgraded) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('demo-r3-r4-2026-11-24',${JSON.stringify(upgraded)}::jsonb) ON CONFLICT(id) DO NOTHING`);
+    const corrected = before.workspace?.mode==='demo' ? adjustDemoReleases(upgraded) : upgraded;
+    const after = migrateProductIncrements(corrected);
+    if (after !== corrected) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('product-increment-titles-v1',${JSON.stringify(corrected)}::jsonb) ON CONFLICT(id) DO NOTHING`);
+    if (corrected !== upgraded) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('demo-r3-r4-2026-11-24',${JSON.stringify(upgraded)}::jsonb) ON CONFLICT(id) DO NOTHING`);
     if ((before.schemaVersion||1) < 2) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('independent-needs-v2',${JSON.stringify(before)}::jsonb) ON CONFLICT(id) DO NOTHING`);
     if ((before.schemaVersion||1) < 3) await tx.execute(sql`INSERT INTO workspace_migration(id,before_state) VALUES ('need-case-required-v3',${JSON.stringify(before)}::jsonb) ON CONFLICT(id) DO NOTHING`);
     if (after !== before) await persist(tx, before, after);

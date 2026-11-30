@@ -45,12 +45,13 @@ Run local database suites **serially**: both use host port 4189. They assign uni
 
 ## Test map
 
-- `domain.test.ts`, `planning.test.ts`: release gates, risk, capacity, hours and horizons.
+- `domain.test.ts`, `planning.test.ts`: Product Increment gates, risk, capacity, hours and horizons.
 - `assignments.test.ts`: Need identity, one-Case/one-milestone ownership, migration and metadata preservation.
 - `scope-needs.test.ts`: scope-level requirements, parent revision implication and field validation.
 - `canvas.test.ts`: coordinates, relationships, focus and drag previews without persistence.
 - `queue.test.ts`, `alerts.test.ts`: queued demand exclusions, promotion and exact schedule-conflict pairs.
 - `intake.test.ts`: new/existing queued Cases, candidate defaults, collision/invalid-input rejection and no partial state.
+- `product-increments.test.ts`: conventional PI title migration, custom-name/history preservation and idempotency. Browser/database suites also verify backups and restart.
 - `demo-*.test.ts`: narrow synthetic fixture enrichment/correction, preserving user edits.
 - `meeting.spec.ts`: browser workflows, reload persistence, focus restoration, queues, timeline extension and stakeholder Intake.
 - `scripts/ui-smoke.mjs`: broad smoke coverage against built HTML in jsdom.

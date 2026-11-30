@@ -256,7 +256,10 @@ function App() {
       item.data.introduced = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
     }
     if ((k === 'milestone' || k === 'need') && context) item.data.case = context;
-    if (k === 'release') item.data.sequence = String(1+Math.max(0,...releases.map(v=>Number(val(v,'sequence')))));
+    if (k === 'release') {
+      item.data.sequence = String(1+Math.max(0,...releases.map(v=>Number(val(v,'sequence')))));
+      item.title = 'PI' + item.data.sequence;
+    }
     if (k === 'capability' && r?.kind === 'category') item.data.category = r.id;
     if (k === 'revision' && typeof preset.capability === 'string') {
       const cap = by(state,preset.capability);

@@ -17,8 +17,9 @@ These choices incorporate the user-directed changes through the Product Incremen
 | Focus | Temporary linked-only expansion/collapse with restoration; user toggle | Selecting records must not mutate scheduling or destroy the prior view |
 | Maturity | Colored revision markers labeled r1/r2; full text remains accessible | Avoid clutter while retaining status information |
 | Builds | Creation/visualization archived, existing references preserved | Historical evidence/coverage calculations must still work |
-| H0 | Today through explicitly active development Product Increment delivery; warning before active changes | Demo R4 is Under development, due Jan 1, 2027; R3 is a released placeholder |
+| H0 | Today through explicitly active development Product Increment delivery; warning before active changes | Demo PI4 is Under development, due Jan 1, 2027; PI3 is a delivered placeholder |
 | H1/H2/H3 | Relative to the delivery ending H0: H1 = 0–3 calendar months, H2 = 3–12, H3 = 12+ | Moving that delivery moves all bands; summary gaps use the end of H1 |
+| Numbering | PI followed by sequence for Product Increments; r1/r2 remain capability revisions | Standard legacy titles migrate with archived originals; IDs and custom titles remain stable |
 | Terminology | Product Increment replaces the former release noun; completed status displays Delivered | Stored `release` keys/kind and `Released` enum remain compatible; no ID/history rewrite |
 | Scrum planning | Live Product Increment summary with descriptions, scope, planned hours and gaps | Jira work breakdown is still a manual downstream activity |
 | Estimates | Planned hours separate from team-weeks | Missing values cannot be guessed or treated as zero |

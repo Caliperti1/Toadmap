@@ -1,18 +1,22 @@
+> **2026-11-29 authoritative terminology and horizon amendment:** Product Increments use PI-number labels (PI3, PI4, etc.); capability revisions keep r1/r2. H0 ends at active development delivery (otherwise the next future scheduled delivery). H1 is 0–3 calendar months after that boundary, H2 is 3–12, H3 is 12+. This supersedes earlier today-based horizon descriptions below. Conventional stored titles migrate with backup/audit, preserving IDs, custom names and historical payloads; schema version remains 3 and wire keys `release` / enum `Released` stay compatible. README contains the current logical and physical ERDs.
+
 > **Stakeholder intake (2026-11-25):** A sidebar Intake tab immediately below Roadmap accepts new queued Cases with zero to ten candidate Needs, or additional Needs for an existing queued Case. The base questionnaire captures Case title, stakeholder function, category, owner/submitter, contact, problem, desired outcome, optional source and timing context. Each Need captures statement, acceptance context and priority. The Case owns shared metadata; Needs are Candidate / Proposed and await Product mapping. Submissions are atomic and audited. Future source automations, including Notion, will live in this tab; none are currently connected.
+
+> Terminology updated: Product Increment (PI), for example PI4. This document retains historical designs/findings; current behavior is defined by the handoff and decisions. Stored `release` fields and `Released` enum values remain compatibility names.
 
 > **2026-11-25 authoritative amendment:** Every Need belongs to exactly one Case and optionally one milestone of that Case. Case metadata (owner, point of contact, source, group) is inherited rather than duplicated. Legacy standalone Needs move to a queued intake Case. Cases have a collapsible Queue at the bottom of the Need map; unscheduled proposed Capabilities have a collapsible Queue at the far right of the roadmap. Imported records enter Queue for Product review. Search supports record-type scoping, and the entire Need map can collapse. This amendment supersedes older optional-Case language. The parser/import handoff contract is in `docs/Toadmap_Parser_Agent_Handoff.md`; a bulk receiver remains future work.
 
 > **Schedule alerts and canvas preferences — 2026-11-24:** Show a compact late-revision alert counter at the top. Group by milestone/revision and highlight the affected Needs, milestone and revision when an alert is selected. Include scope links and prerequisites; exclude inactive demand and timely qualified Build coverage. Add light/dark and automatic-focus toggles beside zoom controls, persisted per browser. Disabling automatic focus preserves the full canvas during selection and moves; explicit alert inspection highlights and frames its records without hiding other rows.
 
-> **Need-to-revision-scope links — 2026-11-24:** Needs can require whole revisions and/or individual revision scope items. Scope links are independent of Case/milestone ownership and inherit their parent revision’s release and prerequisites for schedule assessment. Scope selection shows directly linked Needs plus its parent revision, Capability and sub-capability. Need selection expands mapped scopes; revision selection includes scope-linked demand. Preserve prior view state when clearing focus.
+> **Need-to-revision-scope links — 2026-11-24:** Needs can require whole revisions and/or individual revision scope items. Scope links are independent of Case/milestone ownership and inherit their parent revision’s Product Increment and prerequisites for schedule assessment. Scope selection shows directly linked Needs plus its parent revision, Capability and sub-capability. Need selection expands mapped scopes; revision selection includes scope-linked demand. Preserve prior view state when clearing focus.
 
-> **Revision focus and scope examples — 2026-11-24:** Selecting a Capability Revision hides other roadmap capabilities/revisions and automatically expands only that revision’s scope items. Retain the existing Need map Case filtering and exact demand highlighting. Clear focus restores prior filters, expansion state and viewport. Demo revisions may contain multiple Add/Improve items with acceptance and planning notes; include these notes in the sidebar release summary and exported planning brief.
+> **Revision focus and scope examples — 2026-11-24:** Selecting a Capability Revision hides other roadmap capabilities/revisions and automatically expands only that revision’s scope items. Retain the existing Need map Case filtering and exact demand highlighting. Clear focus restores prior filters, expansion state and viewport. Demo revisions may contain multiple Add/Improve items with acceptance and planning notes; include these notes in the sidebar Product Increment summary and exported planning brief.
 
 > **Authoritative Need identity revision — INDEPENDENT-NEEDS-2026-11-24:** A Need is an independently identified object, optionally owned by one Case and allocated to at most one milestone of that Case. Similar Needs link to the same capabilities while remaining independent. CaseNeed/MilestoneNeed are retired; priority, disposition, required revisions and placement belong to the Need itself. Manage assignments from the Need, Case or milestone, atomically. The old shared-Need/merge model is withdrawn. The pre-revision specification is archived at `docs/archive/Toadmap_spec_before_independent_needs.md` for historical reference only.
 
-> **Latest release/focus amendment — 2026-11-24:** Demo R3 is a released placeholder baseline dated November 10, 2026. R4 is Under development, due January 1, 2027, with its revisions retained as development work. H0 starts today and is anchored to the explicitly active release; only when none is active does it fall back to the next future unreleased delivery. H1–H3 retain date boundaries. Selecting a Need, Capability or Milestone temporarily hides unrelated canvas items and highlights linked items; clearing selection restores previous filters, colors, expansion state and viewport. Explicit downstream Need traces participate in focus. Persistent sub-capabilities describe parts of a Capability; multiple Add/Improve/Retire scope items may belong to one revision.
+> **Latest Product Increment/focus amendment — 2026-11-24:** Demo PI3 is a delivered placeholder baseline dated November 10, 2026. PI4 is Under development, due January 1, 2027, with its revisions retained as development work. H0 starts today and is anchored to the explicitly active Product Increment; only when none is active does it fall back to the next future unreleased delivery. H1–H3 retain date boundaries. Selecting a Need, Capability or Milestone temporarily hides unrelated canvas items and highlights linked items; clearing selection restores previous filters, colors, expansion state and viewport. Explicit downstream Need traces participate in focus. Persistent sub-capabilities describe parts of a Capability; multiple Add/Improve/Retire scope items may belong to one revision.
 
-> **Current UX amendment — RELEASE-PLANNING-2026-11-24:** Cases now span their earliest/latest milestone, superseding traced-capability/introduction bounds when milestones exist. Add a sidebar Release summary with live revision descriptions, planned hours (separate from team-weeks), Jira references and near-horizon gaps. Explicit release status In development identifies Horizon 0 and requires confirmation for changes to active revision/scope/release plans. Roadmap-only translucent horizons are red H0, orange H1 through +3 calendar months, yellow H2 through +12 months, and blue H3 beyond; active development takes precedence over fixed boundaries. Existing data is not inferred to be active. See README for operational details.
+> **Current UX amendment — RELEASE-PLANNING-2026-11-24:** Cases now span their earliest/latest milestone, superseding traced-capability/introduction bounds when milestones exist. Add a sidebar Product Increment summary with live revision descriptions, planned hours (separate from team-weeks), Jira references and near-horizon gaps. Explicit Product Increment status In development identifies Horizon 0 and requires confirmation for changes to active revision/scope/Product Increment plans. Roadmap-only translucent horizons are red H0, orange H1 through +3 calendar months, yellow H2 through +12 months, and blue H3 beyond; active development takes precedence over fixed boundaries. Existing data is not inferred to be active. See README for operational details.
 
 # TOADMAP
 ## Master Product, Domain, UX, Process & Implementation Specification
@@ -23,13 +27,13 @@
 
 **Primary audience:** Product & Systems, Engineering, Programs, BD, and coding agents (including Codex).
 
-**Tagline:** *From Need to Release.*
+**Tagline:** *From Need to Product Increment.*
 
 > **Category/assignment amendment (updated):** Roadmap categories remain Core, Platform control, Comms, Sensors and effectors, GUI/COP, Integration/adapters, Deployment/infra, Test and sustainment. Need assignment follows the independent-Need rules above; former multi-selection/sharing behavior is withdrawn.
 
-> **Latest 24 November 2026 amendment — CALENDAR-FOCUS-2026-11-24:** This later user decision supersedes both the original dual-view design and conflicting parts of the earlier canvas amendment. Keep a single **Calendar canvas**; remove the ordinal Release view and view switch. Wheel/two-finger scroll zooms in/out; background drag pans. Selecting a Capability Revision hides every Case without a Need requiring that revision (including prerequisite dependencies), and highlights only matching Need tiles in the remaining Cases. Provide a clear Show all cases action; clearing selection restores the map. Markers show **r1, r2, ...** and maturity color, without visible maturity words; retain maturity in accessible names, tooltips and details. **Build is archived for now:** no Build lane, palette entry, active record/search listing or new Build authoring. Preserve existing Build records and their historical links/coverage, available read-only from linked details. Capability inspectors group related records by item type and retain Add revision at the bottom. On this calendar, dragging a draft release guide changes its forecast subject to engineering feasibility; guide-only ordinal spacing is retired.
+> **Latest 24 November 2026 amendment — CALENDAR-FOCUS-2026-11-24:** This later user decision supersedes both the original dual-view design and conflicting parts of the earlier canvas amendment. Keep a single **Calendar canvas**; remove the ordinal Product Increment view and view switch. Wheel/two-finger scroll zooms in/out; background drag pans. Selecting a Capability Revision hides every Case without a Need requiring that revision (including prerequisite dependencies), and highlights only matching Need tiles in the remaining Cases. Provide a clear Show all cases action; clearing selection restores the map. Markers show **r1, r2, ...** and maturity color, without visible maturity words; retain maturity in accessible names, tooltips and details. **Build is archived for now:** no Build lane, palette entry, active record/search listing or new Build authoring. Preserve existing Build records and their historical links/coverage, available read-only from linked details. Capability inspectors group related records by item type and retain Add revision at the bottom. On this calendar, dragging a draft Product Increment guide changes its forecast subject to engineering feasibility; guide-only ordinal spacing is retired.
 
-> **24 November 2026 canvas amendment (user decision):** The primary interface is an open, freely pannable and zoomable canvas with separate Roadmap and Need map regions. Horizontal lines denote categories; movable vertical release guides replace the strict equal-width requirement. A side palette adds Case, Need, Capability, Version release, Milestone and Build. Capabilities expose Add revision in their inspector; each revision moves independently left/right. Selecting a Need highlights all downstream Needs and their Case containers. Need tiles and milestones move horizontally within their Case; Cases move vertically within their section to reprioritize. Containers span the earliest traced capability or Case introduction through the last milestone, including distant strategic milestones. The five Need map sections, in order, are Active deployments, Programs/contracts, Tech debt, Opportunities and Strategic initiatives. This amendment supersedes conflicting older UX and Case-ordering language below; technical release-history and evidence rules remain applicable.
+> **24 November 2026 canvas amendment (user decision):** The primary interface is an open, freely pannable and zoomable canvas with separate Roadmap and Need map regions. Horizontal lines denote categories; movable vertical Product Increment guides replace the strict equal-width requirement. A side palette adds Case, Need, Capability, Product Increment, Milestone and Build. Capabilities expose Add revision in their inspector; each revision moves independently left/right. Selecting a Need highlights all downstream Needs and their Case containers. Need tiles and milestones move horizontally within their Case; Cases move vertically within their section to reprioritize. Containers span the earliest traced capability or Case introduction through the last milestone, including distant strategic milestones. The five Need map sections, in order, are Active deployments, Programs/contracts, Tech debt, Opportunities and Strategic initiatives. This amendment supersedes conflicting older UX and Case-ordering language below; technical Product Increment-history and evidence rules remain applicable.
 
 > **Handoff contract.** This is the single product/design reference for implementing the **local Toadmap pilot**. It reconciles the November 14 29-page design with decisions captured in the November 20 update and the intervening discussions. It is deliberately self-contained: agents should not need to consult earlier chat transcripts to understand the intended product. It does **not** claim to describe an existing codebase, a deployed system, or company-approved policy. All sample IDs, dates, program names, capacities and monetary amounts are invented.
 
@@ -49,7 +53,7 @@
 
 ## 0.2 What this document defines
 
-The specification covers product mission and scope; organizations and decisions; terminology; authoritative systems; an implementable relational model; domain invariants and state machines; UI interactions; release/date/capacity logic; model/Jira/test handoffs; local architecture and API contracts; workflow and approval points; demo fixtures; validation scenarios; rollout; and explicit unresolved questions.
+The specification covers product mission and scope; organizations and decisions; terminology; authoritative systems; an implementable relational model; domain invariants and state machines; UI interactions; Product Increment/date/capacity logic; model/Jira/test handoffs; local architecture and API contracts; workflow and approval points; demo fixtures; validation scenarios; rollout; and explicit unresolved questions.
 
 It is not a contract, a statement of work, a cybersecurity authorization, an internal systems engineering standard, or a substitute for verification of the actual SysML repository, Jira configuration, Docker/IT policy, or test infrastructure.
 
@@ -63,18 +67,18 @@ Earlier discussions called the local-only single-user product **V0**; a photogra
 
 ## 1.1 Product thesis
 
-**Toadmap is an internal, model-driven product planning console** connecting customer and internal demand to reusable Anura capabilities, capability revisions, release sequencing, system definitions, and engineering delivery. It is *not* a replacement for the authoritative environments used by BD, Programs, Systems, or Engineering. Product coordinates planning and manual review inside Toadmap while those teams keep working in Notion, program records, the SysML v2 Git repository, Jira, and build/test systems.
+**Toadmap is an internal, model-driven product planning console** connecting customer and internal demand to reusable Anura capabilities, capability revisions, Product Increment sequencing, system definitions, and engineering delivery. It is *not* a replacement for the authoritative environments used by BD, Programs, Systems, or Engineering. Product coordinates planning and manual review inside Toadmap while those teams keep working in Notion, program records, the SysML v2 Git repository, Jira, and build/test systems.
 
 The tool should let the Head of Product answer, in one meeting:
 
 - What do customer, IRAD, and Tech Debt Cases need, for which milestones, and how important is each Need in that context?
-- Which **Behavior** and **Adapter** capabilities address those Needs, which sub-capabilities are already supported, and which capability revisions need to be modeled, built, tested, or released?
-- What can be delivered in the next variable-length product Release, given engineering capacity and reserves, and where do program dates outpace feasible delivery?
-- What does the SysML design prescribe, which Jira Epic implements each revision, and what evidence supports a release-readiness claim?
+- Which **Behavior** and **Adapter** capabilities address those Needs, which sub-capabilities are already supported, and which capability revisions need to be modeled, built, tested, or delivered?
+- What can be delivered in the next variable-length product Product Increment, given engineering capacity and reserves, and where do program dates outpace feasible delivery?
+- What does the SysML design prescribe, which Jira Epic implements each revision, and what evidence supports a Product Increment-readiness claim?
 
 ## 1.2 Success criterion for the local pilot
 
-**Within approximately one month**, the product leader can run a real cross-directorate product planning meeting directly from Toadmap on a company-managed laptop. Starting with a Case, attendees can see dated milestones, independent Needs and priority, map them to the capability catalog, inspect persistent sub-capabilities, evaluate an Epic-backed revision, move that proposed revision between releases, see affected Cases and demand-versus-feasibility warnings, switch between release-ordinal and calendar views, and export the agreed roadmap. No other directorate changes its day-to-day workflow or begins using Toadmap as its source of truth.
+**Within approximately one month**, the product leader can run a real cross-directorate product planning meeting directly from Toadmap on a company-managed laptop. Starting with a Case, attendees can see dated milestones, independent Needs and priority, map them to the capability catalog, inspect persistent sub-capabilities, evaluate an Epic-backed revision, move that proposed revision between Product Increments, see affected Cases and demand-versus-feasibility warnings, switch between Product Increment-ordinal and calendar views, and export the agreed roadmap. No other directorate changes its day-to-day workflow or begins using Toadmap as its source of truth.
 
 This is an **acceptance target**, not an assertion that all integrations will be production-ready in four weeks.
 
@@ -87,7 +91,7 @@ This is an **acceptance target**, not an assertion that all integrations will be
 | Candidate Need intake, manual Systems PR handoff, typed SysML links | Automated creation/editing of SysML elements or complete model indexing |
 | Capability categories, Behavior/Adapter type, persistent sub-capabilities | Automated discovery/semantic equivalence of capabilities |
 | Exactly one Capability Revision to one Jira Epic, manually linked | Automatic Epic creation, Jira Story management in Toadmap |
-| Releases, capacity/reserves, ordinal roadmap, calendar roadmap | Sprint optimizer, critical-path engine, automatic multi-team leveling |
+| Product Increments, capacity/reserves, ordinal roadmap, calendar roadmap | Sprint optimizer, critical-path engine, automatic multi-team leveling |
 | Per-item maturity and tested-before-ship gate with manual evidence refs | Automatic CI/test execution ingestion or full certification system |
 | Dated demos with externally created Build references; bug references | Build system, artifact repository, custom bug tracker |
 | Manual/CSV/JSON import, provenance, snapshot/Epic-brief export | Mandatory integrations or changed workflows for colleagues |
@@ -97,9 +101,9 @@ This is an **acceptance target**, not an assertion that all integrations will be
 
 1. **Authoritative domains remain authoritative.** Product planning is local; technical semantics live in SysML; engineering work in Jira; actual artifacts and test outcomes in engineering systems.
 2. **A Need is not an engineering task.** Product authors candidate stakeholder Needs; Systems reviews and accepts independent Needs into the model. Capabilities are the bridge from Need to supply; **one Capability Revision corresponds to exactly one Jira Epic**.
-3. **Separate identity from evolution.** Cases, accepted Needs, Capabilities, and SubCapabilities have persistent identities; a capability's revisions, milestone priority, release allocations, and verification evidence change over time.
-4. **Do not mistake planning for reality.** “Modeled,” “Built,” “Tested,” and “Released” are separate, evidence-sensitive states; “Epic done” does not prove release qualification.
-5. **Release sequence and calendar time are different axes.** Ordinal release guides with adjustable spacing support planning and movement; dated programs and capacity produce schedule constraints, not a fake evenly spaced timeline.
+3. **Separate identity from evolution.** Cases, accepted Needs, Capabilities, and SubCapabilities have persistent identities; a capability's revisions, milestone priority, Product Increment allocations, and verification evidence change over time.
+4. **Do not mistake planning for reality.** “Modeled,” “Built,” “Tested,” and “Delivered” are separate, evidence-sensitive states; “Epic done” does not prove Product Increment qualification.
+5. **Product Increment sequence and calendar time are different axes.** Ordinal Product Increment guides with adjustable spacing support planning and movement; dated programs and capacity produce schedule constraints, not a fake evenly spaced timeline.
 6. **Keep the meeting canvas readable.** Show inter-object edges only when selected; keep category collapse, highlights, warnings, and manual review fast enough to use live.
 
 ---
@@ -120,21 +124,21 @@ The decisions below are a compact, auditable index. Detailed rules occur later.
 | D08 | Capabilities have persistent SubCapabilities, independent of revision numbers. | RevisionScopeItems `add`, `improve`, `retire` SubCapabilities without regenerating identity. |
 | D09 | Exactly one CapabilityRevision ↔ one Jira Epic. | Enforce uniqueness; proposed revisions may lack an Epic key until handoff. |
 | D10 | Revisions can depend on other revisions, including across capabilities. | Acyclic dependency graph; visible readiness/dependency cues. |
-| D11 | Product and Engineering jointly define a Release containing **whole** revisions/Epics, not fragments. | Variable release duration; no mandatory fixed PI data type. |
+| D11 | Product and Engineering jointly define a Product Increment containing **whole** revisions/Epics, not fragments. | Variable Product Increment duration; no mandatory fixed PI data type. |
 | D12 | Engineering supplies available team-weeks after reserving routine bug/debt/enabler work. | Capacity is gross minus reserve; show estimate provenance and unknowns. |
-| D13 | Demand-by and feasible/forecast dates are distinct for each Release. | Compare dated milestones with delivery forecast; report risk and unknown honestly. |
-| D14 | Calendar is the sole roadmap projection; release guides use real dates. | Remove the ordinal Release view and its switch. Calendar guide movement changes forecast subject to feasibility. Latest update 24 November 2026. |
-| D15 | Old full-height modeled/built/tested/released vertical lines are removed. | Color **individual revisions/scope items**: orange modeled, yellow built, blue tested, green released; neutral for proposed. |
-| D16 | Revision markers appear only where introduced, with thin carry-forward lanes. | A release column still reveals the complete supported capability set. |
+| D13 | Demand-by and feasible/forecast dates are distinct for each Product Increment. | Compare dated milestones with delivery forecast; report risk and unknown honestly. |
+| D14 | Calendar is the sole roadmap projection; Product Increment guides use real dates. | Remove the ordinal Product Increment view and its switch. Calendar guide movement changes forecast subject to feasibility. Latest update 24 November 2026. |
+| D15 | Old full-height modeled/built/tested/delivered vertical lines are removed. | Color **individual revisions/scope items**: orange modeled, yellow built, blue tested, green delivered; neutral for proposed. |
+| D16 | Revision markers appear only where introduced, with thin carry-forward lanes. | A Product Increment column still reveals the complete supported capability set. |
 | D17 | Default relationship lines are hidden; selecting entities highlights linked demand and targeted dependencies. | Selection/filter logic and derived graph edges, no default spaghetti. |
-| D18 | Demo Builds can contain unreleased preview functionality on a released base without changing the base Release. | Store immutable external Build reference and qualification limits. |
-| D19 | A Release ships only when every included revision scope item is tested and approval criteria are satisfied. | No automatic “Released” from Jira progress; immutable released manifest. |
+| D18 | Demo Builds can contain unreleased preview functionality on a delivered base without changing the base Product Increment. | Store immutable external Build reference and qualification limits. |
+| D19 | A Product Increment ships only when every included revision scope item is tested and approval criteria are satisfied. | No automatic “Delivered” from Jira progress; immutable delivered manifest. |
 | D20 | V0 handoffs to Jira, SysML and evidence systems are manual. | Epic brief export, typed links, timestamps; approved adapters later. |
 | D21 | Current candidate stack: React+TypeScript+SVG / Fastify+TypeScript / Drizzle+PostgreSQL+Docker. | Supersedes older React/Next-or-SQLite suggestions for the local pilot. |
 | D22 | Demo and real-data workspaces have separate databases; local admin/editor/viewer role model is proposed. | Strong isolation and future SSO seam; confirm first-demo login necessity. |
 | D23 | Two Product Owner responsibilities are proposed: intake/coverage and Engineering PO/scrum bridge; Head of Product owns prioritization. | Roles are configurable assignments, not hardcoded individuals. |
 
-**Explicitly superseded:** shared Need identity across Cases or milestones; CaseNeed/MilestoneNeed authoring; application-level Need merges; contextual priority overrides; ordinal Release view; SQLite as primary pilot DB; automated vendor writes in V0.
+**Explicitly superseded:** shared Need identity across Cases or milestones; CaseNeed/MilestoneNeed authoring; application-level Need merges; contextual priority overrides; ordinal Product Increment view; SQLite as primary pilot DB; automated vendor writes in V0.
 
 ---
 
@@ -146,9 +150,9 @@ The decisions below are a compact, auditable index. Detailed rules occur later.
 |---|---|---|
 | BD / Growth | Customer relationships, opportunities, capture, proposals, commercial terms | Provides source context, reviews coverage and opportunity impacts; **does not create formal Needs**. |
 | Programs / PM | Contract/program delivery, cost/schedule, milestones, customer demonstrations and acceptance | Supplies dates, commitments and demo conditions; validates scheduling conflicts and milestone scope. |
-| Product within Product & Systems | Need intake, product strategy, portfolio priorities, canonical Capabilities, release decisions with Engineering | Authors Candidate Needs, owns Need decisions, capability mapping, revisions and roadmap proposals. |
+| Product within Product & Systems | Need intake, product strategy, portfolio priorities, canonical Capabilities, Product Increment decisions with Engineering | Authors Candidate Needs, owns Need decisions, capability mapping, revisions and roadmap proposals. |
 | Systems within Product & Systems | Canonical accepted Needs, SysML use cases, requirements, architecture, interfaces, verification definitions and model baselines | Accepts or rejects candidate Needs via PR; supplies design maturity and model references; approves technical definition. |
-| Engineering | Software design/implementation, Jira Epics/Stories/Bugs, effort/capacity, builds, tests, technical delivery | Creates/owns Epics, supplies estimates and evidence refs; jointly defines releases and readiness. |
+| Engineering | Software design/implementation, Jira Epics/Stories/Bugs, effort/capacity, builds, tests, technical delivery | Creates/owns Epics, supplies estimates and evidence refs; jointly defines Product Increments and readiness. |
 | Head of Product & Systems / continuing Chief Engineer | Cross-directorate product priority and system-level technical leadership | Resolves tradeoffs, chairs roadmap reviews, escalates technical risk, requests other directors' decisions. |
 | CEO / delegated executives | Company objectives, budget/resource arbitration | Resolve unresolved cross-directorate priorities or funding conflicts. |
 
@@ -156,11 +160,11 @@ The decisions below are a compact, auditable index. Detailed rules occur later.
 
 ## 3.2 Authority rules
 
-- Product can propose a revision/release allocation but cannot promise engineering feasibility or waive required test evidence.
+- Product can propose a revision/Product Increment allocation but cannot promise engineering feasibility or waive required test evidence.
 - Systems can reject or reframe a candidate during model acceptance; the original submitted text and reason remain auditable. Product governs stakeholder wording and priorities.
-- Engineering owns implementation design and estimation; Product+Engineering jointly agree release scope and forecast; designated technical authorities gate safety/security/verification.
+- Engineering owns implementation design and estimation; Product+Engineering jointly agree Product Increment scope and forecast; designated technical authorities gate safety/security/verification.
 - Programs owns contractual due dates and delivery commitments. Editing a date in Toadmap is **a local planning representation**, not a contract modification. BD participates in commercial amendments.
-- Any approved plan must be shareable via a versioned snapshot or a company-authorized status record. Screen-sharing is fine for V0, but no unrecorded private commitment should be treated as the official release plan.
+- Any approved plan must be shareable via a versioned snapshot or a company-authorized status record. Screen-sharing is fine for V0, but no unrecorded private commitment should be treated as the official Product Increment plan.
 
 ## 3.3 Operating cadence (proposed)
 
@@ -172,7 +176,7 @@ The decisions below are a compact, auditable index. Detailed rules occur later.
 | PO handoff / Epic brief | Head of Product / Engineering PO | Approved revision scope and model refs | Manually created Jira Epic and linked key |
 | Roadmap/capacity sync | Product + Engineering + Programs | Needed-by milestones, scope, reserved capacity | Tentative sequence, feasible dates, risks |
 | Sprint planning | Engineering PO + Engineering | Agreed Jira Epics and execution priorities | Jira Stories/Tasks; Toadmap unchanged except manual aggregate updates |
-| Release approval | Product + Engineering + technical authorities | All scope tests, build/config evidence, blockers | Approved immutable manifest and released state |
+| Product Increment approval | Product + Engineering + technical authorities | All scope tests, build/config evidence, blockers | Approved immutable manifest and delivered state |
 | Monthly portfolio review | Head of Product/leadership | Published Toadmap snapshot | Priority/arbitration decisions, communicated plan |
 
 V0 meetings can combine these agenda segments; the table is a responsibility interface, not a mandate to create eight new recurring meetings.
@@ -211,7 +215,7 @@ V0: copied/typed/imported references only; no required external writes.
 | Business and Programs | Existing BD page, opportunity status, contractual facts, milestones, active-license facts | Product enters a reviewed **local projection** of Case and Milestone facts, retaining origin/verified-at. Toadmap's portfolio plan is authoritative only for its own decisions. |
 | SysML v2 Git repository | Accepted Need text and identity, requirements, use cases, logical design, interfaces, verification-case definitions, model commit | Product records PR, repository path, stable Need ID/element identifier and model commit **after Systems confirms acceptance**. Candidate remains local until then. |
 | Jira | One Epic per Revision, Stories, Bugs, estimates, actual execution state | Engineering creates Epic using a Toadmap brief. Toadmap stores unique Epic key and typed/manual progress observations with source/as-of date. No Jira writing in V0. |
-| Build/test/artifact infrastructure | Immutable build artifacts, configurations, raw test executions, verification evidence, release manifests | Toadmap stores typed references and explicit human-reviewed readiness assertions, not the raw data. |
+| Build/test/artifact infrastructure | Immutable build artifacts, configurations, raw test executions, verification evidence, Product Increment manifests | Toadmap stores typed references and explicit human-reviewed readiness assertions, not the raw data. |
 
 **Notion pages, SysML files and Jira issues may contain sensitive internal customer facts.** Treat their content as restricted unless Primordial's security owner approves the intended local handling, export and coding-agent access.
 
@@ -302,7 +306,7 @@ Link each Need to one or more Capabilities directly. Reviewed capability/sub-cap
 - **Behavior:** platform-agnostic behavior or product functionality.
 - **Adapter:** integration to a specific platform, autonomy stack, communications system or related external interface. Adapter includes platform, autonomy-stack and communications connectors; it is not limited to vehicles.
 
-**Capability Category** is only for display and guided review. Examples: Platform Integrations, Behaviors, Communications Integrations. A category is collapsible in Release View and orderable by Product; it is not a second technical hierarchy. The category and the type need not be the same. Optional tags support further search.
+**Capability Category** is only for display and guided review. Examples: Platform Integrations, Behaviors, Communications Integrations. A category is collapsible in Product Increment View and orderable by Product; it is not a second technical hierarchy. The category and the type need not be the same. Optional tags support further search.
 
 Platform-specific Needs should normally map to a **Behavior and compatible Adapter**, e.g. “waypoint tasking behavior” + “UGV interface adapter.” If only one type is appropriate, Product records a deliberate category/type coverage exception; Toadmap should warn of an unchecked mapping, not auto-create fake capabilities.
 
@@ -319,14 +323,14 @@ A cross-capability shared software refactor is not a license to link one Jira Ep
 - Every Capability has ordered Rev 1, Rev 2, ...; Rev 1 introduces the Capability.
 - Every **accepted/planned engineering revision** has exactly one unique Jira Epic; the same Epic cannot back any other revision. A **proposed** revision MAY have no Epic key until the manual handoff is completed.
 - Every Revision contains at least one `RevisionScopeItem` once proposed scope is approved. Each ScopeItem targets one persistent SubCapability and performs `add`, `improve`, or `retire`; stores acceptance intent, readiness and reviewer references. Scope Items must be internally coherent and avoid contradictory `add`/`retire` actions on the same SubCapability within one revision.
-- A Revision can depend on other Revisions. The dependency graph MUST reject cycles; dependents can be in the same or later release, never earlier than prerequisites in a committed plan.
-- One Revision has at most one **current proposed or committed release allocation**. A shipped Revision has exactly one immutable **introducing** release. Later releases *carry forward* effective support until superseded or retired.
+- A Revision can depend on other Revisions. The dependency graph MUST reject cycles; dependents can be in the same or later Product Increment, never earlier than prerequisites in a committed plan.
+- One Revision has at most one **current proposed or committed Product Increment allocation**. A shipped Revision has exactly one immutable **introducing** Product Increment. Later Product Increments *carry forward* effective support until superseded or retired.
 - The Revision's model reference must identify the actual design context, e.g. SysML repository/project, selected Git commit and model scope references. It does **not** make Toadmap a SysML editor.
 - Bug-only fixes do **not** create new Capability Revisions. Planned changes to defined behavior or supported outcomes do.
 
 ## 5.8 Milestones, priority, dispositions and history
 
-Each milestone belongs to one Case and has a due date, date kind and optional release/build reference. A Need can be allocated to one milestone only after its Case matches that milestone's Case. Moving a Need to another milestone replaces its previous assignment and records history. Removing its Case also removes its milestone assignment.
+Each milestone belongs to one Case and has a due date, date kind and optional Product Increment/build reference. A Need can be allocated to one milestone only after its Case matches that milestone's Case. Moving a Need to another milestone replaces its previous assignment and records history. Removing its Case also removes its milestone assignment.
 
 Must/Should/Stretch and Committed/Proposed/Deferred/Cut are properties of the Need. Cut or Deferred Needs retain identity, rationale and history. Case vertical priority is a separate ordering within its Need map section. A Case container spans the earliest through latest milestone, expanding and shrinking as milestones move.
 
@@ -347,31 +351,31 @@ Current visual convention:
 | `modeled` | Orange | Reviewed technical definition and model scope exists. Approval identity required for explicit attestation. |
 | `built` | Yellow | Required implementation scope has been completed in Engineering, with referenced build/issue facts; **not** equivalent to tests passed. |
 | `tested` | Blue | Each included ScopeItem has passed the applicable verification/acceptance criteria for the target build/configuration, recorded by a responsible reviewer. |
-| `released` | Green | Revision is part of an approved immutable Release manifest. |
+| `released` | Green | Revision is part of an approved immutable Product Increment manifest. |
 
-A ScopeItem may have a different maturity than its parent Revision. The Revision's effective maturity is capped by the least mature **included** ScopeItem and must not exceed documented evidence; a reviewer explicitly approves the rollup. **A previously green released revision stays green while its next revision is orange/yellow.** A defect overlay is separate; it may block a proposed release without rewriting historical green status.
+A ScopeItem may have a different maturity than its parent Revision. The Revision's effective maturity is capped by the least mature **included** ScopeItem and must not exceed documented evidence; a reviewer explicitly approves the rollup. **A previously green delivered revision stays green while its next revision is orange/yellow.** A defect overlay is separate; it may block a proposed Product Increment without rewriting historical green status.
 
-The old **four vertical modeled/built/tested/released horizons are removed**. All states are rendered at item level. The system may retain a reference “latest deployed” marker for orientation, but it MUST NOT reintroduce the superseded full-height maturity lines.
+The old **four vertical modeled/built/tested/delivered horizons are removed**. All states are rendered at item level. The system may retain a reference “latest deployed” marker for orientation, but it MUST NOT reintroduce the superseded full-height maturity lines.
 
-## 6.3 Release state
+## 6.3 Product Increment state
 
 ```text
-draft → scoped → committed → release_candidate → approved → released
+draft → scoped → committed → `release_candidate` → approved → `released`
                               |                  |
                               +→ returned/blocked+
 ```
 
-Product and Engineering define content and scope jointly. A Release may have variable duration; the planning cycle is about building the **next Release**, not a separate fixed-time Program Increment object. Only whole Revisions/Epics may be assigned to the committed release. A new patch Release may contain only corrective bugs/fixes without introducing a new Capability Revision.
+Product and Engineering define content and scope jointly. A Product Increment may have variable duration; the planning cycle is about building the **next Product Increment**, not a separate fixed-time Program Increment object. Only whole Revisions/Epics may be assigned to the committed Product Increment. A new patch Product Increment may contain only corrective bugs/fixes without introducing a new Capability Revision.
 
-**Release gate:** Every included RevisionScopeItem must be **tested** against its accepted criteria, required system test/evidence and security/safety reviews must be approved, no unresolved unwaived release-blocking defect may remain, and the release manifest must reference exact approved artifacts/configurations. Technical waivers, if policy permits, require separately authorized evidence and cannot be entered by Product alone. On `released`, lock manifest, membership, approval identities and historical dates. Never reopen a shipped revision to fix an unrelated issue.
+**Product Increment gate:** Every included RevisionScopeItem must be **tested** against its accepted criteria, required system test/evidence and security/safety reviews must be approved, no unresolved unwaived Product Increment-blocking defect may remain, and the Product Increment manifest must reference exact approved artifacts/configurations. Technical waivers, if policy permits, require separately authorized evidence and cannot be entered by Product alone. On `released`, lock manifest, membership, approval identities and historical dates. Never reopen a shipped revision to fix an unrelated issue.
 
 ## 6.4 Build, deployment and defect
 
-A **Build** is a specific immutable package/commit/configuration manifest created by Engineering. It can be development, demo-only, release candidate or production approved. A **Release** is a formally approved set of Capability Revisions and build/configuration artifacts. A **Deployment** is a specific customer installation using a build/configuration and often a licensed product release; not every customer runs the latest release.
+A **Build** is a specific immutable package/commit/configuration manifest created by Engineering. It can be development, demo-only, Product Increment candidate or production approved. A **Product Increment** is a formally approved set of Capability Revisions and build/configuration artifacts. A **Deployment** is a specific customer installation using a build/configuration and often a licensed product Product Increment; not every customer runs the latest Product Increment.
 
-A demo Build may derive from an approved Release plus **preview Revisions**, adapters or configuration flags. It qualifies only for its explicitly documented demo objective, not automatically for the entire new Revision. Record base Release, preview scope, exact Build reference and limitations.
+A demo Build may derive from an approved Product Increment plus **preview Revisions**, adapters or configuration flags. It qualifies only for its explicitly documented demo objective, not automatically for the entire new Revision. Record base Product Increment, preview scope, exact Build reference and limitations.
 
-A Jira **Bug** means behavior fails an approved requirement/expected outcome. Before ship, a blocking Bug blocks readiness; after ship, attach it to affected Build/Release/configuration and display a known-issue/restriction overlay without retroactively changing the original approved manifest. A corrective patch Release may ship without a new Capability Revision. If the requested behavior was never approved, treat it as a new/revised Need, not a defect.
+A Jira **Bug** means behavior fails an approved requirement/expected outcome. Before ship, a blocking Bug blocks readiness; after ship, attach it to affected Build/Product Increment/configuration and display a known-issue/restriction overlay without retroactively changing the original approved manifest. A corrective patch Product Increment may ship without a new Capability Revision. If the requested behavior was never approved, treat it as a new/revised Need, not a defect.
 
 ## 6.5 Invariants that must have automated tests
 
@@ -380,97 +384,97 @@ A Jira **Bug** means behavior fails an approved requirement/expected outcome. Be
 3. A Need has at most one milestone, and that milestone must belong to its Case.
 4. Merge/alias operations preserve every Case association and request provenance.
 5. Behavior/Adapter type is distinct from the primary visual Category.
-6. SubCapabilities and released revision history persist across improvement/retirement; no duplicate SubCapability IDs are invented in each release.
+6. SubCapabilities and delivered revision history persist across improvement/retirement; no duplicate SubCapability IDs are invented in each Product Increment.
 7. Exactly one accepted CapabilityRevision has exactly one unique Jira Epic; draft may be pending handoff.
-8. RevisionDependency is acyclic; committed release ordering honors dependencies.
-9. A Revision cannot be introduced in two different Releases; an immutable released revision cannot be dragged.
-10. Every committed/released Revision has scope items; a released Revision's scope items are tested with recorded evidence/reviewer.
+8. RevisionDependency is acyclic; committed Product Increment ordering honors dependencies.
+9. A Revision cannot be introduced in two different Product Increments; an immutable delivered revision cannot be dragged.
+10. Every committed/delivered Revision has scope items; a delivered Revision's scope items are tested with recorded evidence/reviewer.
 11. A generated carry-forward line is not a new Revision record.
 12. Demand-by and engineering-feasible dates are distinct; unknown inputs never produce a fabricated “on time” or “late.”
-13. Demo preview scope cannot change an approved Release manifest.
+13. Demo preview scope cannot change an approved Product Increment manifest.
 14. Each workspace uses a separate database. A Demo/real query, export or merge cannot cross workspace boundaries unintentionally.
 15. Manual external facts show source and observation time; local data must not masquerade as live Jira/SysML/CI truth.
 16. Cutting or moving a Need scope allocation never deletes its independent Need or SysML identity.
-17. Model baseline references attached to released/approved revisions cannot be retroactively rewritten.
+17. Model baseline references attached to delivered/approved revisions cannot be retroactively rewritten.
 
 ---
 # 7. Roadmap UX, interaction specification and accessibility
 
 ## 7.1 Primary navigation
 
-The local pilot SHOULD expose a compact sidebar with: **Roadmap**, **Cases**, **Intake**, **Capability Catalog**, **Releases & Capacity**, **Source References / Review Queue**, and **Published Snapshots**. A details drawer opens from every major record without destroying the current selection and scroll position. Product should be able to perform an entire meeting without changing applications.
+The local pilot SHOULD expose a compact sidebar with: **Roadmap**, **Cases**, **Intake**, **Capability Catalog**, **Product Increments & Capacity**, **Source References / Review Queue**, and **Published Snapshots**. A details drawer opens from every major record without destroying the current selection and scroll position. Product should be able to perform an entire meeting without changing applications.
 
 Expected views:
 
 | Screen | Primary operations | V0 boundary |
 |---|---|---|
-| Roadmap / Release View | Collapse category, select Capability/SubCapability/Revision, highlight linked Needs, drag proposed revision, show Case swimlanes | No Jira/SysML write on drag |
-| Roadmap / Calendar View | Compare dated milestones and release demand/feasible dates; inspect at-risk cases | Same underlying allocations as Release View |
+| Roadmap / Product Increment View | Collapse category, select Capability/SubCapability/Revision, highlight linked Needs, drag proposed revision, show Case swimlanes | No Jira/SysML write on drag |
+| Roadmap / Calendar View | Compare dated milestones and Product Increment demand/feasible dates; inspect at-risk cases | Same underlying allocations as Product Increment View |
 | Case detail | Owner/type/stage, source context, monetary fields if defined, milestone scope and independent Needs | No replacement CRM/prog tool |
 | Intake / Need review | Draft Candidate Need, link to Case, map to existing Need, record Systems PR outcome | No automatic model creation |
 | Capability catalog | Create/type/category/tag Capability; define SubCapabilities; proposed revision scope | No standalone SysML model editor |
 | Revision detail | Epic brief, unique Jira key, SysML references, scope items, maturity and dependencies | No story list in main UI |
-| Release/Capacity | Release sequence, team-week availability, forecast, demand dates, readiness | No optimizing scheduler |
-| Evidence/Build references | Typed artifact/test/defect links, qualified demo scope, release manifest | No binary test storage |
+| Product Increment/Capacity | Product Increment sequence, team-week availability, forecast, demand dates, readiness | No optimizing scheduler |
+| Evidence/Build references | Typed artifact/test/defect links, qualified demo scope, Product Increment manifest | No binary test storage |
 | Export / Snapshot | Approved or clearly watermarked draft PDF/HTML/PNG; Epic brief | No automatic external publishing |
 
-## 7.2 Release View: ordinal, not time-scaled
+## 7.2 Product Increment View: ordinal, not time-scaled
 
-The x-axis is **release order**, not elapsed time. Releases initially have equal spacing, but the user may drag vertical release guides horizontally to adjust the working canvas. `release.sequence` remains authoritative for ordering; spacing alone does not change release dates. Revisions allocated to a guide follow its position, while dragging one revision changes only that revision's allocation. Each guide label may show `R5`, demand-by date, feasible date, warning indicator and a concise status. The canvas supports free horizontal/vertical panning and zooming beyond the current viewport (24 November 2026 amendment).
+The x-axis is **Product Increment order**, not elapsed time. Product Increments initially have equal spacing, but the user may drag vertical Product Increment guides horizontally to adjust the working canvas. `release.sequence` remains authoritative for ordering; spacing alone does not change Product Increment dates. Revisions allocated to a guide follow its position, while dragging one revision changes only that revision's allocation. Each guide label may show `PI5`, demand-by date, feasible date, warning indicator and a concise status. The canvas supports free horizontal/vertical panning and zooming beyond the current viewport (24 November 2026 amendment).
 
-The y-axis is **collapsible primary Capability Category**, then persistent Capability rows, optionally expandable to SubCapability rows. A new Revision is drawn as a small marker in the release that introduces it, labeled with revision number and maturity; a thin carry-forward line continues in later columns while support persists. **Do not draw a filled rectangular capability bar across R2–R4 as though revisions were recreated each release.**
+The y-axis is **collapsible primary Capability Category**, then persistent Capability rows, optionally expandable to SubCapability rows. A new Revision is drawn as a small marker in the Product Increment that introduces it, labeled with revision number and maturity; a thin carry-forward line continues in later columns while support persists. **Do not draw a filled rectangular capability bar across PI2–PI4 as though revisions were recreated each Product Increment.**
 
-Reading down **R4** must reveal the *effective* list of capabilities/sub-capabilities available in R4, not merely those first introduced in R4. The effective list is a projection over all revisions introduced at or before R4, adjusted for improvements/retirements and actual released state. For a future proposed release, distinguish a **planned effective set** from the actual supported set so the UI cannot present unshipped features as deployed.
+Reading down **PI4** must reveal the *effective* list of capabilities/sub-capabilities available in PI4, not merely those first introduced in PI4. The effective list is a projection over all revisions introduced at or before PI4, adjusted for improvements/retirements and actual delivered state. For a future proposed Product Increment, distinguish a **planned effective set** from the actual supported set so the UI cannot present unshipped features as deployed.
 
-The category-collapse preference is user-local view state; it must not affect category contents, exports unless explicitly filtered, Need mappings or release scope.
+The category-collapse preference is user-local view state; it must not affect category contents, exports unless explicitly filtered, Need mappings or Product Increment scope.
 
 ### Example: persistent row / markers
 
 ```text
-Category: Behaviors                              R2       R3       R4       R5       R6
+Category: Behaviors                              PI2       PI3       PI4       PI5       PI6
 ▾ Natural Language Tasking
     Waypoint tasking sub-capability            [Rev1 G] ------ ------- [Rev2 M] -----
     Task confirmation                           [Rev1 G] ------ ------- ------- -----
     Disconnected operation                         --      --       --    [Rev2 M] ----
 
-Category: Platform Integrations                 R2       R3       R4       R5       R6
+Category: Platform Integrations                 PI2       PI3       PI4       PI5       PI6
 ▸ UGV Adapters                                (collapsed - 6 capabilities)
 ```
 
-Colors above are semantic examples only; future revision maturity differs from the last released version. In the actual UI, provide **text/icons as well as colors**.
+Colors above are semantic examples only; future revision maturity differs from the last delivered version. In the actual UI, provide **text/icons as well as colors**.
 
 ## 7.3 Relationship visibility and selection rules
 
 Default roadmap view MUST render no unsolicited cross-grid Need-to-Capability connection lines. Selection triggers a bounded highlighted subgraph:
 
-- **Case selected:** its Needs, Milestones, linked Capabilities and current release dependencies.
+- **Case selected:** its Needs, Milestones, linked Capabilities and current Product Increment dependencies.
 - **Need selected:** linked Capabilities and the Case/Milestone contexts, with external accepted SysML Need reference when present.
 - **Capability selected:** all associated Needs and Case containers, subject to workspaces/visibility, and its Revision history.
 - **SubCapability selected:** revisions adding/improving/retiring it, relevant Needs through reviewed coverage associations, and linked Cases.
 - **Revision selected:** only Needs/Milestones whose required Revision or applicable SubCapability scope makes them dependent on the selected Revision. Mere reference to the same parent Capability is **not enough** to mark all Cases at risk.
-- **Milestone selected:** linked Needs, their effective priority/disposition, planned Build/Release and schedule confidence.
+- **Milestone selected:** linked Needs, their effective priority/disposition, planned Build/Product Increment and schedule confidence.
 
 A clear-selection button restores normal canvas without losing the current view, scroll position, category collapse or scenario. For large graphs, show a short count+list rather than every link; geometry is strictly a presentation concern.
 
 ## 7.4 Drag and planning behavior
 
-Dragging a **draft/proposed** Revision marker from R5 to R6 performs a *local planning command*:
+Dragging a **draft/proposed** Revision marker from PI5 to PI6 performs a *local planning command*:
 
-1. Validate release existence and ordering; reject edits to released/locked history.
-2. Validate revision dependencies: if prerequisite is in R7, R6 cannot be committed.
-3. Update only a draft/scenario ReleaseAllocation in Toadmap and append an AuditEvent with actor, old/new release, reason and timestamp.
-4. Recompute the effective planned release support projection, demand-by/feasible-date warnings and the selected subgraph highlights.
+1. Validate Product Increment existence and ordering; reject edits to delivered/locked history.
+2. Validate revision dependencies: if prerequisite is in PI7, PI6 cannot be committed.
+3. Update only a draft/scenario ReleaseAllocation in Toadmap and append an AuditEvent with actor, old/new Product Increment, reason and timestamp.
+4. Recompute the effective planned Product Increment support projection, demand-by/feasible-date warnings and the selected subgraph highlights.
 5. Display affected Case/Milestone names and classification: **Linked**, **Dependent**, **At Risk**, or **Unknown**.
 6. Do **not** mutate Jira, SysML, Build manifests or contractual Milestone dates.
 7. Permit Undo before publishing/committing a plan; keep durable history after commit.
 
-Click-based `Move to release...` controls and keyboard selection MUST provide an alternative to drag-and-drop. A released Revision has no draggable affordance. Draft plan changes must be visibly distinguished from approved releases.
+Click-based `Move to release...` controls and keyboard selection MUST provide an alternative to drag-and-drop. A delivered Revision has no draggable affordance. Draft plan changes must be visibly distinguished from approved Product Increments.
 
 ## 7.5 Calendar View: dates, not separate data
 
-Calendar View is a projection of **the same Releases, Allocations, Needs, Milestones, Builds and planning scenarios**. Horizontal spacing is proportional to real dates. Show dated program milestones (contractual/target/forecast distinctly), expected Release dates, estimated development windows when known, Build-based demonstrations and warnings. If no plausible date exists for a proposed Release, place it in an **Undated/Unscheduled** lane rather than invent a timestamp.
+Calendar View is a projection of **the same Product Increments, Allocations, Needs, Milestones, Builds and planning scenarios**. Horizontal spacing is proportional to real dates. Show dated program milestones (contractual/target/forecast distinctly), expected Product Increment dates, estimated development windows when known, Build-based demonstrations and warnings. If no plausible date exists for a proposed Product Increment, place it in an **Undated/Unscheduled** lane rather than invent a timestamp.
 
-Switching Release ↔ Calendar MUST retain selected Case/Capability/Revision, active filters, proposed plan and the exact same record IDs. A change made in one view must appear in the other immediately. A contractual deadline is not automatically moved merely because the Revision slides to another Release.
+Switching Product Increment ↔ Calendar MUST retain selected Case/Capability/Revision, active filters, proposed plan and the exact same record IDs. A change made in one view must appear in the other immediately. A contractual deadline is not automatically moved merely because the Revision slides to another Product Increment.
 
 ## 7.6 Maturity and defect presentation
 
@@ -478,11 +482,11 @@ Switching Release ↔ Calendar MUST retain selected Case/Capability/Revision, ac
 - Modeled: orange.
 - Built: yellow.
 - Tested: blue.
-- Released: green.
-- A release-blocking Bug displays a badge/flag overlay; it does not change a previously approved green Revision marker.
+- Delivered: green.
+- A Product Increment-blocking Bug displays a badge/flag overlay; it does not change a previously approved green Revision marker.
 - Display evidence/attestation freshness in details; an unverified human entry must be labeled **reported**, not *validated*.
 - Use icon + label for each maturity; never rely on hue alone.
-- A sub-capability's maturity at a given Release is a versioned derived projection, not a single mutable global flag.
+- A sub-capability's maturity at a given Product Increment is a versioned derived projection, not a single mutable global flag.
 
 ## 7.7 Case swimlanes
 
@@ -494,9 +498,9 @@ A milestone chip shows date kind, due date, number of Must/Should/Stretch items 
 
 ## 7.8 Required interaction affordances
 
-- A persistent side palette offers **Case, Need, Capability, Version release, Milestone, Build** through click and drag-to-canvas creation. Dropping into a Case supplies that context. A Capability inspector has **Add revision** at the bottom; revisions can then be dragged independently left/right to reschedule.
-- Roadmap and Need map navigation moves the viewport between distinct regions of the same open canvas. Category rules and release guides provide structure without constraining free panning and zooming.
-- Typeahead search by Case ID, Need ID, Capability, SubCapability, Revision, Jira Epic key, model ref, release and milestone.
+- A persistent side palette offers **Case, Need, Capability, Product Increment, Milestone, Build** through click and drag-to-canvas creation. Dropping into a Case supplies that context. A Capability inspector has **Add revision** at the bottom; revisions can then be dragged independently left/right to reschedule.
+- Roadmap and Need map navigation moves the viewport between distinct regions of the same open canvas. Category rules and Product Increment guides provide structure without constraining free panning and zooming.
+- Typeahead search by Case ID, Need ID, Capability, SubCapability, Revision, Jira Epic key, model ref, Product Increment and milestone.
 - Filters by category, Behavior/Adapter, Case type/stage, maturity, Case owner, review state, milestone date window and risk status.
 - Detail drawers show authoritative source, source reference, last manually observed time and outstanding missing information.
 - Exports must specify applied filters and contain a **“Draft / Not Approved”** watermark if applicable.
@@ -509,16 +513,16 @@ Do not implement a Jira Story dashboard, inline SysML diagram editor, test-runni
 
 ---
 
-# 8. Release planning, dependencies, dates and capacity calculations
+# 8. Product Increment planning, dependencies, dates and capacity calculations
 
 ## 8.1 Terminology
 
-- **Release:** Jointly defined Product + Engineering deliverable containing complete Capability Revisions, with potential corrective patches. Release interval is variable.
-- **Planning period:** Engineer-provided capacity interval used to evaluate feasibility, possibly one Release or a few calendar blocks; it is not a mandated fixed PI.
-- **Demand-by date:** Earliest applicable milestone requirement driving a Revision/Release availability need, with source and date-kind.
+- **Product Increment:** Jointly defined Product + Engineering deliverable containing complete Capability Revisions, with potential corrective patches. Product Increment interval is variable.
+- **Planning period:** Engineer-provided capacity interval used to evaluate feasibility, possibly one Product Increment or a few calendar blocks; it is not a mandated fixed PI.
+- **Demand-by date:** Earliest applicable milestone requirement driving a Revision/Product Increment availability need, with source and date-kind.
 - **Feasible date:** Engineering's best achievable completion/qualification forecast based on capacity, dependencies and effort; may be a reviewed estimate rather than an algorithmic result.
-- **Release forecast date:** Current proposed general availability date, often not earlier than feasible completion plus verification/release lead time.
-- **Actual release date:** Date the immutable manifest was approved/released.
+- **Product Increment forecast date:** Current proposed general availability date, often not earlier than feasible completion plus verification/Product Increment lead time.
+- **Actual Product Increment date:** Date the immutable manifest was approved/delivered.
 
 ## 8.2 Engineering team-week capacity
 
@@ -534,7 +538,7 @@ A period with no estimate or missing reserve has **Unknown feasibility**. Cross-
 
 ## 8.3 Demand-date derivation
 
-V0 computes the earliest **eligible** dated, active commitment requiring a Revision in a release. Suggested baseline policy:
+V0 computes the earliest **eligible** dated, active commitment requiring a Revision in a Product Increment. Suggested baseline policy:
 
 - Include `Need` allocations whose effective disposition is `committed` and effective priority is `must`.
 - Consider the Need's reviewed required Capability Revisions, including applicable revision dependencies.
@@ -545,17 +549,17 @@ V0 computes the earliest **eligible** dated, active commitment requiring a Revis
 
 This is a **proposed V0 derivation policy** and should be configurable after Programs/Product review; Codex should implement it with named functions and test fixtures, not bury it in a component.
 
-## 8.4 Engineering-feasible and Release forecast dates
+## 8.4 Engineering-feasible and Product Increment forecast dates
 
-V0 is deliberately **not** a resource-leveling optimizer. Engineering provides coarse estimates, dependencies and a reviewed feasible date or planned completion period. Capacity calculations show whether the release appears overbooked. The product may provide a *tentative simple projection* where all needed inputs exist, but must clearly label it **illustrative/unapproved**, and must not infer a real date from story-point completion percentage.
+V0 is deliberately **not** a resource-leveling optimizer. Engineering provides coarse estimates, dependencies and a reviewed feasible date or planned completion period. Capacity calculations show whether the Product Increment appears overbooked. The product may provide a *tentative simple projection* where all needed inputs exist, but must clearly label it **illustrative/unapproved**, and must not infer a real date from story-point completion percentage.
 
-If `demand_by < feasible_on`, mark **At Risk** and identify the controlling Case/Milestone. If `demand_by >= feasible_on`, show **Potentially feasible**, not guaranteed on time. If either is missing, show **Unknown**. `forecast_on` may differ from `feasible_on` due to integration, system verification, demo qualification, or release process lead time; when a published Release forecast exists, calculate customer availability risk against that later forecast too.
+If `demand_by < feasible_on`, mark **At Risk** and identify the controlling Case/Milestone. If `demand_by >= feasible_on`, show **Potentially feasible**, not guaranteed on time. If either is missing, show **Unknown**. `forecast_on` may differ from `feasible_on` due to integration, system verification, demo qualification, or Product Increment process lead time; when a published Product Increment forecast exists, calculate customer availability risk against that later forecast too.
 
 ## 8.5 Revision dependency graph
 
-`RevisionDependency(dependent_revision, prerequisite_revision)` means the dependent cannot be committed into a Release earlier in sequence than its prerequisite. Cycle detection MUST run at create/update. A dependency on a later **unreleased** revision means the plan is invalid until it is rescheduled or the relationship changes with approval. Show dependency edges only in revision detail or on selection.
+`RevisionDependency(dependent_revision, prerequisite_revision)` means the dependent cannot be committed into a Product Increment earlier in sequence than its prerequisite. Cycle detection MUST run at create/update. A dependency on a later **unreleased** revision means the plan is invalid until it is rescheduled or the relationship changes with approval. Show dependency edges only in revision detail or on selection.
 
-If an accepted released Revision is already available in the baseline, its dependency is satisfied by the prior Release; do not demand redundant Epic work. A Revision can remain designed in SysML while the implementation feasibility is unknown. Maturity state is not proof that dependency scope is available to an actual Build.
+If an accepted delivered Revision is already available in the baseline, its dependency is satisfied by the prior Product Increment; do not demand redundant Epic work. A Revision can remain designed in SysML while the implementation feasibility is unknown. Maturity state is not proof that dependency scope is available to an actual Build.
 
 ## 8.6 Basic coverage/risk engine pseudocode
 
@@ -596,37 +600,37 @@ Product maps each Need to the relevant capabilities and reviewed required revisi
 
 ## 9.4 Process D — Epic brief and engineering handoff
 
-1. Toadmap exports a **Capability Revision / Epic Brief** containing Capability ID/name/type/category, Rev number, scope items, operational outcome, acceptance/test intent, required SysML model refs, dependent Revisions, requested release, related Case demand summary, proposed owner, evidence gaps and estimate assumptions.
+1. Toadmap exports a **Capability Revision / Epic Brief** containing Capability ID/name/type/category, Rev number, scope items, operational outcome, acceptance/test intent, required SysML model refs, dependent Revisions, requested Product Increment, related Case demand summary, proposed owner, evidence gaps and estimate assumptions.
 2. Engineering PO (scrum bridge) and Engineering create **one Jira Epic** through their existing process. Engineering may ask Product to adjust/split scope. No Toadmap API write to Jira in V0.
 3. Product records the **exact Jira Epic key** in the Revision. DB constraints prevent the same Epic linking to another Revision.
 4. Engineering creates and manages Stories, Tasks, Bugs and sprints exclusively in Jira. If company policy requires Story-to-SysML trace links, Engineering/Systems implement those in their existing systems; Toadmap need only point to the Epic and aggregate reported state.
-5. Product/Engineering review effort estimates, dependency and available capacity; update Release proposal.
+5. Product/Engineering review effort estimates, dependency and available capacity; update Product Increment proposal.
 
 ## 9.5 Process E — Roadmap planning meeting
 
 1. Select the planning scenario (Draft or current approved snapshot); confirm source/reference freshness and scenario owner.
 2. Review Case milestone demand, Must/Should/Stretch items and internal IRAD/Tech Debt investments.
 3. Review Capability/Revision coverage and available engineering team-weeks after reserve.
-4. In Release View, propose moving one or more Revision/Epic markers; Toadmap highlights dependent Cases, dates and feasibility warnings. Changes do not alter Jira or the model.
-5. Switch to Calendar View and review contractual versus target milestones, Release demand-by/feasible dates and demos served by preview Builds.
-6. Product and Engineering agree proposed full Revision scope and target Release. Programs confirms contractual effects; Systems confirms design readiness and critical verification concerns.
+4. In Product Increment View, propose moving one or more Revision/Epic markers; Toadmap highlights dependent Cases, dates and feasibility warnings. Changes do not alter Jira or the model.
+5. Switch to Calendar View and review contractual versus target milestones, Product Increment demand-by/feasible dates and demos served by preview Builds.
+6. Product and Engineering agree proposed full Revision scope and target Product Increment. Programs confirms contractual effects; Systems confirms design readiness and critical verification concerns.
 7. Save approved plan version, record decision owners/notes, export read-only plan to a company-approved shared location. Any external changes still occur in existing systems under existing responsibilities.
 
-## 9.6 Process F — Engineering, verification and release
+## 9.6 Process F — Engineering, verification and Product Increment
 
 1. Engineering develops the Epic scope through Jira. Design references point to approved SysML model packages/elements and a pinned commit; needed changes are handled by Systems' model process.
 2. Engineering builds versioned software artifacts and records test runs/evidence in approved external tools. Toadmap's V0 reported fields are updated manually with source provenance.
 3. Systems verifies that each modeled RevisionScopeItem has applicable acceptance/verification coverage; Engineering reports implementation and execution evidence. A failed scope item or blocking defect prevents `tested`/`released` progression.
-4. Product and Engineering jointly determine Release readiness; authorized technical personnel approve formal verification and any policy-permitted deviation.
-5. Release approval captures an **immutable reference manifest** with included Revisions, fixes, actual Build/configuration and evidence. Toadmap locks the Release history. Programs uses approved Builds/Releases for contractual deliveries.
+4. Product and Engineering jointly determine Product Increment readiness; authorized technical personnel approve formal verification and any policy-permitted deviation.
+5. Product Increment approval captures an **immutable reference manifest** with included Revisions, fixes, actual Build/configuration and evidence. Toadmap locks the Product Increment history. Programs uses approved Builds/Product Increments for contractual deliveries.
 
-## 9.7 Process G — Demonstrations and post-release defects
+## 9.7 Process G — Demonstrations and post-Product Increment defects
 
-**Demo:** Programs creates dated Milestone and chooses the planned Build. Engineering may produce B-1078 based on Released R5 plus prototype changes toward R6. Systems records the restricted qualification scope and limitations. Toadmap shows B-1078 as **Demo Build**, not R5.1 or an R6 release. Actual Build and results are entered via external references after the event.
+**Demo:** Programs creates dated Milestone and chooses the planned Build. Engineering may produce B-1078 based on Delivered PI5 plus prototype changes toward PI6. Systems records the restricted qualification scope and limitations. Toadmap shows B-1078 as **Demo Build**, not PI5.1 or an PI6 Product Increment. Actual Build and results are entered via external references after the event.
 
-**Before-release Bug:** Jira Bug is associated with affected Revision/ScopeItem, failing requirement/test and target Build; if release-blocking, readiness cannot advance. Fix and retest.
+**Before-Product Increment Bug:** Jira Bug is associated with affected Revision/ScopeItem, failing requirement/test and target Build; if Product Increment-blocking, readiness cannot advance. Fix and retest.
 
-**After-release Bug:** Keep R5 manifest and historical green release marker. Reference Bug against affected Build/Release/configuration and relevant Capability/SubCapability; show known issue, restriction or withdrawal where applicable. A corrective patch R5.1 may keep the same Capability Revision. If a newly desired behavior was never specified, it enters Product intake as new/changed Need rather than being called a bug.
+**After-Product Increment Bug:** Keep PI5 manifest and historical green Product Increment marker. Reference Bug against affected Build/Product Increment/configuration and relevant Capability/SubCapability; show known issue, restriction or withdrawal where applicable. A corrective patch PI5.1 may keep the same Capability Revision. If a newly desired behavior was never specified, it enters Product intake as new/changed Need rather than being called a bug.
 
 ---
 # 10. Reference relational schema (PostgreSQL / Drizzle)
@@ -643,7 +647,7 @@ The following is an **implementation reference**, not evidence of an existing da
 
 The deployed pilot uses `planning_record` with typed JSON data. For a Need, `data.case` and `data.milestone` are optional scalar IDs. Its Case and milestone relationships are not separate planning records. PostgreSQL generated columns expose these as `owner_case_id` and `assigned_milestone_id`; milestones also expose `owner_case_id`. Deferred foreign keys enforce existence, and a deferred constraint trigger enforces target kinds and the same-Case condition. Scalar checks prevent arrays, and a table check prohibits live `caseNeed`/`scope` records. See `db/002_independent_needs.sql` for authoritative executable DDL.
 
-Migration v2 creates an independent Need per legacy Case/milestone placement, preserves effective priority/disposition/revision targets, rationale, capability links and model provenance, and retains each source Need ID on its first placement. Additional placements receive deterministic IDs. Standalone Needs keep their IDs. Immutable release manifests and snapshots are unchanged.
+Migration v2 creates an independent Need per legacy Case/milestone placement, preserves effective priority/disposition/revision targets, rationale, capability links and model provenance, and retains each source Need ID on its first placement. Additional placements receive deterministic IDs. Standalone Needs keep their IDs. Immutable Product Increment manifests and snapshots are unchanged.
 
 The complete original workspace is archived in `workspace_migration`, before/after audit entries are appended, references are rebuilt, and `workspace.schema_version` advances to 2 in one transaction. Browser storage follows the same migration with a retained backup payload. A restart must not repeat the conversion. Historical schemas are preserved only in the archived specification.
 
@@ -748,7 +752,7 @@ CREATE TABLE need_capabilities (
 
 **Important:** `required_revision_id` is a **case-/milestone-specific reviewed coverage target**, not a direct `Need → Jira Story` mapping. The Need remains a non-engineering object. If a user maps a independent Need to a capability but has not assessed its required revision, this field remains null and date-impact calculations produce **Unknown**.
 
-## 10.4 Core DDL: Releases, capacity, external evidence and approval
+## 10.4 Core DDL: Product Increments, capacity, external evidence and approval
 
 ```sql
 CREATE TABLE plan_versions (
@@ -920,7 +924,7 @@ CREATE TABLE verification_refs (
 -- Bug-to-target join tables preserve multiple affected builds/releases/revisions.
 ```
 
-`verification_refs` are **manual references/attestations**, not copies of test data. A `passed` verdict alone is insufficient for technical approval: scope, build/configuration, model version and reviewer authorization must be checked by the release gate. If an external execution is waived, record the designated technical authority and policy basis; waiver does not automatically count as “tested” in V0 without the explicit ship-gate policy.
+`verification_refs` are **manual references/attestations**, not copies of test data. A `passed` verdict alone is insufficient for technical approval: scope, build/configuration, model version and reviewer authorization must be checked by the Product Increment gate. If an external execution is waived, record the designated technical authority and policy basis; waiver does not automatically count as “tested” in V0 without the explicit ship-gate policy.
 
 ## 10.5 Operational tables: provenance, approvals, views and export
 
@@ -992,7 +996,7 @@ CREATE TABLE view_preferences (
 );
 ```
 
-Operational append-only history MUST be retained for: candidate promotion, Case stages, priority/disposition changes, revision release moves, model baseline references, approval events, release manifest sealing and export publication. Direct `DELETE` of historical released entities should be prohibited in the service layer, even if physical FK constraints permit it.
+Operational append-only history MUST be retained for: candidate promotion, Case stages, priority/disposition changes, revision Product Increment moves, model baseline references, approval events, Product Increment manifest sealing and export publication. Direct `DELETE` of historical delivered entities should be prohibited in the service layer, even if physical FK constraints permit it.
 
 ## 10.6 Indices, concurrency and row-level checks
 
@@ -1000,9 +1004,9 @@ At minimum index foreign keys frequently used for matrix traversal: Need ownersh
 
 - **Optimistic concurrency:** mutable user-editable records have a `version_no` or ETag. Update requires expected version; conflict returns structured `409` with current record and attempted fields, never silent last-write-wins.
 - **Transactional assignment:** Need ownership updates from the Need, Case or milestone commit atomically; stale versions and cross-Case milestones are rejected.
-- **Immutable approval:** approved PlanVersion is a frozen snapshot; a new draft forks it. Released manifest and released revision membership cannot be mutated by ordinary PATCH.
+- **Immutable approval:** approved PlanVersion is a frozen snapshot; a new draft forks it. Delivered manifest and delivered revision membership cannot be mutated by ordinary PATCH.
 - **Cross-entity semantic checks:** expected Capability kind, scope-item foreign keys, required-revision ownership, milestone Case relationship, dependency cycles and status transition guards are transactional domain-service checks in addition to SQL constraints.
-- **Deletion policy:** soft-delete/retire Cases and Capabilities rather than erasing IDs relied on by previous releases and source links.
+- **Deletion policy:** soft-delete/retire Cases and Capabilities rather than erasing IDs relied on by previous Product Increments and source links.
 - **Financial values:** optional until validated by BD/Finance; never assume a NULL is zero.
 
 ## 10.7 Separate databases for Demo vs company workspaces
@@ -1025,7 +1029,7 @@ For local auth, the **exact first-demo login requirement remains open**, but the
 | Database | PostgreSQL | Relational integrity, migrations, versioned references and audit |
 | ORM/migrations | Drizzle | Reviewed schema evolution; test with real Postgres, not a fake in-memory substitute |
 | Local runtime | Dockerized PostgreSQL, frontend/API on company laptop | Single-user local access; verify Docker licensing/IT approval |
-| UI testing | Playwright (or equivalent) | Live release planning/drag/selection/export end-to-end tests |
+| UI testing | Playwright (or equivalent) | Live Product Increment planning/drag/selection/export end-to-end tests |
 | Unit/contract testing | Vitest (or equivalent) | Invariants, date/capacity calculation and adapter contract tests |
 | Configuration | Environment variables and approved OS credential store | No secrets in git, logs, exports or fixture data |
 
@@ -1070,8 +1074,8 @@ If an actual company repository exists, adapt this structure rather than blindly
 - `needService`: candidate authoring, review, independent ownership, SysML reference, Need provenance, capability mapping.
 - `catalogService`: categories, Capability kind, SubCapability identity, split/retire governance.
 - `revisionService`: Revision scope, Jira Epic uniqueness, dependencies, model scope and manual maturity attestations.
-- `planningService`: PlanVersion, Release allocations, effective state/carry-forward projection, demand/feasible dates, risk classification, capacity checks.
-- `deliveryService`: external Build, Bug, verification and Release manifest references and release gate.
+- `planningService`: PlanVersion, Product Increment allocations, effective state/carry-forward projection, demand/feasible dates, risk classification, capacity checks.
+- `deliveryService`: external Build, Bug, verification and Product Increment manifest references and Product Increment gate.
 - `sourceReviewService`: import/reference provenance, typed manual source observations, review queue.
 - `exportService`: immutable published plan snapshot, source-as-of labels, Epic brief and full dataset backup.
 
@@ -1104,10 +1108,10 @@ Prefix examples with `/api/v0`. Names are proposed product APIs and do not claim
 | `POST /revisions/:id/scope-items` | action, subcapability ID, intent | `add/improve/retire`, valid parent required |
 | `POST /revisions/:id/maturity-attestation` | maturity, refs, reviewer | Guard evidence and status ordering |
 | `GET /roadmap` | `view=release|calendar`, plan ID, filters | Same canonical data; view-specific derived geometry |
-| `POST /plans/:id/move-revision` | revision ID, from/to release, reason | Draft-only audited move + impact preview |
+| `POST /plans/:id/move-revision` | revision ID, from/to Product Increment, reason | Draft-only audited move + impact preview |
 | `POST /plans/:id/approve` | Product and Engineering approvers | Seal plan snapshot; draft fork afterward |
 | `POST /capacity` | period/team/gross/reserve/source | Store entry and recalc availability |
-| `GET /releases/:id/readiness` | release ID and plan ID | Scope/test/blockers/manifest gate report |
+| `GET /releases/:id/readiness` | Product Increment ID and plan ID | Scope/test/blockers/manifest gate report |
 | `POST /delivery/build-refs` | immutable external Build and provenance | Reference only, never create artifact |
 | `POST /delivery/verification-refs` | execution/evidence/model/build context | Manual attestation with source information |
 | `POST /releases/:id/approve-manifest` | immutable digest/refs, authorities | Gate before releasing, lock manifest |
@@ -1123,7 +1127,7 @@ All mutation requests SHOULD send an `expected_version` or `If-Match` token. Ser
 | `400` | Invalid/unknown field or missing required information | Inline per-field errors |
 | `403` | Role/permission restricted | Read-only view; don't pretend edit succeeded |
 | `404` | Local object not found (external ref may still exist) | Broken-link resolution |
-| `409` | Concurrent edit, duplicate Epic, invalid dependency or immutable release | Show current value and conflict reason |
+| `409` | Concurrent edit, duplicate Epic, invalid dependency or immutable Product Increment | Show current value and conflict reason |
 | `422` | Domain invariant/state transition violation | Explain and offer permitted next step |
 | `503` | Local DB/source adapter unavailable | Preserve draft form if safe; source stale indicator |
 
@@ -1165,7 +1169,7 @@ Example response: `201`, `{ "id": "n-local-1", "public_code": "NEED-010", "state
   ],
   "sysml": {"repository": "anura-model", "commit": "<approved-commit>", "element_refs": ["REQ-100", "VC-100"]},
   "required_revisions": ["CAP-011/rev1"],
-  "target_release": "R6",
+  "target_release": "PI6",
   "case_need_demands": ["CASE-001 / NEED-010"],
   "epic_key": null,
   "estimate": {"team": "platform", "team_weeks": null},
@@ -1175,7 +1179,7 @@ Example response: `201`, `{ "id": "n-local-1", "public_code": "NEED-010", "state
 
 After Engineering creates the Epic in Jira, Product binds the returned key with unique constraints. The Toadmap Revision is **not** a duplicate engineering-work issue; the payload is its product scope and handoff document.
 
-## 11.7 Example: local release move
+## 11.7 Example: local Product Increment move
 
 ```http
 POST /api/v0/plans/plan-draft-1/move-revision
@@ -1184,8 +1188,8 @@ If-Match: "plan-version-8"
 
 {
   "revision_id": "CAP-005/rev2",
-  "from_release": "R5",
-  "to_release": "R6",
+  "from_release": "PI5",
+  "to_release": "PI6",
   "reason": "Review of engineering capacity and Program Atlas demo"
 }
 ```
@@ -1244,14 +1248,14 @@ Coding agents MUST ship a deterministic **synthetic Demo workspace** that demons
 | Behavior Capability | `CAP-B1: Platform Tasking` | SubCapabilities: text tasking, confirmation, offline recovery |
 | Adapter Capability | `CAP-A1: UGV Adapter` | SubCapabilities: movement commands, status telemetry |
 | Adapter Capability | `CAP-A2: Tactical Transport Adapter` | Communications integration category |
-| Revision | `CAP-B1 Rev1 / EPIC-101` | Released in R4; tested/released scope items |
-| Revision | `CAP-B1 Rev2 / EPIC-202` | Modeled for R5; adds offline behavior |
-| Revision | `CAP-A1 Rev1 / EPIC-115` | Planned and built for R5, prerequisite where relevant |
+| Revision | `CAP-B1 Rev1 / EPIC-101` | Delivered in PI4; tested/delivered scope items |
+| Revision | `CAP-B1 Rev2 / EPIC-202` | Modeled for PI5; adds offline behavior |
+| Revision | `CAP-A1 Rev1 / EPIC-115` | Planned and built for PI5, prerequisite where relevant |
 | Revision dependency | `CAP-B1 Rev2 requires CAP-A1 Rev1` | Acyclic ordering test |
-| Releases | R4 released, R5 proposed, R6 future | Initially equal-spaced movable guides, distinct dated feasibility |
+| Product Increments | PI4 delivered, PI5 proposed, PI6 future | Initially equal-spaced movable guides, distinct dated feasibility |
 | Milestones | Atlas Demo 1, Atlas Acceptance | Demo earlier than Acceptance |
-| Build | `B-DEMO-7` | Derived from R4 with preview Rev2; marked demo-only |
-| Defect | `BUG-017` | Release-blocking in planned Rev2 / specific Build |
+| Build | `B-DEMO-7` | Derived from PI4 with preview Rev2; marked demo-only |
+| Defect | `BUG-017` | Product Increment-blocking in planned Rev2 / specific Build |
 | Capacity | 12 gross / 3 reserve team-weeks | 9 available; optionally 11 estimated for shortage test |
 
 ## 12.3 Worked scenario: independent similar Needs
@@ -1264,11 +1268,11 @@ Atlas's platform-specific waypoint Need maps to `CAP-B1` (Behavior) and `CAP-A1`
 
 ## 12.5 Worked scenario: demand against capacity
 
-Atlas Acceptance requires N-020 by hypothetical **2027-03-15**. `CAP-B1 Rev2` targets R5. Engineering supplies a feasible Release date of **2027-04-01** and a capacity estimate exceeding allocatable team-weeks. Toadmap flags Atlas Acceptance and R5 **At Risk**, showing both the controlling required-by date and feasibility source. Moving Rev2 to R6 must retain Atlas's earlier obligation; it cannot move the contract date. Moving an unrelated adapter Revision must not flag Beacon unless Beacon's coverage actually depends on that Revision.
+Atlas Acceptance requires N-020 by hypothetical **2027-03-15**. `CAP-B1 Rev2` targets PI5. Engineering supplies a feasible Product Increment date of **2027-04-01** and a capacity estimate exceeding allocatable team-weeks. Toadmap flags Atlas Acceptance and PI5 **At Risk**, showing both the controlling required-by date and feasibility source. Moving Rev2 to PI6 must retain Atlas's earlier obligation; it cannot move the contract date. Moving an unrelated adapter Revision must not flag Beacon unless Beacon's coverage actually depends on that Revision.
 
-## 12.6 Worked scenario: demo Build versus Release
+## 12.6 Worked scenario: demo Build versus Product Increment
 
-R4's immutable manifest contains CAP-B1 Rev1. Demo Build B-DEMO-7 is derived from R4 with an incomplete preview of CAP-B1 Rev2. Link that Build to Atlas Demo 1 with qualifications. R4 remains unchanged; CAP-B1 Rev2 remains not released; demo functionality is never shown as fielded/verified in the general baseline. A failure in B-DEMO-7 can create a Bug without reopening R4's approved Revision state.
+PI4's immutable manifest contains CAP-B1 Rev1. Demo Build B-DEMO-7 is derived from PI4 with an incomplete preview of CAP-B1 Rev2. Link that Build to Atlas Demo 1 with qualifications. PI4 remains unchanged; CAP-B1 Rev2 remains not delivered; demo functionality is never shown as fielded/verified in the general baseline. A failure in B-DEMO-7 can create a Bug without reopening PI4's approved Revision state.
 
 ---
 
@@ -1292,8 +1296,8 @@ Use automated unit, integration and Playwright end-to-end coverage for domain in
 | AT10 | Capability Category collapse | UI hides rows only; DB mappings and roadmap content unchanged. |
 | AT11 | Platform-specific Need mapped to Behavior only | Unreviewed Adapter warning, explicit exception possible. |
 | AT12 | Category and type differ | UI still groups by Category and filters by Behavior/Adapter correctly. |
-| AT13 | New Rev adds SubCapability and later Rev improves it | Same SubCapability ID survives across releases; scope/action history intact. |
-| AT14 | Rev retires SubCapability | Effective support disappears only in later applicable releases; old manifest unchanged. |
+| AT13 | New Rev adds SubCapability and later Rev improves it | Same SubCapability ID survives across Product Increments; scope/action history intact. |
+| AT14 | Rev retires SubCapability | Effective support disappears only in later applicable Product Increments; old manifest unchanged. |
 | AT15 | One Epic key assigned to two Revisions | Second assignment rejected with unique error. |
 | AT16 | Proposed Revision without Epic | Allowed; not Engineering-approved until one unique Epic linked. |
 | AT17 | Add cyclic Revision dependency | Server rejects; UI explains cycle path. |
@@ -1302,31 +1306,31 @@ Use automated unit, integration and Playwright end-to-end coverage for domain in
 
 | ID | Given / action | Expected result |
 |---|---|---|
-| AT18 | Rev1 introduced R2, no change R3/R4, Rev2 introduced R5 | Only R2 and R5 have markers; thin carry-forward lanes in between. |
-| AT19 | Read R4 column | Shows effective carried capabilities/sub-capabilities, not only R4-created revisions. |
-| AT20 | Previously released Rev1 and proposed Rev2 | Rev1 green, Rev2 neutral/orange; no global maturity lines. |
+| AT18 | Rev1 introduced PI2, no change PI3/PI4, Rev2 introduced PI5 | Only PI2 and PI5 have markers; thin carry-forward lanes in between. |
+| AT19 | Read PI4 column | Shows effective carried capabilities/sub-capabilities, not only PI4-created revisions. |
+| AT20 | Previously delivered Rev1 and proposed Rev2 | Rev1 green, Rev2 neutral/orange; no global maturity lines. |
 | AT21 | Default canvas opens with many mapped Needs | No cross-graph edge spaghetti; lines appear on selection only. |
 | AT22 | Select Capability | Highlights all linked Needs/Case containers, including independent Need across Cases. |
 | AT23 | Select Rev2 | Highlights only reviewed Case/Milestone coverage targets that require Rev2; unrelated users of Rev1 not marked at risk. |
-| AT24 | Drag a proposed Revision R5 → R6 | Draft allocation updated and audited; no Jira/SysML mutation. |
-| AT25 | Attempt to drag released Revision | Rejected; immutable historical manifest untouched. |
+| AT24 | Drag a proposed Revision PI5 → PI6 | Draft allocation updated and audited; no Jira/SysML mutation. |
+| AT25 | Attempt to drag delivered Revision | Rejected; immutable historical manifest untouched. |
 | AT26 | Move dependent Revision earlier than prerequisite | Plan cannot be committed; dependency warning shown. |
 | AT27 | Demand March 15, feasibility April 1 | `At Risk`, controlling Case/Milestone shown. |
 | AT28 | Missing feasibility or no reviewed required Revision | `Unknown`; never shows green “on time” without basis. |
 | AT29 | Gross 12, reserve 3 team-weeks | Available 9; refreshes capacity comparison, no fabricated calendar slip. |
-| AT30 | Switch Release → Calendar → Release | Same plan IDs/allocations; selection/filter retained. |
-| AT31 | Calendar shows dated demo Build milestone between releases | Correct date and Build qualification; release sequence unaffected. |
+| AT30 | Switch Product Increment → Calendar → Product Increment | Same plan IDs/allocations; selection/filter retained. |
+| AT31 | Calendar shows dated demo Build milestone between Product Increments | Correct date and Build qualification; Product Increment sequence unaffected. |
 
 ## 13.3 Delivery, source boundaries and security tests
 
 | ID | Given / action | Expected result |
 |---|---|---|
-| AT32 | Epic reports 100% Story points but test not attested | Revision not Tested/Released; release gate fails. |
-| AT33 | One included ScopeItem untested | Release approval fails with exact ScopeItem and missing evidence. |
-| AT34 | Release contains unresolved blocking Bug | Release approval fails unless formally approved technical exception supported by policy. |
-| AT35 | Approve Release R5 with complete tests/manifests | R5 state/manifest/history locked; exact Build refs retained. |
-| AT36 | Demo Build based on R4 includes preview Rev2 | R4 manifest unchanged; Rev2 not automatically green. |
-| AT37 | Post-release defect discovered in R5 | R5 historical approval unchanged; known-issue overlay; patch R5.1 can fix without Rev3. |
+| AT32 | Epic reports 100% Story points but test not attested | Revision not Tested/Delivered; Product Increment gate fails. |
+| AT33 | One included ScopeItem untested | Product Increment approval fails with exact ScopeItem and missing evidence. |
+| AT34 | Product Increment contains unresolved blocking Bug | Product Increment approval fails unless formally approved technical exception supported by policy. |
+| AT35 | Approve Product Increment PI5 with complete tests/manifests | PI5 state/manifest/history locked; exact Build refs retained. |
+| AT36 | Demo Build based on PI4 includes preview Rev2 | PI4 manifest unchanged; Rev2 not automatically green. |
+| AT37 | Post-Product Increment defect discovered in PI5 | PI5 historical approval unchanged; known-issue overlay; patch PI5.1 can fix without Rev3. |
 | AT38 | Manual Jira status entered without source date | Validation requests provenance; UI never implies live Jira sync. |
 | AT39 | Workspace switched from Demo to company DB | Queries/exports remain isolated; no mixed data. |
 | AT40 | Viewer tries to mutate a draft | Denied in role layer (if local auth enabled). |
@@ -1348,35 +1352,35 @@ Before any live planning use:
 5. **E2E tests** cover the meeting demo scenario (Section 12), keyboard alternatives, category collapse, multi-select/highlights and export.
 6. **Security checks:** no secrets in repo/export, localhost binding, workspace separation, approved backup path and access review.
 7. **Source-boundary checks:** no outside-system writes from a roadmap drag or a candidate review; no unverified import promoted as real model/Jira truth.
-8. **Release confidence:** untested scope and blocking defects cannot silently produce a green Released marker.
+8. **Product Increment confidence:** untested scope and blocking defects cannot silently produce a green Delivered marker.
 
 ## 13.5 Pilot Definition of Done
 
-V0 is Done when the Head of Product can, unaided and without editing raw database tables, open a populated Case, examine Need priority per milestone, trace it to an independently identified accepted Need with typed SysML reference, see Behavior+Adapter coverage and persistent sub-capabilities, create a new revision scope, export the Epic brief, record a manually created Jira Epic key, schedule that revision in a proposed Release, review capacity/date risk, change Release placement, see impacted Cases, publish the approved plan, and reopen the app with all state and audit history intact. All acceptance scenarios applying to that flow pass and no external directorate has been forced into Toadmap for its normal work.
+V0 is Done when the Head of Product can, unaided and without editing raw database tables, open a populated Case, examine Need priority per milestone, trace it to an independently identified accepted Need with typed SysML reference, see Behavior+Adapter coverage and persistent sub-capabilities, create a new revision scope, export the Epic brief, record a manually created Jira Epic key, schedule that revision in a proposed Product Increment, review capacity/date risk, change Product Increment placement, see impacted Cases, publish the approved plan, and reopen the app with all state and audit history intact. All acceptance scenarios applying to that flow pass and no external directorate has been forced into Toadmap for its normal work.
 
 ---
 
 # 14. Phased implementation plan for coding agents
 
-This is a **dependency order**, not a promise of completion in fixed elapsed time. Validate the actual codebase, tooling and company approvals before estimating each phase. Keep the meeting-ready release in view and avoid beginning with automatic API integrations.
+This is a **dependency order**, not a promise of completion in fixed elapsed time. Validate the actual codebase, tooling and company approvals before estimating each phase. Keep the meeting-ready Product Increment in view and avoid beginning with automatic API integrations.
 
 | Phase | Deliverables | Exit / gate |
 |---|---|---|
 | **0 — Repo and decisions** | Confirm company repo, tool/agent approval, Docker, local work data policy; create source conflict log, architecture ADRs, synthetic fixture/CI | Safe local development, no unanswered P0 blocker hidden |
 | **1 — Domain foundation** | Case types/stages, independent Needs with single Case/milestone ownership, taxonomy, SubCapabilities, Revisions/ScopeItems, unique Epic link and dependency DAG | AT01–AT17 + DB migration tests |
-| **2 — Release canvas** | Release ordinal model, markers/carry lanes, per-item maturity, collapse, selection-only edges, Case swimlanes | AT18–AT25; working meeting canvas |
+| **2 — Product Increment canvas** | Product Increment ordinal model, markers/carry lanes, per-item maturity, collapse, selection-only edges, Case swimlanes | AT18–AT25; working meeting canvas |
 | **3 — Planning dates/capacity** | Capacity periods, team-week reserve, demand-by vs feasible/forecast, Calendar View, date risk, move proposal | AT26–AT31; dual-view invariants |
 | **4 — Manual handoffs** | Candidate→Systems PR review, typed SysML IDs; Epic brief + manually linked Jira key; read-only source observations | AT08–AT09, AT15–AT16, AT38–AT45 |
-| **5 — Delivery/evidence references** | Demo Build, bug/test refs, scope-item test attestation, release gate and locked manifest, exports | AT32–AT37, AT41–AT42 |
+| **5 — Delivery/evidence references** | Demo Build, bug/test refs, scope-item test attestation, Product Increment gate and locked manifest, exports | AT32–AT37, AT41–AT42 |
 | **6 — Hardening / meeting rehearsal** | Demo/real DB isolation, backup restore, local roles, accessibility, snapshots, meeting walkthrough | AT39–AT46; pilot Definition of Done |
 
 ## 14.1 Agent work packages
 
-- **Domain agent:** typed entities, enums, service invariants, ownership logic, effective coverage, dependency DAG, audited release moves.
+- **Domain agent:** typed entities, enums, service invariants, ownership logic, effective coverage, dependency DAG, audited Product Increment moves.
 - **Database agent:** Drizzle schema/migrations, constraints, seed and backup/restore; coordinate breaking schema changes with Domain agent.
-- **UI agent:** Release and Calendar projections, SVG canvas, category collapse, relation selection, Case/milestone drawers and keyboard flow.
+- **UI agent:** Product Increment and Calendar projections, SVG canvas, category collapse, relation selection, Case/milestone drawers and keyboard flow.
 - **Process/integration agent:** Manual intake, source provenance, SysML PR references, Epic brief and manual Jira status reference, review queue.
-- **Delivery agent:** Capacity planning, release-readiness engine, Build/Bug/Evidence refs, immutable manifest and export/snapshot pipeline.
+- **Delivery agent:** Capacity planning, Product Increment-readiness engine, Build/Bug/Evidence refs, immutable manifest and export/snapshot pipeline.
 - **QA agent:** Synthetic fixture, acceptance scenario suite, UX accessibility and security/data-isolation checks.
 
 Use one integration owner to resolve naming/schema conflicts. **No agent may independently change cardinality from independent Need 1:N or violate the Epic one-to-one invariant.**
@@ -1390,8 +1394,8 @@ Use one integration owner to resolve naming/schema conflicts. **No agent may ind
 | TOAD-003 | Case type/stage/owner and same-Case milestone assignment |
 | TOAD-004 | Behavior/Adapter taxonomy, categories and SubCapabilities |
 | TOAD-005 | Capability Revision/ScopeItems, one unique Epic, dependency DAG |
-| TOAD-006 | Release/PlanVersion model, carry-forward effective support projection |
-| TOAD-007 | SVG Release View, collapse/select/highlight, accessible move |
+| TOAD-006 | Product Increment/PlanVersion model, carry-forward effective support projection |
+| TOAD-007 | SVG Product Increment View, collapse/select/highlight, accessible move |
 | TOAD-008 | Calendar View and demand-versus-feasible risk engine |
 | TOAD-009 | Engineering team-week capacity and reserve summaries |
 | TOAD-010 | Candidate Need review, manual SysML PR/link acceptance |
@@ -1409,8 +1413,8 @@ These are *Toadmap project tasks*, not Anura Capability Revision Epics. Do not u
 3. Navigate to a Behavior and its companion Adapter and expand their persistent SubCapabilities.
 4. Select a proposed Revision marker and show Epic key, model reference, scope items and maturity. Show no Story-level ticket list.
 5. Change engineering reserve from 3 to 4 team-weeks in a draft plan; explain resulting capacity warning without claiming an automatic date slip.
-6. Drag proposed Revision from R5 to R6 and highlight exactly the dependent Cases/Milestones. Switch to Calendar View to show the date risk.
-7. Open a Demo Build derived from R4 with preview work. Show that R4's released history remains locked.
+6. Drag proposed Revision from PI5 to PI6 and highlight exactly the dependent Cases/Milestones. Switch to Calendar View to show the date risk.
+7. Open a Demo Build derived from PI4 with preview work. Show that PI4's delivered history remains locked.
 8. Generate an Epic brief and a read-only dated Draft snapshot. Approve the plan with named Product+Engineering decision records, publish the approved snapshot, and reopen to verify persistence.
 
 ---
@@ -1425,7 +1429,7 @@ A **standalone specification is not permission to invent organizational policy**
 | P0 | Actual existing repo, `AGENTS.md`, Data Schema/Workflow/ZIP handoff reconciliation | Engineering/Product | Create conflict report; do not overwrite unseen implementation |
 | P0 | Docker availability/license under company policy | IT | Use approved company-provided Postgres runtime; no unauthorized install |
 | P0 | Canonical SysML v2 stakeholder Need construct, unique ID and reference convention and Git PR response | Systems + Product | Typed manual refs; `model_linked` only with Systems confirmation |
-| P0 | Technical authority for “Tested” scope item and ship gate / defect waiver | Systems + Engineering | Block Released without documented approval/evidence |
+| P0 | Technical authority for “Tested” scope item and ship gate / defect waiver | Systems + Engineering | Block Delivered without documented approval/evidence |
 | P1 | Local account login required now versus roles reserved for later | Product + IT | Implement role seam; do not use insecure bypass on network interface |
 | P1 | Planning period/capacity granularity and engineering forecast signoff | Product + Engineering | Manual periods, no automated feasible date without source |
 | P1 | Customer money definitions (contract amount, Pwin, milestone values); internal cost/investment fields | BD + Finance | Optional fields, no aggregate financial ranking |
@@ -1433,7 +1437,7 @@ A **standalone specification is not permission to invent organizational policy**
 | P1 | Whether Tech Debt Needs require formal SysML acceptance | Systems + Product | Allow candidate linked to internal Case; don't claim accepted model truth |
 | P1 | Behavior/Adapter exception policy and compatibility metadata | Product + Systems | Warning with reviewer rationale, never auto-create fictitious adapter |
 | P1 | Model-scope package/element conventions for Epic briefs | Systems | Store bounded typed refs and commit as manually entered data |
-| P1 | Which system owns formal approved Release manifest and deployment configuration records | Engineering + Programs | Typed external references, immutable local approval snapshot |
+| P1 | Which system owns formal approved Product Increment manifest and deployment configuration records | Engineering + Programs | Typed external references, immutable local approval snapshot |
 | P2 | Exact role assignment for intake PO/engineering PO | Head of Product | Roles configurable; people not embedded in schema |
 | P2 | Automated Notion/Jira/SysML/test integrations | Product / Engineering / Systems | Deferred; adapters remain manual |
 | P2 | Multi-user AWS hosting, corporate SSO, detailed role access | IT / Product | Local isolated DBs, service-layer role seam |
@@ -1443,11 +1447,11 @@ A **standalone specification is not permission to invent organizational policy**
 
 - **Requirements-source confusion:** Candidate is mistaken for canonical model Need. Mitigation: explicit acceptance state, model ID, Git commit/PR and source badge.
 - **False engineering readiness:** Jira says Epic done but a ScopeItem has not passed tests. Mitigation: independent maturity/test gate with evidence refs.
-- **Inaccurate schedule confidence:** Variable releases plotted as fixed time or date calculated from story points. Mitigation: ordinal view + explicit feasibility date provenance; unknown status when necessary.
+- **Inaccurate schedule confidence:** Variable Product Increments plotted as fixed time or date calculated from story points. Mitigation: ordinal view + explicit feasibility date provenance; unknown status when necessary.
 - **Accidental identity reuse:** Similar descriptions must not imply shared records. Use stable Need IDs and capability links; migration splits legacy placements and archives the input.
 - **Exploding capability catalog:** Every platform-Behavior combination becomes its own Capability. Mitigation: Behavior/Adapter split and stable SubCapabilities.
 - **Bloated Epics:** One Revision tries to represent disjoint outcomes. Mitigation: coherent revision-scope review and Capability split before approval.
-- **Historical truth corruption:** Demo preview Build presented as released capability, or post-release Bug rewrites old R5 baseline. Mitigation: immutable release manifest and separate defect overlay.
+- **Historical truth corruption:** Demo preview Build presented as delivered capability, or post-Product Increment Bug rewrites old PI5 baseline. Mitigation: immutable Product Increment manifest and separate defect overlay.
 - **IP/controlled data leakage:** local company information put into unauthorized personal repo/cloud tool. Mitigation: Primordial-owned repo/company device, synthetic fixture, security approval and proven backup/restore.
 - **Product gatekeeping:** only Product sees approved roadmap and colleagues act on an old plan. Mitigation: timestamped approved snapshots, documented approvals and dissemination via existing company channels.
 
@@ -1458,21 +1462,21 @@ When future stakeholders change a decision, write an ADR/change log entry with `
 ### Change record: CANVAS-2026-11-24
 
 - **Owner/date:** user direction, 24 November 2026.
-- **Previous:** fixed equal-width release columns, deferred Case priority, older customer/IRAD group labels.
-- **New:** free canvas with category rules, movable release guides, side palette, separate Roadmap/Need map regions, Case containers and within-section priority ordering; five Need map sections as specified in 7.7.
+- **Previous:** fixed equal-width Product Increment columns, deferred Case priority, older customer/IRAD group labels.
+- **New:** free canvas with category rules, movable Product Increment guides, side palette, separate Roadmap/Need map regions, Case containers and within-section priority ordering; five Need map sections as specified in 7.7.
 - **Reason:** align planning interactions with the user's AAce-style canvas workflow.
-- **Affected entities:** release guide position, revision allocation, Case rank/introduction, Need tile position, milestone due date, Need trace graph.
+- **Affected entities:** Product Increment guide position, revision allocation, Case rank/introduction, Need tile position, milestone due date, Need trace graph.
 - **Migration:** existing guideX, rank, introduced, positionOn and parent-Need fields remain compatible; legacy IRAD maps to Strategic initiatives. No destructive data migration.
 - **Acceptance impact:** extend AT18–AT31 with live guide/revision alignment, independent revision drag, downstream container highlighting, Case reprioritization, horizontal tile dragging and distant milestone extent checks. Equal-width spacing is an initial default, not a fixed invariant.
 
 ### Change record: CALENDAR-FOCUS-2026-11-24 (supersedes conflicting earlier canvas decisions)
 
 - **Owner/date:** subsequent user direction, 24 November 2026.
-- **Previous:** Release/Calendar switch, scroll-to-pan, visible maturity words with v-number markers, Build authoring/canvas lane, flat related-record lists, highlight-only revision selection.
+- **Previous:** Product Increment/Calendar switch, scroll-to-pan, visible maturity words with v-number markers, Build authoring/canvas lane, flat related-record lists, highlight-only revision selection.
 - **New:** one calendar canvas, scroll-to-zoom/background-drag-to-pan, color/r-number revision markers, Builds archived, grouped capability inspector and revision-specific Case filtering with highlighted matching Need tiles.
 - **Affected components:** canvas navigation/rendering, revision demand projection, record palette/search/editor, capability inspector. Core maturity/evidence guards remain applicable.
-- **Migration:** none. Keep persisted records, release allocations, maturity values and historical Build references. Legacy guideX values remain stored but are not used by the calendar UI.
-- **Acceptance impact:** AT30 dual-view switching is retired; AT31/AT36 remain historical Build-data invariants, not active Build-authoring UI requirements. Extend AT23 to assert unrelated Cases are hidden without highlighting unrelated uses of a independent Need; verify reset, scroll zoom, grouped inspector and absence of active Build/Release-view controls. Full Case ordering is available after clearing revision focus.
+- **Migration:** none. Keep persisted records, Product Increment allocations, maturity values and historical Build references. Legacy guideX values remain stored but are not used by the calendar UI.
+- **Acceptance impact:** AT30 dual-view switching is retired; AT31/AT36 remain historical Build-data invariants, not active Build-authoring UI requirements. Extend AT23 to assert unrelated Cases are hidden without highlighting unrelated uses of a independent Need; verify reset, scroll zoom, grouped inspector and absence of active Build/Product Increment-view controls. Full Case ordering is available after clearing revision focus.
 
 ---
 
@@ -1488,18 +1492,18 @@ When future stakeholders change a decision, write an ADR/change log entry with `
 
 1. **Read this entire specification.** Treat it as product behavior and source-of-truth boundaries; it does not override security approval or existing repo's tool-specific safety instructions.
 2. Inspect the actual repository layout, `AGENTS.md`, existing migrations/tests, package manager, code style and available tools. Create a short **conformance report** comparing implementation to the invariants in Sections 2, 5, 6, 10 and 13.
-3. Open the **Open Decisions** register. Do not make silent guesses about real company finances, customer data permissions, SysML accepted-ID scheme or release test authorities.
+3. Open the **Open Decisions** register. Do not make silent guesses about real company finances, customer data permissions, SysML accepted-ID scheme or Product Increment test authorities.
 4. Implement **synthetic Demo workspace** and database migrations first. Test single-Case/single-milestone Need cardinality and Revision↔Epic uniqueness before UI.
-5. Implement the ordered Release View and case/Need interactions; produce a working vertical slice that can run the meeting script with no external services.
+5. Implement the ordered Product Increment View and case/Need interactions; produce a working vertical slice that can run the meeting script with no external services.
 6. Add capacity, date-risk and Calendar View against the same data; verify `unknown` and overdue warning semantics.
 7. Implement manual source reference and approval flows. Do not auto-write Jira, SysML Git or Notion for V0.
-8. Implement strict tested-before-ship reference checks, locked release manifests and versioned exports.
+8. Implement strict tested-before-ship reference checks, locked Product Increment manifests and versioned exports.
 9. Run all relevant acceptance tests; check real rendered canvas and PDF/HTML export. Document missing features or unverified conditions in the handoff rather than claiming done.
 10. Keep every migration reversible through backups/migrations and avoid contaminating the approved company workspace with synthetic fixture or test secrets.
 
 **Codex first prompt, ready to copy:**
 
-> Implement Toadmap V0 using the included `TOADMAP_MASTER_SPEC.md` as the authoritative product/design baseline. Before coding, inspect this repo, identify any conflicting existing schema/workflows, produce an ADR/conformance report, and set up a synthetic Demo workspace. Preserve independent Need IDs with one required Case and one optional same-Case milestone, direct Need priority and disposition, Behavior/Adapter Capability taxonomy and persistent SubCapabilities, exact 1:1 CapabilityRevision/Jira Epic identity, one proposed Release allocation per revision in a plan, per-item maturity, revision markers/carry-forward lines, a single calendar canvas, demand-by versus engineering-feasible dates, and read-only/manual external handoffs. Prioritize the live planning-meeting acceptance scenario, enforce release test gates and immutable history, and do not create real integrations, source writes or company-data imports without authorization. Work in small tested vertical slices, report open decisions, and never invent missing external facts.
+> Implement Toadmap V0 using the included `TOADMAP_MASTER_SPEC.md` as the authoritative product/design baseline. Before coding, inspect this repo, identify any conflicting existing schema/workflows, produce an ADR/conformance report, and set up a synthetic Demo workspace. Preserve independent Need IDs with one required Case and one optional same-Case milestone, direct Need priority and disposition, Behavior/Adapter Capability taxonomy and persistent SubCapabilities, exact 1:1 CapabilityRevision/Jira Epic identity, one proposed Product Increment allocation per revision in a plan, per-item maturity, revision markers/carry-forward lines, a single calendar canvas, demand-by versus engineering-feasible dates, and read-only/manual external handoffs. Prioritize the live planning-meeting acceptance scenario, enforce Product Increment test gates and immutable history, and do not create real integrations, source writes or company-data imports without authorization. Work in small tested vertical slices, report open decisions, and never invent missing external facts.
 
 ---
 
@@ -1514,21 +1518,21 @@ When future stakeholders change a decision, write an ADR/change log entry with `
 | SubCapability | Persistent fine-grained product behavior/compatibility, scoped by revisions |
 | Capability Revision | Coherent introduced/changed scope within one Capability; 1:1 with Jira Epic after handoff |
 | Revision Scope Item | Add/improve/retire change affecting one SubCapability with acceptance/test intent |
-| Release | Product+Engineering-approved baseline of complete capability revisions and fixes |
+| Product Increment | Product+Engineering-approved baseline of complete capability revisions and fixes |
 | Build | Immutable engineering artifact/configuration from source and CI; may be demo-only |
 | Deployment | Specific fielded/licensed installation of a build/configuration |
 | Evidence | External executed test record/artifact bound to requirement, model, build and configuration |
-| Demand-by | Customer/internal milestone date that pulls release planning |
-| Feasible-on | Engineering-backed date estimate that pushes release planning |
-| PlanVersion | Draft or approved snapshot of release allocations/capacity assumptions |
+| Demand-by | Customer/internal milestone date that pulls Product Increment planning |
+| Feasible-on | Engineering-backed date estimate that pushes Product Increment planning |
+| PlanVersion | Draft or approved snapshot of Product Increment allocations/capacity assumptions |
 | SourceRef | Typed link to an external authoritative record, including provenance/as-of |
 
 # Appendix B. Source documents and precedence
 
 This master incorporates the following **available** material:
 
-1. **Toadmap Product Roadmap Design Specification v0.1, 14 November 2026** (29-page design): authoritative starting context for four-domain architecture, Need/SysML/Revision links, verification evidence, builds/releases/bugs, user interaction, process and implementation proposal.
-2. **Toadmap Updated Product Roadmap Overview & Coding-Agent Handoff v0.2, 20 November 2026** (11 pages): newer decisions for independent Needs, Case types, Need priority, Behavior/Adapter split, SubCapabilities, per-item maturity, release/date/capacity rules, manual local V0, the selected stack and 18 acceptance cases.
+1. **Toadmap Product Roadmap Design Specification v0.1, 14 November 2026** (29-page design): authoritative starting context for four-domain architecture, Need/SysML/Revision links, verification evidence, builds/Product Increments/bugs, user interaction, process and implementation proposal.
+2. **Toadmap Updated Product Roadmap Overview & Coding-Agent Handoff v0.2, 20 November 2026** (11 pages): newer decisions for independent Needs, Case types, Need priority, Behavior/Adapter split, SubCapabilities, per-item maturity, Product Increment/date/capacity rules, manual local V0, the selected stack and 18 acceptance cases.
 3. **User-provided 20 November photographs**, including a product-process swimlane and summary of changes; these support the newer decisions above but do not constitute full read access to referenced Data Schema/Operating Workflow/ZIP artifacts.
 4. **Subsequent user instructions through 21 November 2026** confirming that the document must stand alone for Codex, rather than requiring reconciliation of two competing handoffs.
 

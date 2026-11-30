@@ -1,3 +1,4 @@
+import { migrateProductIncrements } from './migrate-product-increments';
 /**
  * Persistence boundary selected by the generated HTML data-mode attribute.
  * Standalone mode migrates/writes localStorage; server mode uses the Fastify API.
@@ -15,7 +16,9 @@ const key = 'toadmap.synthetic.v1';
 function current(): State {
   const value = localStorage.getItem(key);
   const original: State = value ? JSON.parse(value) : seed();
-  const migrated = adjustDemoReleases(migrateCategories(migrateNeedOwnership(migrateNeeds(original))));
+  const upgraded = adjustDemoReleases(migrateCategories(migrateNeedOwnership(migrateNeeds(original))));
+  const migrated = migrateProductIncrements(upgraded);
+  if (value && migrated !== upgraded && !localStorage.getItem(key+'.before-product-increments')) localStorage.setItem(key+'.before-product-increments',JSON.stringify(upgraded));
   if (value && (original.schemaVersion||1) < 2 && !localStorage.getItem(key+'.before-independent-needs')) localStorage.setItem(key+'.before-independent-needs',value);
   if (value && migrated.items.some(r=>r.id==='r3') && !original.items.some(r=>r.id==='r3') && !localStorage.getItem(key+'.before-r3-r4')) localStorage.setItem(key+'.before-r3-r4',value);
   if (value && (original.schemaVersion||1)<3 && !localStorage.getItem(key+'.before-required-case')) localStorage.setItem(key+'.before-required-case',value);

@@ -1,10 +1,12 @@
 # Toadmap conformance review — 24 November 2026
 
+> Terminology updated: Product Increment (PI), for example PI4. This document retains historical designs/findings; current behavior is defined by the handoff and decisions. Stored `release` fields and `Released` enum values remain compatibility names.
+
 Reference: `Toadmap_Master_Design_and_Implementation_Spec_v0.3.md` (21 November 2026).
 
-**Latest scope change:** CALENDAR-FOCUS-2026-11-24 supersedes the earlier dual-view/Build UI baseline. The active UI is now calendar-only, with scroll zoom, revision-specific Case filtering, color/r-number markers and grouped capability details. Builds are archived with data/links retained. References below to Release-view switching or active Build authoring describe the original review, not the latest UI requirements; use the README for the current test walkthrough.
+**Latest scope change:** CALENDAR-FOCUS-2026-11-24 supersedes the earlier dual-view/Build UI baseline. The active UI is now calendar-only, with scroll zoom, revision-specific Case filtering, color/r-number markers and grouped capability details. Builds are archived with data/links retained. References below to Product Increment-view switching or active Build authoring describe the original review, not the latest UI requirements; use the README for the current test walkthrough.
 
-**Follow-up, 24 November:** The user's canvas amendment now explicitly approves movable release-guide spacing, within-section Case reprioritization, the five renamed Need map sections and separate Roadmap/Need map canvas regions. The original discrepancies about those choices below are resolved by that amendment, not outstanding defects. The review's approval, merge, provenance and operational findings remain applicable. See CANVAS-2026-11-24 in the master spec.
+**Follow-up, 24 November:** The user's canvas amendment now explicitly approves movable Product Increment-guide spacing, within-section Case reprioritization, the five renamed Need map sections and separate Roadmap/Need map canvas regions. The original discrepancies about those choices below are resolved by that amendment, not outstanding defects. The review's approval, merge, provenance and operational findings remain applicable. See CANVAS-2026-11-24 in the master spec.
 
 ## Assessment
 
@@ -21,7 +23,7 @@ Both editions were started during the review and returned HTTP 200:
 | http://localhost:4178 | React UI + Fastify + PostgreSQL 16 | Recommended for testing database-backed planning. Docker app and DB health checks passed. Data persists in the `toadmap_demo_data` volume. |
 | http://localhost:4179 | Standalone browser demo served by Node | Same planning UI, with localStorage scoped to that browser/origin. Independent of PostgreSQL. Existing browser data was preserved. |
 
-The database edition was freshly seeded with 120 records: five Cases, nine Needs, fifteen CaseNeeds, ten milestones, twenty-one milestone assignments, three categories, six capabilities, twelve sub-capabilities, ten revisions, ten revision scope items, ten coverage mappings, three releases, three Builds, one deployment, one evidence record and one defect.
+The database edition was freshly seeded with 120 records: five Cases, nine Needs, fifteen CaseNeeds, ten milestones, twenty-one milestone assignments, three categories, six capabilities, twelve sub-capabilities, ten revisions, ten revision scope items, ten coverage mappings, three Product Increments, three Builds, one deployment, one evidence record and one defect.
 
 Start/restart from this directory:
 
@@ -36,15 +38,15 @@ The second command serves port 4179 and requires its process to remain running. 
 
 | Area | Available now | Limits |
 | --- | --- | --- |
-| Roadmap | Release and Calendar views, pan/zoom/minimap, category collapse, sub-capability expansion, revision markers and carry-forward lanes; movable guide spacing approved by the 24 November amendment | Selected relationship edges are absent. |
+| Roadmap | Product Increment and Calendar views, pan/zoom/minimap, category collapse, sub-capability expansion, revision markers and carry-forward lanes; movable guide spacing approved by the 24 November amendment | Selected relationship edges are absent. |
 | Trace/navigation | Search, detail drawers, related-record navigation, shared Need/downstream highlights, Show on roadmap and viewport Back | No dedicated Intake, Source Review, or Published Plan screens. |
-| Planning | Drag or select a new release; dependency and released-history checks; move Undo; milestone risk updates | Allocation lives directly on the revision, without a PlanVersion/ReleaseAllocation model. |
+| Planning | Drag or select a new Product Increment; dependency and delivered-history checks; move Undo; milestone risk updates | Allocation lives directly on the revision, without a PlanVersion/ReleaseAllocation model. |
 | Demand | Shared Needs, independent CaseNeed priorities, milestone overrides, Cut scope retained | Merge, complete disposition lifecycle, contextual coverage assessment and adapter-exception review are incomplete. |
-| Capacity/dates | Gross minus reserve, fractional estimates, missing-input reporting, overload warning, separate earliest committed/contractual dates | One aggregate capacity per release; no team/period identity or estimate/forecast provenance. |
+| Capacity/dates | Gross minus reserve, fractional estimates, missing-input reporting, overload warning, separate earliest committed/contractual dates | One aggregate capacity per Product Increment; no team/period identity or estimate/forecast provenance. |
 | Authoring | Generic create/edit forms for 17 record types, canvas palette, contextual Need placement, Add revision | Forms provide fields, but do not implement all lifecycle approval workflows. |
-| Delivery references | Builds with released base and preview revisions, deployment, evidence and defect records, basic ship gate | Evidence is not tied to exact test outcome/build/configuration/model baseline; patch-only release is blocked. |
+| Delivery references | Builds with delivered base and preview revisions, deployment, evidence and defect records, basic ship gate | Evidence is not tied to exact test outcome/build/configuration/model baseline; patch-only Product Increment is blocked. |
 | Persistence | Browser-local storage or PostgreSQL, global optimistic version check, database transaction, activity list | No backup/restore workflow, real-workspace switch or role layer. |
-| Export | Basic Markdown Epic brief, immutable JSON snapshot, JSON release manifest, browser Print draft with watermark | No complete approved visual export; snapshot download omits its own approval metadata. |
+| Export | Basic Markdown Epic brief, immutable JSON snapshot, JSON Product Increment manifest, browser Print draft with watermark | No complete approved visual export; snapshot download omits its own approval metadata. |
 
 ## Prioritized findings
 
@@ -57,11 +59,11 @@ The second command serves port 4179 and requires its process to remain running. 
 Isolated calls to the same `apply()` command used by both persistence modes demonstrated all of the following:
 
 - `tern1` can be changed to `Tested` while its scope remains `Modeled`, with an empty Epic key. The UI renders the stored parent maturity rather than an evidence-capped rollup.
-- `ch-tern1` can be changed to `Released` with an evidence reference while R5 remains `Planned`. Only revision-level Released state is checked against the release; the scope-item path lacks the equivalent guard.
-- After marking R5 scope tested using the existing generic evidence record, R5 can ship with empty Epic keys on both `map2` and `tern1`.
-- The generated release manifest contains only revision and scope-item records. It does not capture exact approved Builds/configurations, full evidence facts, technical signoff, or a manifest digest.
+- `ch-tern1` can be changed to `Released` with an evidence reference while PI5 remains `Planned`. Only revision-level Delivered state is checked against the Product Increment; the scope-item path lacks the equivalent guard.
+- After marking PI5 scope tested using the existing generic evidence record, PI5 can ship with empty Epic keys on both `map2` and `tern1`.
+- The generated Product Increment manifest contains only revision and scope-item records. It does not capture exact approved Builds/configurations, full evidence facts, technical signoff, or a manifest digest.
 
-The existing release gate does reject untested scope and open blocking defects, and it locks a shipped release. Those useful checks do not establish the stronger readiness claims required by the spec. Evidence records themselves remain editable after a release references them.
+The existing Product Increment gate does reject untested scope and open blocking defects, and it locks a shipped Product Increment. Those useful checks do not establish the stronger readiness claims required by the spec. Evidence records themselves remain editable after a Product Increment references them.
 
 **Next work:** enforce maturity transitions and rollup; require Epic/model approval at the appropriate lifecycle boundary; bind scope evidence to verdict/build/configuration/model; seal the complete approved manifest and preserve the referenced evidence facts. Add negative regression tests for each bypass above.
 
@@ -111,7 +113,7 @@ The PostgreSQL audit table retains before/after record JSON. Its API and Activit
 
 **Code:** `src/model.ts:75–79`, `src/model.ts:181–185`, `src/model.ts:225–259`, `src/model.ts:307–310`.
 
-Coverage mappings and required-revision arrays exist, including optional case-specific mappings. Missing required revisions correctly produce Unknown for committed Must demand. However, the app lacks assessment states/configuration/evidence per coverage target, a Behavior-plus-Adapter warning and explicit exception, and per-preview scope satisfaction. A Build preview entry grants coverage for the whole listed revision; the qualification is free text and does not constrain the calculation. Baseline Build coverage compares release sequence and does not check later scope retirement.
+Coverage mappings and required-revision arrays exist, including optional case-specific mappings. Missing required revisions correctly produce Unknown for committed Must demand. However, the app lacks assessment states/configuration/evidence per coverage target, a Behavior-plus-Adapter warning and explicit exception, and per-preview scope satisfaction. A Build preview entry grants coverage for the whole listed revision; the qualification is free text and does not constrain the calculation. Baseline Build coverage compares Product Increment sequence and does not check later scope retirement.
 
 ### 7. Medium: operational hardening remains incomplete
 
@@ -132,7 +134,7 @@ Coverage mappings and required-revision arrays exist, including optional case-sp
 
 Only category and sub-capability display controls are available on the roadmap; the record library adds a milestone risk filter. Behavior/Adapter, owner, stage, maturity, review-state and date-window filters are missing. Selection highlights work, but React Flow receives an empty edge list, so selected relationship/dependency lines are not drawn. Defects are accessible as records, but no roadmap defect badge is implemented. Collapse/expansion preferences are component state rather than saved view preferences. Manual record entry exists; CSV/JSON import, validation/deduplication and snapshot re-import are not implemented.
 
-Shipping a corrective release without new revisions fails because the release gate requires at least one revision. That contradicts the patch-release behavior in section 6.4 / AT37.
+Shipping a corrective Product Increment without new revisions fails because the Product Increment gate requires at least one revision. That contradicts the patch-Product Increment behavior in section 6.4 / AT37.
 
 ## Discrepancies to resolve as product decisions
 
@@ -144,7 +146,7 @@ The README describes later decisions, but no corresponding ADR/change log is inc
 | No overall Case priority in V0 (original section 5.8) | Resolved: Case rank and within-section drag reprioritization explicitly approved on 24 November. |
 | Explicit Case kind plus conditional Customer stage | One `group` enum combining customer stages and internal types. Stable IDs survive edits, but type/stage transitions are not modeled separately. |
 | Deployment and IRAD terminology | Resolved for canvas labels: Active deployments and Strategic initiatives explicitly approved on 24 November; stored legacy values retained. |
-| Six-stage release lifecycle | Draft, Planned and Released only. |
+| Six-stage Product Increment lifecycle | Draft, Planned and Delivered only. |
 | Persistent typed entities with equivalent relational constraints | Generic JSONB records and indexed reference links, with most semantic checks in shared application validation. This is not inherently invalid, but omits several required entities and transition constraints. |
 
 React Flow, the compact directory structure, and different synthetic names are reasonable implementation choices; they are not independently conformance defects. Live Jira/SysML/Notion integrations, cloud hosting, corporate SSO, sprint optimization and parallel draft branches are explicitly deferred and should not be counted as unfinished V0 integrations.
@@ -158,7 +160,7 @@ React Flow, the compact directory structure, and different synthetic names are r
 - `sh scripts/test-postgres.sh`: passed in its own disposable Compose project. Verified fresh seed, valid write, concurrent 200/409 responses, invalid-command rejection with unchanged version, and record/audit persistence after restarting both services. Its temporary database and containers were cleaned up.
 - Started the persistent synthetic Compose project; both containers healthy and `/api/health` returned `{ "ok": true }`.
 - Opened and visually inspected the localhost browser demo. The real browser already had saved demo state; it was not reset.
-- Executed isolated domain reproductions for Need merge, parent maturity, scope Released bypass, missing Epic shipping, incomplete snapshot metadata and patch-only release rejection. None changed the running workspaces.
+- Executed isolated domain reproductions for Need merge, parent maturity, scope Delivered bypass, missing Epic shipping, incomplete snapshot metadata and patch-only Product Increment rejection. None changed the running workspaces.
 
 The existing browser test opens the built HTML file, not the PostgreSQL URL. The API integration test and browser test therefore validate separate layers; a database-backed end-to-end browser test remains a useful addition. Passing these suites does not imply all 46 normative acceptance scenarios pass. Merge, complete approvals, export provenance, workspace isolation and backup restoration are not covered by the existing successful checks.
 
@@ -166,12 +168,12 @@ The existing browser test opens the built HTML file, not the PostgreSQL URL. The
 
 Use the fresh database edition at http://localhost:4178 for predictable starting values.
 
-1. Select Tern adapter rev 1 under R5. Move it to R6 using drag or Move to release. Expect Birch's Tern acceptance to become newly At risk; Alder remains unaffected. Cove is already at risk initially.
+1. Select Tern adapter rev 1 under PI5. Move it to PI6 using drag or Move to Product Increment. Expect Birch's Tern acceptance to become newly At risk; Alder remains unaffected. Cove is already at risk initially.
 2. Switch to Calendar and inspect Tern acceptance. Its March 15, 2027 deadline remains unchanged. Undo the move.
-3. Open R5. The starting allocation is 10 team-weeks against 11 available (14 gross minus 3 reserve). Edit reserve to 5: expect one team-week over capacity while the March 12 delivery forecast stays unchanged. Restore reserve afterward.
-4. Search Map preview. Inspect B-051, its R4 baseline and qualified R5 preview. Confirm the preview does not mark R5 Released.
+3. Open PI5. The starting allocation is 10 team-weeks against 11 available (14 gross minus 3 reserve). Edit reserve to 5: expect one team-week over capacity while the March 12 delivery forecast stays unchanged. Restore reserve afterward.
+4. Search Map preview. Inspect B-051, its PI4 baseline and qualified PI5 preview. Confirm the preview does not mark PI5 Delivered.
 5. Create a Case, Candidate Need and CaseNeed; assign revisions/priority, then a milestone and MilestoneNeed. Reload and inspect Records and Activity.
 6. Create a draft/approved snapshot and download its JSON; export an Epic brief from a revision. These exercise the current exports, with the metadata limitations described above.
-7. Inspect R4 and try moving a released revision: the historical release is locked.
+7. Inspect PI4 and try moving a delivered revision: the historical Product Increment is locked.
 
 Recommended implementation order: close readiness bypasses and complete manifests; implement real Need merge; add plan-version allocations and complete snapshot exports; then provenance/coverage, operational hardening and acceptance coverage.
