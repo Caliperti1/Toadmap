@@ -29,7 +29,7 @@ export const names: Record<Kind, string> = {
   subcap: 'Sub-capability',
   revision: 'Capability revision',
   change: 'Revision scope item',
-  release: 'Release',
+  release: 'Product Increment',
   build: 'Build',
   deployment: 'Deployment',
   evidence: 'Evidence',
@@ -77,22 +77,24 @@ const num = (key: string, label: string, required = false): Field => ({
 });
 export const priorities = ['Must', 'Should', 'Stretch'],
   dispositions = ['Committed', 'Proposed', 'Deferred', 'Cut'];
+// Preserve legacy enum values on the wire; labels are presentation only.
+export const statusLabel = (value: string) => value === 'Released' ? 'Delivered' : value === 'In development' ? 'Under development' : value;
 export const levels = ['Proposed', 'Modeled', 'Built', 'Tested', 'Released'];
 export const fields: Record<Kind, Field[]> = {
   case: [pick('placement','Placement',['Roadmap','Queue'],false), pick('group', 'Case group', ['Active Licenses', 'Program', 'Opportunity', 'Strategic initiative', 'Tech Debt', 'IRAD']), txt('owner', 'Owner', true), txt('poc','Point of contact'), pick('stakeholderTeam','Stakeholder function',['BD / Growth','Programs','Engineering','Mission engineering','Customer success','Other'],false), num('value', 'Contract value / internal investment'), txt('source', 'Source reference'), date('introduced', 'Introduced on'), num('rank', 'Priority order')],
   need: [pick('status', 'Review state', ['Candidate', 'Accepted', 'Rejected']), txt('model', 'Model element / source'), txt('commit', 'Model commit / PR'), txt('reviewer', 'Systems reviewer'), ref('case', 'Case', 'case'), ref('milestone', 'Milestone', 'milestone', false), pick('priority', 'Priority', priorities), pick('disposition', 'Disposition', dispositions), many('capabilities', 'Capabilities', 'capability'), many('revisions', 'Required revisions', 'revision'), many('revisionScopes', 'Required revision scope items', 'change'), date('positionOn', 'Need tile position'), txt('reason', 'Change / cut rationale'), many('parents', 'Parent Needs', 'need')],
   caseNeed: [ref('case', 'Case', 'case'), ref('need', 'Need', 'need'), pick('priority', 'Priority', priorities), pick('disposition', 'Disposition', dispositions), many('revisions', 'Required revisions', 'revision'), date('positionOn', 'Need tile position')],
-  milestone: [ref('case', 'Case', 'case'), date('due', 'Due date', true), pick('dateKind', 'Date kind', ['Target', 'Contractual', 'Forecast']), ref('build', 'Deliverable build', 'build', false), ref('release', 'Explicit release', 'release', false)],
+  milestone: [ref('case', 'Case', 'case'), date('due', 'Due date', true), pick('dateKind', 'Date kind', ['Target', 'Contractual', 'Forecast']), ref('build', 'Deliverable build', 'build', false), ref('release', 'Explicit Product Increment', 'release', false)],
   scope: [ref('milestone', 'Milestone', 'milestone'), ref('caseNeed', 'Case Need', 'caseNeed'), pick('priority', 'Priority override', priorities, false), pick('disposition', 'Disposition override', dispositions, false), many('revisions', 'Revision override', 'revision'), txt('reason', 'Change / cut rationale')],
   snapshot: [pick('status', 'Publication state', ['Draft', 'Approved']), txt('product', 'Product approver'), txt('engineering', 'Engineering approver')],
   mapping: [ref('need','Need','need'),ref('capability','Capability','capability'),ref('subcap','Applicable sub-capability','subcap',false),txt('reviewer','Reviewed by',true)],
   category: [],
   capability: [pick('placement','Placement',['Roadmap','Queue'],false), ref('category', 'Category', 'category'), pick('type', 'Capability type', ['Behavior', 'Adapter'])],
   subcap: [ref('capability', 'Parent capability', 'capability')],
-  revision: [ref('capability', 'Capability', 'capability'), num('sequence', 'Revision number', true), ref('release', 'Introducing release', 'release', false), txt('epic', 'Jira Epic key'), pick('maturity', 'Maturity', levels), many('requires', 'Prerequisite revisions', 'revision'), num('estimate', 'Estimate in team-weeks'), num('plannedHours', 'Planned hours'), txt('model', 'Model reference')],
+  revision: [ref('capability', 'Capability', 'capability'), num('sequence', 'Revision number', true), ref('release', 'Introducing Product Increment', 'release', false), txt('epic', 'Jira Epic key'), pick('maturity', 'Maturity', levels), many('requires', 'Prerequisite revisions', 'revision'), num('estimate', 'Estimate in team-weeks'), num('plannedHours', 'Planned hours'), txt('model', 'Model reference')],
   change: [ref('revision', 'Revision', 'revision'), ref('subcap', 'Sub-capability', 'subcap'), pick('action', 'Scope action', ['Add', 'Improve', 'Retire']), pick('maturity', 'Scope maturity', levels), ref('evidence', 'Test evidence', 'evidence', false)],
-  release: [num('sequence', 'Release sequence', true), num('guideX', 'Release guide position'), pick('status', 'Status', ['Draft', 'Planned', 'Under development', 'In development', 'Released']), date('developmentStart', 'Development started on'), date('feasible', 'Engineering feasible'), date('forecast', 'Delivery forecast'), num('capacity', 'Gross team-weeks'), num('reserve', 'Reserved team-weeks'), txt('product', 'Product approver'), txt('engineering', 'Engineering approver')],
-  build: [ref('base', 'Released baseline', 'release'), date('built', 'Build date', true), many('preview', 'Qualified preview revisions', 'revision'), txt('qualification', 'Build qualification', true), txt('source', 'Artifact reference', true)],
+  release: [num('sequence', 'Product Increment sequence', true), num('guideX', 'Product Increment guide position'), pick('status', 'Status', ['Draft', 'Planned', 'Under development', 'In development', 'Released']), date('developmentStart', 'Development started on'), date('feasible', 'Engineering feasible'), date('forecast', 'Delivery forecast'), num('capacity', 'Gross team-weeks'), num('reserve', 'Reserved team-weeks'), txt('product', 'Product approver'), txt('engineering', 'Engineering approver')],
+  build: [ref('base', 'Delivered baseline', 'release'), date('built', 'Build date', true), many('preview', 'Qualified preview revisions', 'revision'), txt('qualification', 'Build qualification', true), txt('source', 'Artifact reference', true)],
   deployment: [ref('case', 'Customer Case', 'case'), ref('build', 'Installed build', 'build'), date('installed', 'Installed on', true)],
   evidence: [txt('source', 'Evidence reference', true), txt('reviewer', 'Attested by', true), date('observed', 'Observed on', true)],
   defect: [ref('revision', 'Affected revision', 'revision'), ref('build', 'Affected build', 'build', false), pick('severity', 'Severity', ['Blocking', 'Advisory']), pick('status', 'State', ['Open', 'Closed', 'Waived']), txt('waiver', 'Waiver authority / rationale')]
@@ -201,7 +203,7 @@ export const todayISO = () => {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 export const isUnderDevelopment = (r: Item | undefined) => ['Under development','In development'].includes(val(r,'status'));
-export const releaseStatus = (r: Item) => isUnderDevelopment(r) ? 'Under development' : val(r,'status');
+export const releaseStatus = (r: Item) => statusLabel(val(r,'status'));
 /** Active development owns H0; a workspace without active status uses its next future delivery. */
 export function horizonZeroRelease(s: State, today = todayISO()) {
   const active=of(s,'release').filter(isUnderDevelopment).sort((a,b)=>deliveryDate(b).localeCompare(deliveryDate(a)));
@@ -294,9 +296,9 @@ export function milestoneAssessment(s: State, ms: Item): { status: MilestoneRisk
     if (build) {
       if (!coveredByBuild(s, build, rev)) unknown.push({ record: rev, reason: 'Outside the baseline and qualified preview scope of ' + build.title + '.' });
     } else if (!rel) {
-      unknown.push({ record: rev, reason: 'The required revision has no release allocation.' });
+      unknown.push({ record: rev, reason: 'The required revision has no Product Increment allocation.' });
     } else if (explicit && Number(val(rel, 'sequence')) > Number(val(explicit, 'sequence'))) {
-      late.push({ record: rev, reason: 'Allocated to ' + rel.title + ', after the promised ' + explicit.title + ' release.' });
+      late.push({ record: rev, reason: 'Allocated to ' + rel.title + ', after the promised ' + explicit.title + ' Product Increment.' });
     } else if (rel.id !== explicit?.id) {
       assessRelease(rel, rev);
     }
@@ -346,8 +348,8 @@ export function validate(s: State) {
     }
     const get = (k: string) => lookup.get(val(r, k));
     if (r.kind === 'release') {
-      once('release:' + Number(val(r, 'sequence')), 'Release sequence');
-      assert(Number.isInteger(Number(val(r, 'sequence'))) && Number(val(r, 'sequence')) > 0, 'Release sequence must be a positive integer.');
+      once('release:' + Number(val(r, 'sequence')), 'Product Increment sequence');
+      assert(Number.isInteger(Number(val(r, 'sequence'))) && Number(val(r, 'sequence')) > 0, 'Product Increment sequence must be a positive integer.');
       if (val(r, 'capacity') && val(r, 'reserve')) assert(Number(val(r, 'reserve')) <= Number(val(r, 'capacity')), 'Reserve exceeds gross capacity.');
     }
     assert(!['caseNeed','scope'].includes(r.kind), 'Legacy Need relationships must be migrated.');
@@ -358,7 +360,7 @@ export function validate(s: State) {
     }
     if (r.kind === 'need' && val(r, 'status') === 'Accepted') assert(val(r, 'model') && val(r, 'commit') && val(r, 'reviewer'), 'Record a model reference, commit and Systems reviewer for an accepted Need.');
     if (r.kind === 'revision') {
-      assert(!isQueued(get('capability')) || !val(r,'release'), 'Move the Capability out of Queue before assigning a revision to a release.');
+      assert(!isQueued(get('capability')) || !val(r,'release'), 'Move the Capability out of Queue before assigning a revision to a Product Increment.');
       const seq = Number(val(r, 'sequence'));
       assert(Number.isInteger(seq) && seq > 0, 'Revision number must be a positive integer.');
       once('rev:' + val(r, 'capability') + '/' + seq, 'Revision number within capability');
@@ -367,16 +369,16 @@ export function validate(s: State) {
         assert(!closure(s, [dep]).has(r.id), 'Revision dependencies must be acyclic.');
         const earlier = lookup.get(val(lookup.get(dep), 'release')),
           current = get('release');
-        if (current) assert(earlier && Number(val(earlier, 'sequence')) <= Number(val(current, 'sequence')), 'Schedule prerequisites in the same or an earlier release.');
+        if (current) assert(earlier && Number(val(earlier, 'sequence')) <= Number(val(current, 'sequence')), 'Schedule prerequisites in the same or an earlier Product Increment.');
       }
-      if (val(r, 'maturity') === 'Released') assert(val(get('release'), 'status') === 'Released', 'Ship this revision through its release.');
+      if (val(r, 'maturity') === 'Released') assert(val(get('release'), 'status') === 'Released', 'Ship this revision through its Product Increment.');
     }
     if (r.kind === 'change') {
       once('change:' + val(r, 'revision') + '/' + val(r, 'subcap'), 'Sub-capability within a revision');
       assert(val(get('revision'), 'capability') === val(get('subcap'), 'capability'), 'Scope item must belong to the revision’s capability.');
       if (['Tested', 'Released'].includes(val(r, 'maturity'))) assert(get('evidence'), 'Tested scope requires an evidence reference.');
     }
-    if (r.kind === 'build') assert(val(get('base'), 'status') === 'Released', 'A build must identify a released baseline.');
+    if (r.kind === 'build') assert(val(get('base'), 'status') === 'Released', 'A build must identify a delivered baseline.');
     if (r.kind === 'deployment') assert(!['Tech Debt', 'IRAD','Strategic initiative'].includes(val(get('case'), 'group')), 'A deployment requires a customer Case.');
     if (r.kind === 'defect' && val(r, 'status') === 'Waived') assert(val(r, 'waiver').trim(), 'Record the waiver authority and rationale.');
   }
@@ -417,9 +419,9 @@ export function apply(s: State, raw: unknown): State {
   const locked = (row: Item) => val(by(s, row.kind === 'change' ? val(by(s, val(row, 'revision')), 'release') : val(row, 'release')), 'status') === 'Released';
   if (old?.kind === 'snapshot') throw new Error('Published snapshots are immutable.');
   if (r.kind === 'snapshot' && val(r, 'status') === 'Approved' && (!val(r, 'product').trim() || !val(r, 'engineering').trim())) throw new Error('Both approvers are required to publish an approved plan.');
-  if (old?.kind === 'release' && val(old, 'status') === 'Released' || ['revision', 'change'].includes(r.kind) && (locked(r) || old && locked(old))) throw new Error('Released history is locked.');
-  if (old?.kind === 'capability' && val(old, 'type') !== val(r, 'type') && of(s, 'revision').some(rev => val(rev, 'capability') === old.id && locked(rev))) throw new Error('Released capability type is locked.');
-  if (old?.kind === 'subcap' && val(old, 'capability') !== val(r, 'capability') && of(s, 'change').some(item => val(item, 'subcap') === old.id && locked(item))) throw new Error('Released scope identity is locked.');
+  if (old?.kind === 'release' && val(old, 'status') === 'Released' || ['revision', 'change'].includes(r.kind) && (locked(r) || old && locked(old))) throw new Error('Delivered history is locked.');
+  if (old?.kind === 'capability' && val(old, 'type') !== val(r, 'type') && of(s, 'revision').some(rev => val(rev, 'capability') === old.id && locked(rev))) throw new Error('Delivered capability type is locked.');
+  if (old?.kind === 'subcap' && val(old, 'capability') !== val(r, 'capability') && of(s, 'change').some(item => val(item, 'subcap') === old.id && locked(item))) throw new Error('Delivered scope identity is locked.');
   if (old?.kind === 'build' && ['base', 'built', 'preview', 'source', 'qualification'].some(k => JSON.stringify(old.data[k]) !== JSON.stringify(r.data[k]))) throw new Error('Create a new build for a different artifact or qualification.');
   const authored: Item = r;
   if (r.kind === 'snapshot') authored.manifest = JSON.stringify({

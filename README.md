@@ -1,6 +1,6 @@
 # Toadmap
 
-A local product-roadmap and stakeholder-intake application built with React, React Flow, TypeScript, Fastify and PostgreSQL. Its calendar canvas connects Cases and Needs to Capability revisions, release plans and delivery milestones.
+A local product-roadmap and stakeholder-intake application built with React, React Flow, TypeScript, Fastify and PostgreSQL. Its calendar canvas connects Cases and Needs to Capability revisions, Product Increment plans and delivery milestones.
 
 The bundled Kestrel workspace is synthetic. This repository contains source and demo fixtures, **not the live database or workstation backups**. It is a single-user local pilot, not an authenticated production service.
 
@@ -51,12 +51,12 @@ To carry over the original computer's actual workspace, transfer a **private dat
 
 ## Available now
 
-- Open calendar canvas: pan, zoom, collapsible category lanes, movable release guides, revision rescheduling and a small **+** to extend the calendar by one month.
+- Open calendar canvas: pan, zoom, collapsible category lanes, movable Product Increment guides, revision rescheduling and a small **+** to extend the calendar by one month.
 - Need map: Case containers, one Case per Need, optional same-Case milestone, Case prioritization, downstream traces and full-map collapse.
 - Undated Capability queue at the right and untracked Case queue at the bottom. Product reviews queued work before promoting it.
 - Stakeholder Intake directly below Roadmap: a candidate Case with up to ten Needs, or more Needs for an existing queued Case; atomic submission and shared Case metadata.
 - Linked-record focus, schedule-conflict alerts, type-scoped search, light/dark mode and grouped record details.
-- Release summaries with scope notes, hours, planning gaps and manual Jira briefing exports; Horizon 0 change confirmation and immutable released history.
+- Product Increment summaries with scope notes, hours, planning gaps and manual Jira briefing exports; Horizon 0 change confirmation and immutable released history.
 - Shared browser/server validation, PostgreSQL constraints, audit history and migrations through schema version 3.
 
 Future work includes a general bulk-upload receiver, source ingestion such as Notion, production identity/access control and live Jira/SysML integrations. Manual Intake is implemented; those integrations are not.

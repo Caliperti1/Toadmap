@@ -1,5 +1,7 @@
 # Data model and migrations
 
+Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, user-authored titles/notes, audit history and manifests are preserved. Technical catalogs below retain the wire names for compatibility.
+
 ## Core relationships
 
 ```mermaid
@@ -10,7 +12,7 @@ erDiagram
   CATEGORY o|--o{ CAPABILITY : groups
   CAPABILITY ||--o{ SUB_CAPABILITY : contains
   CAPABILITY ||--o{ REVISION : versions
-  RELEASE o|--o{ REVISION : schedules
+  PRODUCT_INCREMENT o|--o{ REVISION : schedules
   REVISION ||--o{ REVISION_SCOPE : includes
   SUB_CAPABILITY ||--o{ REVISION_SCOPE : changes
   NEED }o--o{ CAPABILITY : maps_to

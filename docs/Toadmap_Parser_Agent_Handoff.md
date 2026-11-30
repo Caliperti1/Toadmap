@@ -1,5 +1,7 @@
 # Toadmap parser and intake-agent handoff
 
+Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, user-authored titles/notes, audit history and manifests are preserved. Technical catalogs below retain the wire names for compatibility.
+
 Date: 2026-11-25. Domain schema version: **3**. Queue-enabled schema profile: **toadmap-required-case-2026-11-25**. Proposed interchange format version: **1**.
 
 This single file is intended to be handed to an agent working in the eventual deployment workspace. It contains the task, current implemented schema, proposed parser contract, embedded JSON Schema, complete example package, CSV representation, validation rules and acceptance tests. The exact target sources and host platform are not yet specified; discover them in that workspace before choosing adapters. Do not assume a particular SaaS account, source schema, authentication system or deployment environment.

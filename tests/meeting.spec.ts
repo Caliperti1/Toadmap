@@ -103,7 +103,7 @@ test('release guides and their revision markers move together before drop and pe
   const during = await header.boundingBox();
   expect((await marker.boundingBox())!.x - during!.x).toBeCloseTo(revision.x - start.x, 0);
   await page.mouse.up();
-  await expect(page.getByRole('status')).toContainText('Release saved');
+  await expect(page.getByRole('status')).toContainText('Product Increment saved');
   await page.reload();
   await expect.poll(async () => (await header.boundingBox())!.x - start.x).toBeGreaterThan(40);
   await header.click();
@@ -232,9 +232,12 @@ test('release summary follows allocations and Horizon 0 warns before saving acti
   await expect(page.getByRole('alert')).toContainText('No changes saved');
   await expect.poll(async () => (await marker.boundingBox())!.x).toBeCloseTo(markerBefore.x, 0);
   await page.getByRole('button',{name:'Dismiss',exact:true}).click();
-  await page.getByRole('button',{name:'Release summary',exact:true}).click();
-  await expect(page.getByLabel('Planning release')).toHaveValue('r6');
-  await page.getByLabel('Planning release').selectOption('r5');
+  await expect(page.getByRole('button', {name:'Add Product Increment',exact:true})).toBeVisible();
+  await expect(page.locator('.horizon1')).toHaveAttribute('aria-label', 'H1 · 0–3 months after Product Increment');
+  await expect(page.locator('.legend')).toContainText('Delivered');
+  await page.getByRole('button',{name:'Product Increment summary',exact:true}).click();
+  await expect(page.getByLabel('Planning Product Increment')).toHaveValue('r6');
+  await page.getByLabel('Planning Product Increment').selectOption('r5');
   const entry = page.locator('.releaseEntry').filter({hasText:'Tern adapter'});
   await expect(entry).toContainText('120 h');
   await expect(entry).toContainText('Integrate the Tern battery feed.');
@@ -249,14 +252,14 @@ test('release summary follows allocations and Horizon 0 warns before saving acti
   await expect(entry).toContainText('160 h');
   await page.getByRole('button',{name:'Close details',exact:true}).click();
   await entry.getByRole('button',{name:'Edit revision',exact:true}).click();
-  await page.getByLabel('Introducing release',{exact:true}).selectOption('r6');
+  await page.getByLabel('Introducing Product Increment',{exact:true}).selectOption('r6');
   page.once('dialog', dialog => dialog.accept());
   await page.getByRole('button',{name:'Save capability revision',exact:true}).click();
   await expect(page.locator('.releaseEntry').filter({hasText:'Tern adapter'})).toHaveCount(0);
-  await page.getByLabel('Planning release').selectOption('r6');
+  await page.getByLabel('Planning Product Increment').selectOption('r6');
   await expect(page.locator('.releaseEntry').filter({hasText:'Tern adapter'})).toContainText('160 h');
   await page.reload();
-  await page.getByRole('button',{name:'Release summary',exact:true}).click();
+  await page.getByRole('button',{name:'Product Increment summary',exact:true}).click();
   await expect(page.locator('.releaseEntry').filter({hasText:'Tern adapter'})).toContainText('160 h');
 });
 
@@ -352,7 +355,7 @@ test('revision focus isolates and expands its scope, and planning exports includ
   await expect(page.locator('[data-record="healtha"]')).toHaveCount(1);
   await expect(page.locator('[data-record="map-overlay-visibility"]')).toHaveCount(0);
   await expect(page.locator('.react-flow__viewport')).toHaveAttribute('style',viewport!);
-  await page.getByRole('button',{name:'Release summary',exact:true}).click();
+  await page.getByRole('button',{name:'Product Increment summary',exact:true}).click();
   const entry=page.locator('.releaseEntry').filter({hasText:'Map references'});
   await expect(entry).toContainText('120 h');
   await expect(entry).toContainText('Acceptance:');
@@ -433,7 +436,7 @@ test('dark mode and automatic focus preferences persist, with alert highlighting
   await expect(page.locator('.capName')).toHaveCount(6);
   await expect(page.locator('.caseFrame')).toHaveCount(6);
   await expect(page.locator('.react-flow__viewport')).toHaveAttribute('style',viewport!);
-  await page.getByLabel('Move to release',{exact:true}).selectOption('r6');
+  await page.getByLabel('Move to Product Increment',{exact:true}).selectOption('r6');
   await expect(page.locator('.capName')).toHaveCount(6);
   await expect(page.locator('.caseFrame')).toHaveCount(6);
   await expect(page.getByLabel('Schedule alerts: 6',{exact:true})).toBeVisible();

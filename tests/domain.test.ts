@@ -99,7 +99,7 @@ describe('Synthetic meeting rehearsal', () => {
     expect(risk(s, by(s, 'birch1')!)).toBe('Potentially feasible');
     const n = edit(s, 'tern1', { release: '' });
     const findings = milestoneAssessment(n, by(n, 'birch2')!).findings;
-    expect(findings.some(f => f.record.id === 'tern1' && f.reason.includes('no release allocation'))).toBe(true);
+    expect(findings.some(f => f.record.id === 'tern1' && f.reason.includes('no Product Increment allocation'))).toBe(true);
   });
   it('protects unrelated cases and locks released revisions, scope, and builds', () => {
     const s = migrateNeeds(legacySeed());

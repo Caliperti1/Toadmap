@@ -1,5 +1,7 @@
 # Current API
 
+Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, user-authored titles/notes, audit history and manifests are preserved. Technical catalogs below retain the wire names for compatibility.
+
 Fastify and the frontend share localhost:4178. These routes are for the local single-workspace pilot; there is no production authentication or role enforcement. Writes reject a mismatched Origin when supplied. This is not a substitute for authentication. Host binding defaults to loopback outside Docker; Compose publishes only loopback.
 
 ## Routes

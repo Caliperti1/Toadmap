@@ -31,7 +31,7 @@ import {
   ListTree,
   ChevronsLeftRight,
 } from 'lucide-react';
-import {
+import { statusLabel,
   by, isQueued,
   caseSection,
   deliveryDate,
@@ -132,7 +132,7 @@ function Surface(p: Props) {
   const categories: { id: string; top: number; end: number }[] = [];
   const today = todayISO();
   const bands = horizons(p.s, today);
-  const horizonEnd = monthsAfter(today, 18);
+  const horizonEnd = monthsAfter(bands.find(b => b.id === 1)!.start, 18);
   const unplaced = of(p.s, 'revision').some((r) => !val(r, 'release'));
   const left = Math.min(0, ...Array.from(layouts.values(), (l) => l.start - 12), t.dateX(t.firstDate) - 12, t.dateX(bands[0].start) - 12);
   const naturalRight = Math.max(
@@ -195,8 +195,8 @@ function Surface(p: Props) {
   function button(r: Item, content: ReactNode, cls: string) {
     return (
       <button
-        title={r.kind === 'need' ? r.title + ' · ' + r.id + ' · ' + (by(p.s,val(r,'milestone'))?.title || 'No milestone') : ['revision', 'change'].includes(r.kind) ? r.title + ' · ' + val(r, 'maturity') : r.title}
-        aria-label={r.kind === 'revision' ? r.title + ' · ' + val(r, 'maturity') : undefined}
+        title={r.kind === 'need' ? r.title + ' · ' + r.id + ' · ' + (by(p.s,val(r,'milestone'))?.title || 'No milestone') : ['revision', 'change'].includes(r.kind) ? r.title + ' · ' + statusLabel(val(r, 'maturity')) : r.title}
+        aria-label={r.kind === 'revision' ? r.title + ' · ' + statusLabel(val(r, 'maturity')) : undefined}
         data-record={r.id}
         className={'boardbtn ' + cls + (r.id === p.selected ? ' chosen' : related(r) ? ' related' : '')}
         onClick={() => focus && r.id === p.selected ? p.clear() : p.select(r)}
@@ -441,7 +441,7 @@ function Surface(p: Props) {
     const queueOpen=!visibleCollapsed.includes('capability-queue');
     add('capability-queue-heading',capabilityQueueX,0,340,42,
       <button className="queueHeading" aria-label="Toggle Capability queue" aria-expanded={queueOpen} onClick={()=>toggle('capability-queue')}>
-        {queueOpen?<ChevronDown size={15}/>:<ChevronRight size={15}/>}<b>Queue</b><small>{queuedCaps.length} capabilities · no release dates</small>
+        {queueOpen?<ChevronDown size={15}/>:<ChevronRight size={15}/>}<b>Queue</b><small>{queuedCaps.length} capabilities · no Product Increment dates</small>
       </button>);
     let qy=50;
     if(queueOpen) {
@@ -655,7 +655,7 @@ function Surface(p: Props) {
       66,
       10,
       (caseQueueStart ?? y) - 66,
-      <div title={r.title + ' release guide'} className={'releaseGuide ' + (rule ? 'movableGuide' : '')} />,
+      <div title={r.title + ' Product Increment guide'} className={'releaseGuide ' + (rule ? 'movableGuide' : '')} />,
       rule ? 'guideHit' : 'passive',
       undefined,
       rule,

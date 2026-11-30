@@ -22,12 +22,14 @@ export function horizons(s: State, today = todayISO()) {
   const next = horizonZeroRelease(s, today);
   const tomorrow = new Date(Date.parse(today+'T00:00:00Z')+86400000).toISOString().slice(0,10);
   const activeEnd = next ? (deliveryDate(next) > today ? deliveryDate(next) : tomorrow) : today;
-  const three = monthsAfter(today, 3), twelve = monthsAfter(today, 12);
+  // Keep contiguous bands anchored to the delivery that ends H0. Without a
+  // scheduled delivery, today is the provisional anchor; H0 rules are unchanged.
+  const three = monthsAfter(activeEnd, 3), twelve = monthsAfter(activeEnd, 12);
   return [
     ...(next ? [{id: 0, label: 'H0 · Today → ' + next.title + (isUnderDevelopment(next) ? ' · Under development' : ''), start: today, end: activeEnd}] : []),
-    ...(activeEnd < three ? [{id: 1, label: 'H1 · Next release to 3 months', start: activeEnd, end: three}] : []),
-    ...(activeEnd < twelve ? [{id: 2, label: 'H2 · 3–12 months', start: activeEnd > three ? activeEnd : three, end: twelve}] : []),
-    {id: 3, label: 'H3 · 12+ months', start: activeEnd > twelve ? activeEnd : twelve, end: ''},
+    {id: 1, label: 'H1 · 0–3 months after Product Increment', start: activeEnd, end: three},
+    {id: 2, label: 'H2 · 3–12 months after Product Increment', start: three, end: twelve},
+    {id: 3, label: 'H3 · 12+ months after Product Increment', start: twelve, end: ''},
   ];
 }
 export function releaseBrief(s: State, release: Item, today = todayISO()) {

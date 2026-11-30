@@ -1,5 +1,7 @@
 # Architecture
 
+Product terminology: **Product Increment** is the current name for the former release concept. The API/storage kind and reference key remain `release`, and the stored `Released` status/maturity displays as **Delivered**. Existing IDs, user-authored titles/notes, audit history and manifests are preserved. Technical catalogs below retain the wire names for compatibility.
+
 ## Runtime and boundaries
 
 ```mermaid
@@ -20,11 +22,11 @@ The application is deliberately one workspace and one mutable plan. There is no 
 
 | Module | Owns |
 |---|---|
-| `src/model.ts` | Kinds/fields, item/command schemas, graph invariants, `apply`, schedule/risk, release gates, ownership, related records and supported scope |
+| `src/model.ts` | Kinds/fields, item/command schemas, graph invariants, `apply`, schedule/risk, Product Increment gates, ownership, related records and supported scope |
 | `src/workspace.ts` | Persisted workspace identity, bootstrap validation and empty category-only state |
 | `scripts/workspace.mjs` | Isolated local product config, Compose lifecycle, private backup and guarded restore |
 | `src/intake.ts` | Constrained questionnaire payload and atomic creation of queued Case/Needs |
-| `src/planning.ts` | Horizon bands, upcoming releases and summary/planning gaps |
+| `src/planning.ts` | Horizon bands, upcoming Product Increments and summary/planning gaps |
 | `src/alerts.ts` | One conflict per late revision/milestone pair with affected Needs |
 | `src/canvas.ts` | Calendar/ordinal coordinate helpers, Case spans, focus graph and alert focus |
 | `src/Board.tsx` | React Flow nodes, gesture previews/drop handlers, queue placement, expansion, viewport restoration and month-extension control |
@@ -53,9 +55,9 @@ Intake builds a new Case plus Needs (or Needs under an existing queued Case) usi
 
 `timeline()` maps dates to positions; the calendar uses five canvas units per day. `caseLayout()` derives Case spans from milestones, with a fallback introduction date/minimum width. Queued Cases use a separate fixed layout. Dragging previews positions first; valid drop callbacks invoke persisted commands. Rendering/focus never saves records.
 
-Relationship focus derives a subset of Cases, Needs, Capabilities, revisions, sub-capabilities, scope items and releases. `Board.tsx` holds a separate inspection expansion state and remembers the original viewport for restoration. Explicit alert inspection can frame affected records even when automatic focus is off. Preserve this distinction when editing focus behavior.
+Relationship focus derives a subset of Cases, Needs, Capabilities, revisions, sub-capabilities, scope items and Product Increments. `Board.tsx` holds a separate inspection expansion state and remembers the original viewport for restoration. Explicit alert inspection can frame affected records even when automatic focus is off. Preserve this distinction when editing focus behavior.
 
-The normal timeline extends through current data and at least eighteen months; a saved browser end date can extend it. The Capability queue follows its right boundary. Release guide height is capped at the Case queue boundary, not the full canvas height. Queued dates must not stretch the planned timeline.
+The normal timeline extends through current data and at least eighteen months after the H0 delivery boundary (today if no schedule), keeping H3 visible; a saved browser end date can extend it. The Capability queue follows its right boundary. Product Increment guide height is capped at the Case queue boundary, not the full canvas height. Queued dates must not stretch the planned timeline.
 
 Theme, automatic-focus preference and timeline end are browser localStorage preferences. Canvas selection/expansion and Intake drafts are not durable business records. Database backups do not include browser preferences.
 
